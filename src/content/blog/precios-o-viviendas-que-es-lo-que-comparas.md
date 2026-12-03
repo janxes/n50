@@ -12,30 +12,55 @@ excerpt: >-
   después de las obras permite comprobar cómo ha cambiado esta prestación de la
   envolvente, siempre que los ensayos sean comparables. Los resultados
   complementan otras evaluaciones del comportamiento energético de la vivienda.
-category: Problemas en viviendas
-date: 2026-11-07
+category: Diagnóstico y rehabilitación
+date: 2026-11-30
 featuredImage:
-  src: /images/blog/3-infografia-no-elijas.jpg
-  alt: Infografía sobre la elección de ensayos de hermeticidad y calidad en obra.
-sources: "- [https://www.passivhaus.es](https://www.passivhaus.es)"
+  src: /images/blog/inspección-estanqueidad-en-ventana-1.webp
+  alt: >-
+    Vivienda española en rehabilitación con encuentro de ventana accesible y
+    técnico de hermeticidad.
+sources: >-
+  -
+  [https://www.cambridgebs.co.uk/more/help-centre/faqs-and-guides/greener-living/guides-on-greener-living/a-beginners-guide-to-airtightness-and-home-retrofit](https://www.cambridgebs.co.uk/more/help-centre/faqs-and-guides/greener-living/guides-on-greener-living/a-beginners-guide-to-airtightness-and-home-retrofit)
+
+  -
+  [https://www.saena.de/qualitaetssicherung-12264.html](https://www.saena.de/qualitaetssicherung-12264.html)
 draft: false
 ---
-Al analizar dos ofertas para certificar o auditar la envolvente térmica de un edificio, a menudo se compara una cifra aislada en euros. Sin embargo, lo que realmente estás comparando es el confort futuro y la durabilidad de tu vivienda.
+> Una rehabilitación energética puede mejorar el aislamiento y las ventanas sin resolver todas las infiltraciones de aire. Medir la hermeticidad antes y después de las obras permite comprobar cómo ha cambiado esta prestación de la envolvente, siempre que los ensayos sean comparables. Los resultados complementan otras evaluaciones del comportamiento energético de la vivienda.
 
-## Diferencias críticas en un ensayo de hermeticidad profesional
+## Antes de reformar: establecer un punto de partida
 
-Un ensayo Blowerdoor de bajo coste suele omitir la localización minuciosa de fugas y limitarse a un valor numérico puntual. Por contra, un ensayo integral incluye:
+Cambiar las ventanas o añadir aislamiento son decisiones que conviene tomar con información. Un ensayo inicial, acompañado de localización de fugas, puede revelar entradas de aire en encuentros que no estaban incluidos en la reforma prevista. El técnico responsable del proyecto podrá utilizar esos indicios junto con otras comprobaciones para definir prioridades.
 
-1. **Presurización y despresurización combinada:** Determinación de la curva exponencial de flujo en un rango de 10 a 60 Pa.
-2. **Inspección termográfica FLIR infrarroja:** Visualización simultánea del patrón de corrientes frías en invierno.
-3. **Generación de humo trazador cinemático:** Identificación milimétrica de puentes de aire en carpinterías y membranas.
+## Durante la obra: comprobar antes de ocultar
 
-Exige siempre calibración oficial vigente de los manómetros digitales DG-1000 y técnicos acreditados en el estándar Passivhaus y el Código Técnico de la Edificación (CTE DB-HE).
+Cuando se ejecuta una nueva capa hermética, interesa revisar su continuidad antes de colocar revestimientos que dificulten el acceso. Los pasos de instalaciones y las uniones entre elementos antiguos y nuevos merecen especial atención. Una comprobación intermedia puede ayudar a localizar puntos débiles mientras resulta más sencillo intervenir.
+
+## Después de reformar: comparar lo medido
+
+El ensayo final caracteriza la hermeticidad alcanzada. Para comparar con el inicial hay que documentar el recinto, su volumen de referencia, el método y la preparación. Si se modifica la superficie o el volumen, la comparación de n50 requiere especial cuidado. Una reducción del indicador puede mostrar una mejora de hermeticidad, pero no equivale automáticamente al mismo porcentaje de ahorro energético.
+
+## ¿Y si ya has terminado la reforma?
+
+Aunque no exista medición previa, todavía se puede medir el estado actual y localizar infiltraciones. Lo que no se podrá determinar con rigor es cuánto ha mejorado respecto al estado anterior sin datos comparables. Si la reforma tenía una prestación contractual definida, facilita la documentación al técnico.
+
+La hermeticidad debe ir acompañada de una ventilación adecuada. No conviene eliminar entradas de aire previstas sin estudiar el sistema. Para evaluar el resultado energético completo pueden ser necesarios cálculos, mediciones de consumo ajustadas a condiciones de uso y clima, o comprobaciones de aislamiento y ventilación.
 
 ## Preguntas frecuentes
 
-### ¿Por qué es importante la calibración del manómetro?
-Garantiza que la presión diferencial de 50 Pa medida sea exacta y reproducible ante certificadores oficiales.
+### ¿Es útil si solo he cambiado ventanas?
 
-### ¿Se entrega certificado oficial?
-Sí, un informe detallado con resultados, gráficos de regresión y registro fotográfico de los puntos de infiltración detectados.
+Puede serlo si sospechas infiltraciones, aunque la prueba global no mide exclusivamente las ventanas.
+
+### ¿Puedo saber cuánto he ahorrado?
+
+No solo con el n50; se necesita una evaluación energética adicional.
+
+### ¿Sirve para una rehabilitación EnerPHit?
+
+Sí, dentro del protocolo y demás requisitos de certificación aplicables.
+
+---
+
+¿Estás planificando o acabas de terminar una rehabilitación? Consulta a N50.es qué mediciones son adecuadas para tu vivienda.
