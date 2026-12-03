@@ -13,7 +13,7 @@ excerpt: >-
   comprobación objetiva de una prestación constructiva, no una certificación de
   toda la calidad del edificio.
 category: Problemas en viviendas
-date: 2026-12-03
+date: 2026-11-03
 featuredImage:
   src: /images/blog/Prueba de estanqueidad en vivienda.webp
   alt: >-
