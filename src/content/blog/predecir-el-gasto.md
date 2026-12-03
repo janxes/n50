@@ -1,5 +1,6 @@
 ---
 title: "Antes de comprar una casa: cómo comprobar sus infiltraciones de aire"
+focusKeyword: inspección vivienda antes de comprar
 seoTitle: "Inspección antes de comprar casa: hermeticidad"
 slug: inspeccion-hermeticidad-antes-comprar-casa
 description: >-
@@ -14,25 +15,54 @@ excerpt: >-
 category: Problemas en viviendas
 date: 2026-11-07
 featuredImage:
-  src: /images/blog/blower_door_model3_web_optimizada.webp
-  alt: Equipo Minneapolis BlowerDoor montado en vivienda unifamiliar.
+  src: /images/blog/demostracion-prueba-estanqueidad-energética.webp
+  alt: >-
+    Compradores y técnico inspeccionando una vivienda vacía, con equipo de
+    hermeticidad junto a la entrada. 
+  caption: >-
+    Recurso ilustrativo sobre compra y hermeticidad; no representa un ensayo
+    documentado.
 sources: >-
+  - [https://www.hrcertif.be/blower-door](https://www.hrcertif.be/blower-door)
+
   -
-  [https://www.iso.org/standard/72951.html](https://www.iso.org/standard/72951.html)
+  [https://www.bcb.be/fr/controles/mesure-de-l-etancheite-a-l-air/](https://www.bcb.be/fr/controles/mesure-de-l-etancheite-a-l-air/)
 draft: false
 ---
-¿Es posible saber cuánto costará mantener una casa a 21°C en pleno invierno antes de entrar a vivir? La respuesta técnica es sí, siempre que se mida la tasa de renovación de aire a 50 Pascales (n50).
+> Antes de comprar una vivienda puedes investigar cómo responde su envolvente frente a las infiltraciones de aire. Un ensayo Blower Door permite medir esa prestación si el vendedor autoriza el acceso y existen condiciones adecuadas. Complementa una inspección técnica previa a la compra, pero no sustituye la evaluación general del inmueble.
 
-## El factor oculto en los cálculos energéticos
+## Una decisión que no debería depender solo de las impresiones
 
-Los programas de simulación energética (como PHPP o HULC) asumen un valor teórico de infiltraciones. Si la obra real tiene una tasa de n50 de 3,5 h⁻¹ en lugar del 0,6 h⁻¹ previsto, la demanda de calefacción se duplica de forma automática.
+En una visita inmobiliaria es fácil valorar la luz, la distribución y los acabados. Es más difícil prever cómo se comportará la casa cuando sople el viento o llegue el invierno. Pregunta por las reformas realizadas, las incidencias de confort, el certificado energético y la documentación disponible. Un certificado energético no es necesariamente una medición de la hermeticidad real.
 
-Medir con exactitud mediante el ensayo Blowerdoor transforma suposiciones en certezas ingenieriles, asegurando que la hipoteca energética mensual sea tan baja como la proyectada.
+## Qué aporta un ensayo antes de comprar
+
+El Blower Door mide el paso de aire no controlado bajo condiciones de presión definidas. La localización complementaria puede señalar infiltraciones en encuentros de ventanas, persianas o pasos de instalaciones. El resultado ayuda a formular preguntas sobre actuaciones futuras; no permite calcular directamente cuánto gastarás en calefacción ni fijar el valor económico de la vivienda.
+
+## Cómo organizar una comprobación precompra
+
+Acuerda con el propietario o su representante el permiso de acceso, la fecha y las condiciones de la visita. Facilita al técnico la información disponible sobre dimensiones, distribución, ventilación e instalaciones. No manipules por tu cuenta equipos de combustión ni cierres elementos necesarios para la seguridad. El profesional decidirá si es viable preparar el recinto y qué pruebas convienen. En un piso, parte del aire puede proceder de espacios comunes o viviendas vecinas: el alcance de la medición debe quedar claro.
+
+## Qué más conviene revisar
+
+Una inspección precompra puede requerir un arquitecto o arquitecto técnico que examine humedades, estructura, instalaciones y otros aspectos. La termografía, cuando se realiza en condiciones adecuadas, puede complementar la investigación. Solicita que se distingan observaciones, resultados e hipótesis; no presupongas que una vivienda antigua deba alcanzar un objetivo propio de una nueva Passivhaus.
+
+Una vez conocidos los resultados, podrás valorar con los profesionales adecuados si hay actuaciones necesarias y cómo incorporarlas a tu decisión de compra.
 
 ## Preguntas frecuentes
 
-### ¿Qué relación hay entre n50 y la factura de calefacción?
-Un edificio con baja estanqueidad experimenta renovaciones de aire no controladas que fuerzan a la calefacción o aire acondicionado a trabajar el doble.
+### ¿Necesito autorización del vendedor?
 
-### ¿Afecta a la certificación energética oficial?
-Sí, un buen resultado en el test Blowerdoor mejora directamente la calificación en el certificado de eficiencia energética (CEE).
+Sí, acuerda acceso y condiciones de la intervención.
+
+### ¿Se puede realizar en segunda mano?
+
+Sí, sujeto a viabilidad y preparación del recinto.
+
+### ¿Sustituye el certificado energético?
+
+No, son instrumentos distintos.
+
+---
+
+Si estás pensando en comprar una vivienda, consulta a N50.es antes de concertar el ensayo. Indícanos la localidad, tipo de inmueble y acceso disponible.
