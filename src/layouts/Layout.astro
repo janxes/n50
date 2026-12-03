@@ -18,6 +18,8 @@ const {
   ogImage = 'https://n50.es/images/blower_door_model3_web_optimizada.webp',
   jsonLd
 } = Astro.props;
+
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 ---
 
 <!doctype html>
@@ -25,7 +27,9 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="qnRDllXqB7VTYOKswqnLGcIddxOfbE6-TOaPzdvuUek" />
+    {isHome && (
+      <meta name="google-site-verification" content="ycSmrXdy7SFc_hJqZfeGUX4VaXDNSJLckqEr1C038bg" />
+    )}
     
     <title>{title}</title>
     <meta name="description" content={description} />
