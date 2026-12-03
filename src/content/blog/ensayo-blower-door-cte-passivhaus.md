@@ -34,7 +34,7 @@ sources: >-
   [PHI](https://passivehouse.com/en/home/building-certification/)
 draft: false
 ---
-> El ensayo Blower Door caracteriza la permeabilidad al aire de la envolvente mediante diferencias de presión controladas. En viviendas sujetas al CTE y en proyectos Passivhaus, su planificación debe responder al requisito aplicable, al método de ensayo y al recinto definido. Un ensayo intermedio facilita el diagnóstico; el final documenta la prestación alcanzada.
+> El ensayo Blower Door caracteriza la permeabilidad al aire de la envolvente mediante diferencias de presión controladas. En \[viviendas sujetas al CTE\]([https://www.boe.es/eli/es/rd/2022/06/14/450](https://www.boe.es/eli/es/rd/2022/06/14/450)) y en proyectos Passivhaus, su planificación debe responder al requisito aplicable, al método de ensayo y al recinto definido. Un ensayo intermedio facilita el diagnóstico; el final documenta la prestación alcanzada.
 
 ## CTE DB-HE1: requisito y procedimiento no son lo mismo
 
