@@ -34,7 +34,7 @@ sources: >-
   [PHI](https://passivehouse.com/en/home/building-certification/)
 draft: false
 ---
-> El ensayo Blower Door caracteriza la permeabilidad al aire de la envolvente mediante diferencias de presión controladas. En \[viviendas sujetas al CTE\]([https://www.boe.es/eli/es/rd/2022/06/14/450](https://www.boe.es/eli/es/rd/2022/06/14/450)) y en proyectos Passivhaus, su planificación debe responder al requisito aplicable, al método de ensayo y al recinto definido. Un ensayo intermedio facilita el diagnóstico; el final documenta la prestación alcanzada.
+> El ensayo Blower Door caracteriza la permeabilidad al aire de la envolvente mediante diferencias de presión controladas. En [viviendas sujetas al CTE](https://www.boe.es/eli/es/rd/2022/06/14/450) y en proyectos Passivhaus, su planificación debe responder al requisito aplicable, al método de ensayo y al recinto definido. Un ensayo intermedio facilita el diagnóstico; el final documenta la prestación alcanzada.
 
 ## CTE DB-HE1: requisito y procedimiento no son lo mismo
 
@@ -42,11 +42,11 @@ En el marco del DB-HE modificado por los reales decretos 732/2019 y 450/2022, lo
 
 ## Magnitudes y método
 
-El n50 (h⁻¹) relaciona el caudal de aire determinado a 50 Pa con el volumen interior de referencia. No es la tasa de ventilación natural. El q50 expresa un caudal referido a superficie, con unidades distintas. Para interpretar resultados, delimita recinto, volumen y superficie de referencia según el procedimiento correspondiente. El Anejo H modificado en 2022 remite a los métodos 1 o 2 de UNE-EN ISO 9972:2019 para la determinación mediante ensayo. La preparación de huecos, sistemas y condiciones ambientales debe ajustarse al método aplicable y quedar registrada.
+El n50 (h⁻¹) relaciona el caudal de aire determinado a 50 Pa con el volumen interior de referencia. No es la tasa de ventilación natural. El q50 expresa un caudal referido a superficie, con unidades distintas. Para interpretar resultados, delimita recinto, volumen y superficie de referencia según el procedimiento correspondiente. El [Anejo H](https://www.codigotecnico.org/DocumentosCTE/AhorroEnergia) modificado en 2022 remite a los métodos 1 o 2 de UNE-EN ISO 9972:2019 para la determinación mediante ensayo. La preparación de huecos, sistemas y condiciones ambientales debe ajustarse al método aplicable y quedar registrada.
 
 ## Passivhaus y EnerPHit
 
-Los criterios habituales del Passive House Institute para obra nueva Passivhaus y rehabilitación EnerPHit de edificio completo establecen respectivamente n50 ≤ 0,6 h⁻¹ y ≤ 1,0 h⁻¹. Revisa la versión de criterios, la modalidad de certificación y las instrucciones del certificador: no todos los casos especiales utilizan el mismo indicador. Un resultado favorable no sustituye las demás verificaciones de certificación.
+Los [criterios habituales](https://passivehousenetwork.org/certification/) del Passive House Institute para obra nueva Passivhaus y rehabilitación EnerPHit de edificio completo establecen respectivamente n50 ≤ 0,6 h⁻¹ y ≤ 1,0 h⁻¹. Revisa la versión de criterios, la modalidad de certificación y las instrucciones del certificador: no todos los casos especiales utilizan el mismo indicador. Un resultado favorable no sustituye las demás verificaciones de certificación.
 
 ## Planificación del control de ejecución
 
