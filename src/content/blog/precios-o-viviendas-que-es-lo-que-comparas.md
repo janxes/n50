@@ -1,18 +1,23 @@
 ---
-title: Precios o viviendas, ¿qué es lo que comparas?
-seoTitle: Precios o viviendas, qué es lo que comparas
-slug: precios-o-viviendas-que-es-lo-que-comparas
+title: ¿Cómo saber si la rehabilitación energética de tu vivienda ha funcionado?
+focusKeyword: comprobar rehabilitación energética vivienda
+seoTitle: Cómo comprobar una rehabilitación energética
+slug: comprobar-rehabilitacion-energetica
 description: >-
-  Al comparar presupuestos de construcción o ensayos Blowerdoor, comparar únicamente el precio sin verificar la metodología UNE-EN ISO 9972 puede salir muy caro.
+  Mide la hermeticidad antes y después de rehabilitar tu vivienda para conocer
+  qué ha cambiado y detectar infiltraciones que aún necesitan atención.
 excerpt: >-
-  Al comparar presupuestos de construcción o ensayos Blowerdoor, comparar únicamente el precio sin verificar la metodología UNE-EN ISO 9972 y la calibración del equipo puede salir muy caro.
-category: Guía de Compra
+  Una rehabilitación energética puede mejorar el aislamiento y las ventanas sin
+  resolver todas las infiltraciones de aire. Medir la hermeticidad antes y
+  después de las obras permite comprobar cómo ha cambiado esta prestación de la
+  envolvente, siempre que los ensayos sean comparables. Los resultados
+  complementan otras evaluaciones del comportamiento energético de la vivienda.
+category: Problemas en viviendas
 date: 2026-11-07
 featuredImage:
   src: /images/blog/3-infografia-no-elijas.jpg
   alt: Infografía sobre la elección de ensayos de hermeticidad y calidad en obra.
-sources: >-
-  - [https://www.passivhaus.es](https://www.passivhaus.es)
+sources: "- [https://www.passivhaus.es](https://www.passivhaus.es)"
 draft: false
 ---
 Al analizar dos ofertas para certificar o auditar la envolvente térmica de un edificio, a menudo se compara una cifra aislada en euros. Sin embargo, lo que realmente estás comparando es el confort futuro y la durabilidad de tu vivienda.
