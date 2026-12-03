@@ -1,5 +1,6 @@
 ---
 title: ¿Cómo saber si tu vivienda está bien construida? Lo que revela la hermeticidad
+focusKeyword: comprobar calidad constructiva vivienda
 seoTitle: Cómo comprobar la hermeticidad de tu vivienda
 slug: comprobar-hermeticidad-vivienda
 description: >-
