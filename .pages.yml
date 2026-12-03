@@ -15,6 +15,9 @@ content:
         label: H1 (Título principal del artículo)
         type: string
         required: true
+      - name: focusKeyword
+        label: Frase clave principal (solo referencia interna SEO)
+        type: string
       - name: seoTitle
         label: Título SEO (etiqueta <title> para Google)
         type: string
