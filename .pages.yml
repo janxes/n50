@@ -42,6 +42,7 @@ content:
             - Ensayos Blower Door
             - Termografía
             - Normativa y certificaciones
+            - Diagnóstico y rehabilitación
       - name: date
         label: Fecha de publicación
         type: date
