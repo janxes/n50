@@ -4,7 +4,7 @@ media:
 
 content:
   - name: blog
-    label: Artículos del Blog
+    label: blog n50.es
     type: collection
     path: src/content/blog
     filename: "{fields.slug}.md"
