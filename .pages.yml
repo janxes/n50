@@ -4,7 +4,7 @@ media:
 
 content:
   - name: blog
-    label: blog n50.es
+    label: Blog n50.es
     type: collection
     path: src/content/blog
     filename: "{fields.slug}.md"
@@ -43,9 +43,21 @@ content:
         label: Fecha de publicación
         type: date
         required: true
-      - name: image
-        label: Imagen destacada
-        type: image
+      - name: featuredImage
+        label: Imagen destacada y SEO
+        type: object
+        fields:
+          - name: src
+            label: Archivo de imagen
+            type: image
+            required: true
+          - name: alt
+            label: Texto alternativo (Alt Text para SEO y accesibilidad)
+            type: string
+            required: true
+          - name: caption
+            label: Pie de foto o descripción (opcional)
+            type: string
       - name: sources
         label: Fuentes externas (una URL por línea)
         type: text
