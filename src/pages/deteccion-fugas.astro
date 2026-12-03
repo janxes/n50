@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ArrowRight, CheckCircle2, Thermometer, Wind, Flame } from 'lucide-react';
+---
+
+<Layout
+  title="Detección de Infiltraciones y Termografía Infrarroja | N50.es"
+  description="Localización quirúrgica de fugas de aire, puentes térmicos y defectos de sellado mediante termografía FLIR, lápices de humo trazador y microanemometría."
+>
+  <div class="py-16 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+        <span>Diagnóstico Avanzado</span>
+        <span>·</span>
+        <span>Termografía FLIR & Humo Trazador</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-balance">
+        Detección Quirúrgica de Infiltraciones y Puentes Térmicos
+      </h1>
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+        Un test Blower Door cuantifica la pérdida global, pero la auditoría de fugas localiza exactamente por dónde entra el aire frío, dónde se producen condensaciones y qué juntas fallan.
+      </p>
+    </div>
+  </div>
+
+  <div class="py-16 bg-white text-slate-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          Metodología de localización de fugas
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          Para garantizar que ninguna corriente parásita pase desapercibida, combinamos tres tecnologías complementarias
+          durante la presurización o despresurización del inmueble:
+        </p>
+      </section>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+            <Thermometer class="w-6 h-6" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Termografía Infrarroja FLIR</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Visualiza las diferencias térmicas causadas por la entrada de aire exterior a través de la envolvente, detectando puentes térmicos y discontinuidades en el aislamiento.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <Flame class="w-6 h-6" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Lápices de Humo Trazador</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Permiten seguir de forma visual el flujo cinemático del aire en juntas de ventanas, cajas de persiana, pasos de instalaciones y unercorrientes perimetrales.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
+            <Wind class="w-6 h-6" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Anemometría de Hilo Caliente</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mide con precisión milimétrica la velocidad puntual del aire en m/s que penetra por fisuras concretas, cuantificando la gravedad de cada punto débil.
+          </p>
+        </div>
+      </div>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          Beneficios de la detección temprana
+        </h2>
+        <ul class="space-y-3 text-slate-700">
+          <li class="flex items-start gap-3">
+            <CheckCircle2 class="w-5 h-5 text-[#E30613] shrink-0 mt-0.5" />
+            <span>Evita patologías graves de humedades y aparición de moho por condensación intersticial.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <CheckCircle2 class="w-5 h-5 text-[#E30613] shrink-0 mt-0.5" />
+            <span>Reduce drásticamente la factura energética al sellar las infiltraciones ocultas.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <CheckCircle2 class="w-5 h-5 text-[#E30613] shrink-0 mt-0.5" />
+            <span>Garantiza el éxito en la certificación Passivhaus o la entrega de obra nueva sin reclamaciones posteriores.</span>
+          </li>
+        </ul>
+      </section>
+
+      <div class="bg-[#142E43] rounded-2xl p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-2">
+          <h3 class="text-xl font-bold">¿Tienes problemas de corrientes o aireación en tu edificio?</h3>
+          <p class="text-sm text-slate-300">Solicita una auditoría de detección de fugas con termografía y Blower Door.</p>
+        </div>
+        <a
+          href="/contacto"
+          class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-md shrink-0"
+        >
+          <span>Solicitar Auditoría</span>
+          <ArrowRight class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>

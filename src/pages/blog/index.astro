@@ -1,0 +1,82 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { Calendar, ArrowRight, BookOpen } from 'lucide-react';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout
+  title="Blog Técnico de Hermeticidad y Ensayos Blower Door | N50.es"
+  description="Artículos técnicos, guías y casos de ensayo sobre estanqueidad al aire, estándar Passivhaus, termografía infrarroja y normativa UNE-EN ISO 9972."
+>
+  <div class="py-16 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
+      <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+        Divulgación e Ingeniería de Envolventes
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+        Blog Técnico & Casos de Ensayo
+      </h1>
+      <p class="text-base sm:text-lg text-slate-300 max-w-2xl">
+        Artículos especializados sobre hermeticidad al aire, normativa Passivhaus, termografía y optimización energética en edificación.
+      </p>
+    </div>
+  </div>
+
+  <div class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {posts.map((post) => (
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-slate-300 transition-all flex flex-col justify-between group">
+            <div>
+              <a href={`/${post.data.slug}`} class="block relative h-52 overflow-hidden bg-slate-100">
+                <img
+                  src={post.data.featuredImage.src}
+                  alt={post.data.featuredImage.alt}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                {post.data.category && (
+                  <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[#142E43] font-bold text-[10px] font-mono px-2.5 py-1 rounded-md uppercase tracking-wider shadow-xs">
+                    {post.data.category}
+                  </div>
+                )}
+              </a>
+
+              <div class="p-6 space-y-3">
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                  <Calendar class="w-3.5 h-3.5 text-slate-400" />
+                  <time datetime={post.data.date.toISOString()}>
+                    {post.data.date.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })}
+                  </time>
+                </div>
+
+                <h2 class="text-lg font-bold text-slate-900 group-hover:text-[#E30613] transition-colors leading-snug line-clamp-2">
+                  <a href={`/${post.data.slug}`}>
+                    {post.data.title}
+                  </a>
+                </h2>
+
+                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                  {post.data.excerpt}
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 pt-0 border-t border-slate-100 mt-2">
+              <a
+                href={`/${post.data.slug}`}
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-[#142E43] group-hover:text-[#E30613] transition-colors pt-4"
+              >
+                <span>Leer artículo completo</span>
+                <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>

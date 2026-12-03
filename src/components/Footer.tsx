@@ -1,13 +1,12 @@
 import React from 'react';
 import { Logo } from './Logo';
-import { Mail, MapPin, Shield, ArrowUp } from 'lucide-react';
+import { Mail, ArrowUp } from 'lucide-react';
 
 interface FooterProps {
-  onScrollToSection: (id: string) => void;
-  onOpenCloudflareModal: () => void;
+  onOpenCloudflareModal?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenCloudflareModal }) => {
+export const Footer: React.FC<FooterProps> = () => {
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-800 text-xs pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -32,48 +31,33 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenCloudfl
           {/* Nav links */}
           <div className="space-y-3">
             <div className="font-bold text-white text-xs uppercase tracking-wider font-mono">
-              Servicios
+              Navegación
             </div>
             <ul className="space-y-2 text-xs">
               <li>
-                <button
-                  onClick={() => onScrollToSection('servicios')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Viviendas Unifamiliares
-                </button>
+                <a href="/" className="hover:text-white transition-colors">
+                  Inicio
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('servicios')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Certificación Passivhaus
-                </button>
+                <a href="/ensayo-blower-door" className="hover:text-white transition-colors">
+                  Ensayo Blower Door (ISO 9972)
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('servicios')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Ensayos Intermedios en Obra
-                </button>
+                <a href="/deteccion-fugas" className="hover:text-white transition-colors">
+                  Detección de Infiltraciones
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('servicios')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Edificios Colectivos y Terciario
-                </button>
+                <a href="/blog" className="hover:text-white transition-colors">
+                  Blog Técnico
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('servicios')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Localización Quirúrgica de Fugas
-                </button>
+                <a href="/contacto" className="hover:text-white transition-colors">
+                  Contacto y Presupuesto
+                </a>
               </li>
             </ul>
           </div>
@@ -85,93 +69,48 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToSection, onOpenCloudfl
             </div>
             <ul className="space-y-2 text-xs">
               <li>
-                <button
-                  onClick={() => onScrollToSection('cobertura')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Madrid (Sede y Base)
-                </button>
+                <span className="text-slate-300">Madrid (Sede y Base)</span>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('cobertura')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Castilla y León (9 provincias)
-                </button>
+                <span className="text-slate-300">Castilla y León (9 provincias)</span>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('cobertura')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Principado de Asturias
-                </button>
+                <span className="text-slate-300">Principado de Asturias</span>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('cobertura')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Cantabria
-                </button>
+                <span className="text-slate-300">Cantabria</span>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('cobertura')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Euskadi (País Vasco)
-                </button>
+                <span className="text-slate-300">Euskadi (País Vasco)</span>
               </li>
             </ul>
           </div>
 
-          {/* Herramientas y Exportación */}
+          {/* Herramientas */}
           <div className="space-y-3">
             <div className="font-bold text-white text-xs uppercase tracking-wider font-mono">
-              Herramientas
+              Normativa & AEO
             </div>
             <ul className="space-y-2 text-xs">
               <li>
-                <button
-                  onClick={() => onScrollToSection('simulador')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <a href="/ensayo-blower-door" className="hover:text-white transition-colors">
+                  Norma UNE-EN ISO 9972
+                </a>
+              </li>
+              <li>
+                <a href="/#simulador" className="hover:text-white transition-colors">
                   Simulador de Presión 50 Pa
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('calculador')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
+                <a href="/#calculador" className="hover:text-white transition-colors">
                   Calcula tu Ensayo
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onScrollToSection('aeo-faq')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Preguntas Frecuentes & Normativa
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onScrollToSection('blog')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Artículos & Casos de Ensayo
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={onOpenCloudflareModal}
-                  className="text-amber-400 hover:text-amber-300 font-semibold cursor-pointer text-left"
-                >
-                  Ver kit de código para Cloudflare Pages
-                </button>
+                <a href="/blog" className="hover:text-white transition-colors">
+                  Casos de Estudio
+                </a>
               </li>
             </ul>
           </div>

@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ArrowRight, CheckCircle2, Shield, FileText, Gauge } from 'lucide-react';
+---
+
+<Layout
+  title="Ensayo Blower Door Oficial UNE-EN ISO 9972 | N50.es"
+  description="Servicio profesional de ensayo Blower Door bajo norma UNE-EN ISO 9972 y estándar Passivhaus. Medición de hermeticidad y n50 en Madrid, Castilla y León, Asturias, Cantabria y Euskadi."
+>
+  <div class="py-16 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+      <div class="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+        <span>Norma UNE-EN ISO 9972</span>
+        <span>·</span>
+        <span>Estándar Passivhaus</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-balance">
+        Ensayo Blower Door: Medición Oficial de Hermeticidad
+      </h1>
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+        El test de estanqueidad al aire (Blower Door) es el procedimiento técnico reconocido internacionalmente
+        para cuantificar las infiltraciones parásitas en la envolvente térmica de un edificio.
+      </p>
+    </div>
+  </div>
+
+  <div class="py-16 bg-white text-slate-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          ¿En qué consiste el ensayo y cómo se realiza?
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          Utilizamos el sistema de calibración mundial <strong>Minneapolis BlowerDoor</strong>, acoplado de forma estanca
+          en la puerta principal o ventana de acceso de la vivienda o edificio. Mediante un ventilador regulado electrónicamente
+          y un manómetro digital de alta precisión (DG-1000), creamos presiones y depresiones controladas en el interior del recinto
+          hasta alcanzar los 50 Pascales de diferencia respecto al exterior.
+        </p>
+        <p class="text-base text-slate-600 leading-relaxed">
+          El caudal de aire necesario para mantener dicha diferencia permite calcular con exactitud matemática el ratio <strong>n50 (renovaciones por hora)</strong>,
+          indicador clave exigido tanto por el Código Técnico de la Edificación (CTE DB-HE) como por el Passive House Institute.
+        </p>
+      </section>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
+          <div className="w-10 h-10 rounded-xl bg-red-100 text-[#E30613] flex items-center justify-center font-bold">
+            01
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Método A (Edificio en uso / Preparado)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Se ensaya el edificio con sus elementos de ventilación intencionados sellados de forma específica según norma para aislar la permeabilidad exclusiva de la envolvente.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
+          <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold">
+            02
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Método B (Ensayo de la Envolvente)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Se sellan todas las entradas y salidas de aire ajenas a la propia barrera de hermeticidad constructiva para evaluar la calidad de ejecución pura de carpinterías y juntas.
+          </p>
+        </div>
+      </div>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          ¿Cuándo es obligatorio o recomendable realizarlo?
+        </h2>
+        <ul class="space-y-3 text-slate-700">
+          <li class="flex items-start gap-3">
+            <CheckCircle2 class="w-5 h-5 text-[#E30613] shrink-0 mt-0.5" />
+            <span><strong>Certificación Passivhaus:</strong> Obligatorio para certificar edificios bajo estándar Passivhaus (requisito n50 &le; 0.60 h⁻¹).</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <CheckCircle2 class="w-5 h-5 text-[#E30613] shrink-0 mt-0.5" />
+            <span><strong>Obra nueva y CTE:</strong> Para justificar los requerimientos de demanda energética y compacidad en proyectos de edificación residencial y terciaria.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <CheckCircle2 class="w-5 h-5 text-[#E30613] shrink-0 mt-0.5" />
+            <span><strong>En fase intermedia de obra:</strong> Realizar la prueba antes de colocar trasdosados y falsos techos permite localizar y corregir fugas a coste cero.</span>
+          </li>
+        </ul>
+      </section>
+
+      <div class="bg-[#142E43] rounded-2xl p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-2">
+          <h3 class="text-xl font-bold">¿Necesitas un ensayo oficial Blower Door?</h3>
+          <p class="text-sm text-slate-300">Desplazamos nuestros equipos a Madrid, Castilla y León, Asturias, Cantabria y Euskadi.</p>
+        </div>
+        <a
+          href="/contacto"
+          class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-md shrink-0"
+        >
+          <span>Solicitar Presupuesto</span>
+          <ArrowRight class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>

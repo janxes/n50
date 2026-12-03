@@ -1,0 +1,90 @@
+---
+import { Navbar } from '../components/Navbar';
+import { Footer } from '../components/Footer';
+import '../index.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  jsonLd?: object | object[];
+}
+
+const {
+  title = 'N50.es Blowerdoor Test - Ensayos de Hermeticidad',
+  description = 'Ensayos Blowerdoor y diagnóstico de hermeticidad para viviendas, edificios y Passivhaus en Madrid, Castilla y León, Asturias, Cantabria y Euskadi.',
+  canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : 'https://n50.es/',
+  ogImage = 'https://n50.es/images/blower_door_model3_web_optimizada.webp',
+  jsonLd
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="qnRDllXqB7VTYOKswqnLGcIddxOfbE6-TOaPzdvuUek" />
+    
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="blowerdoor test, ensayo blowerdoor, hermeticidad al aire, passivhaus n50, infiltraciones de aire, test de estanqueidad, une-en iso 9972, minneapolis blowerdoor, termografia, blowerdoor madrid, castilla y leon, asturias, cantabria, euskadi" />
+    <meta name="author" content="N50.es Blowerdoor Test" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="N50.es" />
+    <meta property="og:locale" content="es_ES" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Global JSON-LD Schema -->
+    {jsonLd ? (
+      Array.isArray(jsonLd) ? (
+        jsonLd.map(schema => (
+          <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+        ))
+      ) : (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    ) : (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": ["ProfessionalService", "EngineeringService"],
+        "name": "N50.es Blowerdoor Test",
+        "url": "https://n50.es",
+        "email": "hola@n50.es",
+        "description": "Empresa especializada en ensayos de hermeticidad al aire mediante sistema Minneapolis BlowerDoor según UNE-EN ISO 9972 y estándar Passivhaus.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Madrid",
+          "addressCountry": "ES"
+        },
+        "areaServed": ["Comunidad de Madrid", "Castilla y León", "Principado de Asturias", "Cantabria", "País Vasco (Euskadi)"]
+      })} />
+    )}
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans selection:bg-[#E30613] selection:text-white">
+    <Navbar client:load />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer client:load />
+  </body>
+</html>

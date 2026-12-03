@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ContactForm } from '../components/ContactForm';
+---
+
+<Layout
+  title="Contacto y Presupuesto de Ensayo Blower Door | N50.es"
+  description="Solicita presupuesto para ensayos Blower Door, certificación Passivhaus y detección de fugas en Madrid, Castilla y León, Asturias, Cantabria y Euskadi. Respuesta rápida en 24h."
+>
+  <div class="py-16 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4 text-center">
+      <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+        Atención Técnica Directa
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+        Solicita tu Presupuesto para Ensayo Blower Door
+      </h1>
+      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
+        Completa el formulario o escríbenos a <a href="mailto:hola@n50.es" class="text-white font-bold underline">hola@n50.es</a>. Te responderemos en menos de 24 horas con una propuesta adaptada a tu proyecto.
+      </p>
+    </div>
+  </div>
+
+  <ContactForm client:load />
+</Layout>

@@ -1,0 +1,215 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import { Calendar, Clock, ArrowRight, ArrowLeft, ExternalLink } from 'lucide-react';
+import { parseSources, extractFaqs } from '../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const sourcesUrls = parseSources(post.data.sources);
+const faqs = extractFaqs(post.body || '');
+
+const canonicalUrl = `https://n50.es/${post.data.slug}`;
+const readingMinutes = Math.max(1, Math.round((post.body || '').split(/\s+/).length / 180));
+
+// Schema JSON-LD Graph
+const jsonLdGraph: any[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.data.seoTitle || post.data.title,
+    "description": post.data.description,
+    "image": post.data.featuredImage.src ? `https://n50.es${post.data.featuredImage.src}` : 'https://n50.es/images/blower_door_model3_web_optimizada.webp',
+    "datePublished": post.data.date.toISOString(),
+    "dateModified": post.data.date.toISOString(),
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": canonicalUrl
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "N50.es Blowerdoor Test",
+      "url": "https://n50.es"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "N50.es Blowerdoor Test",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://n50.es/logo-n50.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://n50.es" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://n50.es/blog" },
+      { "@type": "ListItem", "position": 3, "name": post.data.title, "item": canonicalUrl }
+    ]
+  }
+];
+
+if (faqs.length > 0) {
+  jsonLdGraph.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  });
+}
+---
+
+<Layout
+  title={`${post.data.seoTitle || post.data.title} | N50.es Blowerdoor Test`}
+  description={post.data.description}
+  canonical={canonicalUrl}
+  ogImage={post.data.featuredImage.src ? `https://n50.es${post.data.featuredImage.src}` : undefined}
+  jsonLd={jsonLdGraph}
+>
+  <article class="min-h-screen bg-slate-50 py-12 text-slate-900">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Navigation & Breadcrumbs Bar */}
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-slate-200">
+        <a
+          href="/blog"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:text-[#E30613] bg-white rounded-lg border border-slate-200 shadow-xs hover:border-[#E30613] transition-all"
+        >
+          <ArrowLeft class="w-4 h-4" />
+          <span>Volver al blog</span>
+        </a>
+
+        <nav class="flex items-center gap-2 text-xs font-mono text-slate-500" aria-label="Migas de pan">
+          <a href="/" class="hover:text-slate-800">Inicio</a>
+          <span>/</span>
+          <a href="/blog" class="hover:text-slate-800">Blog</a>
+          <span>/</span>
+          <span class="text-[#E30613] font-semibold truncate max-w-[200px]">
+            {post.data.slug}
+          </span>
+        </nav>
+      </div>
+
+      {/* Article Header Card */}
+      <header class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs mb-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="bg-[#142E43] text-white font-mono text-[11px] font-bold px-3 py-1 rounded-md uppercase tracking-wider">
+            {post.data.category || 'Ingeniería Passivhaus'}
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+          {post.data.title}
+        </h1>
+
+        <div class="flex flex-wrap items-center gap-6 text-xs text-slate-500 border-t border-slate-100 pt-4">
+          <div class="flex items-center gap-1.5">
+            <Calendar class="w-4 h-4 text-slate-400" />
+            <time datetime={post.data.date.toISOString()}>
+              Publicado el {post.data.date.toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' })}
+            </time>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <Clock class="w-4 h-4 text-slate-400" />
+            <span>Lectura estimada: ~{readingMinutes} min</span>
+          </div>
+        </div>
+      </header>
+
+      {/* Featured Image */}
+      {post.data.featuredImage?.src && (
+        <figure class="mb-10 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-md">
+          <img
+            src={post.data.featuredImage.src}
+            alt={post.data.featuredImage.alt}
+            class="w-full max-h-[500px] object-cover"
+            loading="eager"
+          />
+          {post.data.featuredImage.caption && (
+            <figcaption class="p-3 text-center text-xs text-slate-500 bg-white border-t border-slate-100">
+              {post.data.featuredImage.caption}
+            </figcaption>
+          )}
+        </figure>
+      )}
+
+      {/* Full Article Content */}
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-12 shadow-xs mb-12">
+        <div class="article-html-content">
+          <Content />
+        </div>
+
+        {/* Sources & References */}
+        {sourcesUrls.length > 0 && (
+          <div class="mt-12 pt-6 border-t border-slate-200 space-y-3">
+            <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+              Fuentes y referencias bibliográficas
+            </h3>
+            <ul class="space-y-1.5">
+              {sourcesUrls.map((url) => (
+                <li>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-xs text-[#142E43] hover:text-[#E30613] font-medium break-all"
+                  >
+                    <span>{url}</span>
+                    <ExternalLink class="w-3 h-3 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {/* CTA Conversion Banner at End of Article */}
+      <section class="bg-gradient-to-r from-[#142E43] to-slate-900 rounded-2xl p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border-l-8 border-[#E30613]">
+        <div class="space-y-2 max-w-xl">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#E30613]">
+            Asegura tu envolvente térmica y Passivhaus
+          </div>
+          <h3 class="text-2xl font-extrabold tracking-tight">
+            ¿Quieres comprobar la estanqueidad real de tu proyecto?
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Realizamos ensayos Blowerdoor oficiales UNE-EN ISO 9972 y detección termográfica de fugas
+            en Madrid, Castilla y León, Asturias, Cantabria y Euskadi.
+          </p>
+        </div>
+        <div class="shrink-0 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+          <a
+            href="/contacto"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] active:scale-[0.98] transition-all rounded-xl shadow-md"
+          >
+            <span>Pedir Presupuesto</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+          <a
+            href="/blog"
+            class="inline-flex items-center justify-center gap-2 px-4 py-3.5 text-xs font-bold text-slate-200 hover:text-white bg-white/10 hover:bg-white/20 rounded-xl transition-all"
+          >
+            <span>Más Artículos</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </article>
+</Layout>

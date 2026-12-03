@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Hero } from '../components/Hero';
+import { DiagnosticTech } from '../components/DiagnosticTech';
+import { ManometerSimulator } from '../components/ManometerSimulator';
+import { ServicesGrid } from '../components/ServicesGrid';
+import { BlowerdoorCalculator } from '../components/BlowerdoorCalculator';
+import { GeographicCoverage } from '../components/GeographicCoverage';
+import { AeoKnowledgeBase } from '../components/AeoKnowledgeBase';
+import { ContactForm } from '../components/ContactForm';
+---
+
+<Layout
+  title="N50.es Blowerdoor Test - Ensayos de Hermeticidad y Passivhaus"
+  description="Ensayos Blowerdoor oficiales UNE-EN ISO 9972 y diagnóstico de hermeticidad para viviendas, edificios y Passivhaus en Madrid, Castilla y León, Asturias, Cantabria y Euskadi."
+>
+  <Hero client:load />
+  <DiagnosticTech />
+  <ManometerSimulator client:load />
+  <ServicesGrid />
+  <BlowerdoorCalculator client:load />
+  <GeographicCoverage />
+  <AeoKnowledgeBase />
+  <div id="contacto">
+    <ContactForm client:load />
+  </div>
+</Layout>
