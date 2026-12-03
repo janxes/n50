@@ -27,7 +27,7 @@ sources: >-
   [https://www.saena.de/qualitaetssicherung-12264.html](https://www.saena.de/qualitaetssicherung-12264.html)
 draft: false
 ---
-> Una rehabilitación energética puede mejorar el aislamiento y las ventanas sin resolver todas las infiltraciones de aire. Medir la hermeticidad antes y después de las obras permite comprobar cómo ha cambiado esta prestación de la envolvente, siempre que los ensayos sean comparables. Los resultados complementan otras evaluaciones del comportamiento energético de la vivienda.
+> Una rehabilitación energética puede mejorar el aislamiento y las ventanas sin resolver todas las infiltraciones de aire. Medir la hermeticidad antes y después de las obras permite comprobar cómo ha cambiado esta prestación de la envolvente, siempre que los ensayos sean comparables. Los [resultados complementan otras evaluaciones](https://www.saena.de/qualitaetssicherung-12264.html) del comportamiento energético de la vivienda.
 
 ## Antes de reformar: establecer un punto de partida
 
@@ -45,7 +45,7 @@ El ensayo final caracteriza la hermeticidad alcanzada. Para comparar con el inic
 
 Aunque no exista medición previa, todavía se puede medir el estado actual y localizar infiltraciones. Lo que no se podrá determinar con rigor es cuánto ha mejorado respecto al estado anterior sin datos comparables. Si la reforma tenía una prestación contractual definida, facilita la documentación al técnico.
 
-La hermeticidad debe ir acompañada de una ventilación adecuada. No conviene eliminar entradas de aire previstas sin estudiar el sistema. Para evaluar el resultado energético completo pueden ser necesarios cálculos, mediciones de consumo ajustadas a condiciones de uso y clima, o comprobaciones de aislamiento y ventilación.
+La hermeticidad debe ir acompañada de una ventilación adecuada. No conviene eliminar entradas de aire previstas sin estudiar el sistema. Para [evaluar el resultado energético](https://www.saena.de/qualitaetssicherung-12264.html) completo pueden ser necesarios cálculos, mediciones de consumo ajustadas a condiciones de uso y clima, o comprobaciones de aislamiento y ventilación.
 
 ## Preguntas frecuentes
 
