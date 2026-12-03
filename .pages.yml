@@ -7,21 +7,38 @@ content:
     label: Artículos del Blog
     type: collection
     path: src/content/blog
+    filename: "{fields.slug}.md"
     view:
-      fields: [ title, date, draft ]
+      fields: [ title, category, date, draft ]
     fields:
       - name: title
-        label: Título del artículo
+        label: H1 (Título principal del artículo)
+        type: string
+        required: true
+      - name: seoTitle
+        label: Título SEO (etiqueta <title> para Google)
         type: string
         required: true
       - name: slug
-        label: URL (slug sin barras ni espacios)
+        label: URL (slug, ej. comprobar-hermeticidad-vivienda)
         type: string
         required: true
       - name: description
         label: Metadescripción SEO (máx. 155 caracteres)
         type: text
         required: true
+      - name: excerpt
+        label: Extracto (resumen para listados del blog)
+        type: text
+      - name: category
+        label: Categoría
+        type: select
+        options:
+          values:
+            - Problemas en viviendas
+            - Ensayos Blower Door
+            - Termografía
+            - Normativa y certificaciones
       - name: date
         label: Fecha de publicación
         type: date
@@ -29,6 +46,9 @@ content:
       - name: image
         label: Imagen destacada
         type: image
+      - name: sources
+        label: Fuentes externas (una URL por línea)
+        type: text
       - name: draft
         label: Borrador (ocultar en la web)
         type: boolean
