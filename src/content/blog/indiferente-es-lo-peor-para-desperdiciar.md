@@ -17,31 +17,51 @@ excerpt: >-
 category: Problemas en viviendas
 date: 2026-11-18
 featuredImage:
-  src: /images/blog/comparar-2-presupuestos.jpg
-  alt: Comparativa de ensayos de hermeticidad y envolvente en edificación.
+  src: /images/blog/casa-fria-calefaccion-infiltraciones-blog-foto.webp
+  alt: >-
+    Salón contemporáneo en invierno con técnico usando anemómetro junto al
+    encuentro de ventana.
 sources: >-
   -
-  [https://www.iso.org/standard/72951.html](https://www.iso.org/standard/72951.html)
+  [https://www.cambridgebs.co.uk/more/help-centre/faqs-and-guides/greener-living/guides-on-greener-living/a-beginners-guide-to-airtightness-and-home-retrofit](https://www.cambridgebs.co.uk/more/help-centre/faqs-and-guides/greener-living/guides-on-greener-living/a-beginners-guide-to-airtightness-and-home-retrofit)
+
+  - [https://www.blowerdoor.de/](https://www.blowerdoor.de/)
 draft: false
 ---
-En edificación Passivhaus y arquitectura de alta eficiencia, la indiferencia frente a las infiltraciones parásitas es el factor de mayor sobrecoste en climatización a lo largo del ciclo de vida del edificio.
+> Si tu casa sigue fría aunque tengas la calefacción encendida, las infiltraciones de aire pueden ser una de las causas. También pueden intervenir el aislamiento, los puentes térmicos, la ventilación o la climatización. Un diagnóstico de hermeticidad ayuda a investigar las entradas de aire no previstas y evita decidir una reforma únicamente por intuición.
 
-## ¿Por qué la estanqueidad al aire no puede ser negociable?
+## ¿Por qué una casa puede resultar incómoda?
 
-Cuando el aire exterior atraviesa la envolvente sin control a través de cajas de persiana no estancas, pasos de tuberías o encuentros entre carpintería y fábrica, no solo se escapa energía calorífica:
+La sensación térmica depende de la temperatura del aire, de las superficies que nos rodean y del movimiento del aire, entre otros factores. Una corriente localizada puede hacer incómoda una zona incluso con una temperatura ambiente aparentemente adecuada. También puede sentirse frío cerca de una superficie fría sin que exista una fuga en ese punto.
 
-- **Condensaciones intersticiales:** El aire interior cargado de vapor condensa al contactar con puntos fríos de la estructura, degradando aislamientos térmicos y pudriendo entramados de madera.
-- **Confort acústico comprometido:** Donde entra el aire, entra el ruido del tráfico y del entorno urbano.
-- **Ineficacia de la ventilación mecánica:** Los recuperadores de calor de doble flujo pierden drásticamente su rendimiento si la envolvente no alcanza al menos n50 &le; 1,0 h⁻¹ (o &le; 0,60 h⁻¹ en Passivhaus).
+## ¿Por dónde puede entrar el aire?
 
-> Un ensayo Blowerdoor intermedio ejecutado antes de cerrar los trasdosados permite identificar y sellar el 95% de los puntos críticos a coste prácticamente nulo.
+Las uniones entre ventanas y muros, los cajones de persianas, los registros, los enchufes y los pasos de instalaciones son lugares que conviene investigar si aparecen corrientes. El recorrido del aire puede comenzar lejos del punto donde se percibe. No todas las entradas son defectos: algunas forman parte del sistema previsto de ventilación.
 
-En N50.es realizamos ensayos con la instrumentación Minneapolis BlowerDoor estándar mundial, garantizando mediciones rigurosas bajo norma UNE-EN ISO 9972.
+## Cómo pasar de la sensación a la medición
+
+Un ensayo Blower Door permite caracterizar la permeabilidad al aire de un recinto mediante diferencias de presión controladas. La localización de fugas con instrumentos complementarios ayuda a identificar caminos del aire. La cámara termográfica registra temperaturas superficiales aparentes; una zona fría por sí sola no demuestra una infiltración. El técnico debe interpretar las imágenes teniendo en cuenta las condiciones ambientales y otras posibles causas.
+
+## Antes de gastar en una solución
+
+Anota cuándo notas el frío, en qué habitaciones, si coincide con viento y si ocurre cerca de elementos concretos. Facilita información sobre reformas, calefacción y ventilación. Con estas observaciones se puede orientar una inspección. No selles rejillas ni manipules instalaciones de combustión por tu cuenta. Si no existen infiltraciones relevantes, quizá sea necesario estudiar el aislamiento, la distribución del calor o el sistema de climatización.
+
+El objetivo de medir no es encontrar a toda costa un defecto: es descartar hipótesis y tomar decisiones con mejores datos.
 
 ## Preguntas frecuentes
 
-### ¿Cuándo debe realizarse el ensayo intermedio?
-Justo después de finalizar la colocación de la membrana hermética o barrera de vapor y antes de la instalación de tabiquería seca o trasdosados.
+### ¿Entra aire por una ventana cerrada: está mal instalada?
 
-### ¿Qué se necesita en obra para realizar la prueba?
-Puntos de luz de 230V y que todas las carpinterías exteriores estén instaladas y cerradas.
+No necesariamente; hay que localizar el recorrido y distinguir juntas, ventilación y otros fenómenos.
+
+### ¿Puede una casa aislada tener infiltraciones?
+
+Sí, aislamiento y hermeticidad son prestaciones distintas.
+
+### ¿Se puede hacer el ensayo en verano?
+
+Sí, si las condiciones de ensayo lo permiten; la termografía requiere condiciones apropiadas.
+
+---
+
+Explícanos qué notas en casa, dónde ocurre y en qué localidad se encuentra. N50.es puede valorar si una medición de hermeticidad es el siguiente paso adecuado.
