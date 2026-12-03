@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import { Calendar, ArrowRight, BookOpen } from 'lucide-react';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const latestPosts = allPosts
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<section class="py-20 bg-slate-50 border-t border-slate-200/60">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2 bg-[#142E43]/5 text-[#142E43] px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider">
+          <BookOpen class="w-3.5 h-3.5 text-[#E30613]" />
+          <span>Divulgación Técnica</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Últimos Artículos del Blog
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-2xl">
+          Conoce en profundidad la normativa UNE-EN ISO 9972, casos reales de ensayos Blower Door y claves técnicas para optimizar la envolvente térmica.
+        </p>
+      </div>
+
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-2 px-5 py-3.5 text-xs font-bold text-white bg-[#142E43] hover:bg-[#1e4463] rounded-xl shadow-sm transition-all shrink-0"
+      >
+        <span>Ver todos los artículos</span>
+        <ArrowRight class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {latestPosts.map((post) => (
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-slate-300 transition-all flex flex-col justify-between group">
+          <div>
+            <a href={`/${post.data.slug}`} class="block relative h-52 overflow-hidden bg-slate-100">
+              <img
+                src={post.data.featuredImage.src}
+                alt={post.data.featuredImage.alt}
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              {post.data.category && (
+                <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[#142E43] font-bold text-[10px] font-mono px-2.5 py-1 rounded-md uppercase tracking-wider shadow-xs">
+                  {post.data.category}
+                </div>
+              )}
+            </a>
+
+            <div class="p-6 space-y-3">
+              <div class="flex items-center gap-2 text-xs text-slate-400">
+                <Calendar class="w-3.5 h-3.5 text-slate-400" />
+                <time datetime={post.data.date.toISOString()}>
+                  {post.data.date.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })}
+                </time>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#E30613] transition-colors leading-snug line-clamp-2">
+                <a href={`/${post.data.slug}`}>
+                  {post.data.title}
+                </a>
+              </h3>
+
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                {post.data.excerpt}
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 pt-0 border-t border-slate-100 mt-2">
+            <a
+              href={`/${post.data.slug}`}
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-[#142E43] group-hover:text-[#E30613] transition-colors pt-4"
+            >
+              <span>Leer artículo completo</span>
+              <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

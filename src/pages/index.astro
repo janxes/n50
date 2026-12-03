@@ -6,6 +6,7 @@ import { ManometerSimulator } from '../components/ManometerSimulator';
 import { ServicesGrid } from '../components/ServicesGrid';
 import { BlowerdoorCalculator } from '../components/BlowerdoorCalculator';
 import { GeographicCoverage } from '../components/GeographicCoverage';
+import LatestBlogPosts from '../components/LatestBlogPosts.astro';
 import { AeoKnowledgeBase } from '../components/AeoKnowledgeBase';
 import { ContactForm } from '../components/ContactForm';
 ---
@@ -20,6 +21,7 @@ import { ContactForm } from '../components/ContactForm';
   <ServicesGrid />
   <BlowerdoorCalculator client:load />
   <GeographicCoverage />
+  <LatestBlogPosts />
   <AeoKnowledgeBase />
   <div id="contacto">
     <ContactForm client:load />
