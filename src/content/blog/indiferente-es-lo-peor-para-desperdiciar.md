@@ -1,18 +1,27 @@
 ---
-title: Indiferente es lo peor para desperdiciar
-seoTitle: Indiferente es lo peor para desperdiciar
-slug: indiferente-es-lo-peor-para-desperdiciar
+title: >-
+  Mi casa es fría aunque tenga calefacción: cómo descubrir por dónde entra el
+  aire
+focusKeyword: mi casa es fría aunque tenga calefacción
+seoTitle: "Mi casa es fría con calefacción: posibles infiltraciones"
+slug: casa-fria-calefaccion-infiltraciones
 description: >-
-  Criterios esenciales de hermeticidad y envolvente térmica en ensayos Blowerdoor: por qué la indiferencia en el sellado de juntas multiplica las pérdidas energéticas.
+  Si tu casa no se calienta o tiene corrientes, descubre cómo investigar
+  infiltraciones de aire y cuándo conviene realizar un ensayo Blower Door.
 excerpt: >-
-  Criterios esenciales de hermeticidad y envolvente térmica en ensayos Blowerdoor: por qué la indiferencia en el sellado de juntas multiplica las pérdidas energéticas y cómo auditar cada infiltración.
-category: Eficiencia
-date: 2026-11-07
+  Si tu casa sigue fría aunque tengas la calefacción encendida, las
+  infiltraciones de aire pueden ser una de las causas. También pueden intervenir
+  el aislamiento, los puentes térmicos, la ventilación o la climatización. Un
+  diagnóstico de hermeticidad ayuda a investigar las entradas de aire no
+  previstas y evita decidir una reforma únicamente por intuición.
+category: Problemas en viviendas
+date: 2026-11-18
 featuredImage:
   src: /images/blog/comparar-2-presupuestos.jpg
   alt: Comparativa de ensayos de hermeticidad y envolvente en edificación.
 sources: >-
-  - [https://www.iso.org/standard/72951.html](https://www.iso.org/standard/72951.html)
+  -
+  [https://www.iso.org/standard/72951.html](https://www.iso.org/standard/72951.html)
 draft: false
 ---
 En edificación Passivhaus y arquitectura de alta eficiencia, la indiferencia frente a las infiltraciones parásitas es el factor de mayor sobrecoste en climatización a lo largo del ciclo de vida del edificio.
