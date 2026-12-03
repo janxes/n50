@@ -1,18 +1,24 @@
 ---
-title: Predecir el gasto energético antes de habitar
-seoTitle: Predecir el gasto energético antes de habitar
-slug: predecir-el-gasto
+title: "Antes de comprar una casa: cómo comprobar sus infiltraciones de aire"
+seoTitle: "Inspección antes de comprar casa: hermeticidad"
+slug: inspeccion-hermeticidad-antes-comprar-casa
 description: >-
-  Cómo el test de hermeticidad a 50 Pascales permite proyectar con precisión milimétrica la factura real de calefacción y refrigeración antes de entregar las llaves.
+  Antes de comprar una vivienda, descubre qué puede medir un Blower Door, qué
+  debes acordar con el vendedor y qué otras comprobaciones conviene realizar
 excerpt: >-
-  Cómo el test de hermeticidad a 50 Pascales permite proyectar con precisión milimétrica la factura real de calefacción y refrigeración antes de entregar las llaves de la obra.
-category: Cálculo Técnico
+  Antes de comprar una vivienda puedes investigar cómo responde su envolvente
+  frente a las infiltraciones de aire. Un ensayo Blower Door permite medir esa
+  prestación si el vendedor autoriza el acceso y existen condiciones adecuadas.
+  Complementa una inspección técnica previa a la compra, pero no sustituye la
+  evaluación general del inmueble.
+category: Problemas en viviendas
 date: 2026-11-07
 featuredImage:
   src: /images/blog/blower_door_model3_web_optimizada.webp
   alt: Equipo Minneapolis BlowerDoor montado en vivienda unifamiliar.
 sources: >-
-  - [https://www.iso.org/standard/72951.html](https://www.iso.org/standard/72951.html)
+  -
+  [https://www.iso.org/standard/72951.html](https://www.iso.org/standard/72951.html)
 draft: false
 ---
 ¿Es posible saber cuánto costará mantener una casa a 21°C en pleno invierno antes de entrar a vivir? La respuesta técnica es sí, siempre que se mida la tasa de renovación de aire a 50 Pascales (n50).
