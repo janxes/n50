@@ -38,13 +38,13 @@ Los acabados, la carpintería y el aspecto general son importantes, pero no perm
 
 ## Cómo se comprueba la hermeticidad
 
-El ensayo Blower Door utiliza un ventilador instalado en un hueco exterior y un manómetro para generar y medir diferencias de presión controladas. A partir de los caudales medidos se caracteriza la permeabilidad al aire del recinto. El indicador n50 expresa el caudal a 50 pascales en relación con el volumen interior de referencia; no describe las renovaciones reales en condiciones normales de uso.
+El ensayo [Blower Door utiliza un ventilador](https://www.saena.de/qualitaetssicherung-12264.html) instalado en un hueco exterior y un manómetro para generar y medir diferencias de presión controladas. A partir de los caudales medidos se caracteriza la permeabilidad al aire del recinto. El indicador n50 expresa el caudal a 50 pascales en relación con el volumen interior de referencia; no describe las renovaciones reales en condiciones normales de uso.
 
 Si el encargo incluye localización de fugas, el técnico puede complementar la medición con humo trazador, anemometría y, cuando las condiciones sean adecuadas, termografía. Esto ayuda a distinguir dónde merece la pena investigar. Una medición global no permite atribuir automáticamente todo el caudal a un elemento concreto.
 
 ## Cuándo merece la pena medir
 
-En una vivienda nueva, el ensayo puede aportar información antes de la recepción o cuando se detectan corrientes después de la entrega. Durante la construcción, una comprobación cuando la capa hermética está ejecutada y aún accesible permite investigar puntos débiles antes de ocultarlos. En una casa existente, sirve para establecer un punto de partida incluso si no hay un objetivo de certificación.
+En una vivienda nueva, el ensayo [puede aportar información](https://www.vpb.de/regionalbueros/berlin/blower-door-test-berlin) antes de la recepción o cuando se detectan corrientes después de la entrega. Durante la construcción, una comprobación cuando la capa hermética está ejecutada y aún accesible permite investigar puntos débiles antes de ocultarlos. En una casa existente, sirve para establecer un punto de partida incluso si no hay un objetivo de certificación.
 
 ## Qué debes pedir al contratarlo
 
@@ -58,7 +58,7 @@ Sí, si es posible preparar el recinto y el objetivo está bien definido.
 
 ### ¿Un resultado bajo demuestra que todo está bien construido?
 
-No. Describe la hermeticidad del recinto bajo las condiciones de ensayo.
+1. Describe la hermeticidad del recinto bajo las condiciones de ensayo.
 
 ### ¿Sirve para reclamar un defecto?
 
