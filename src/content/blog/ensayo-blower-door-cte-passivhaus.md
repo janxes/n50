@@ -38,7 +38,7 @@ draft: false
 
 ## CTE DB-HE1: requisito y procedimiento no son lo mismo
 
-En el marco del DB-HE modificado por los reales decretos 732/2019 y 450/2022, los edificios nuevos de uso residencial privado con superficie útil total superior a 120 m² están sujetos al límite de n50 de la tabla 3.1.3.b-HE1, dependiente de la compacidad. El Anejo H contempla la determinación mediante ensayo o valores de referencia en las condiciones previstas. Por tanto, no debe confundirse la exigencia con una obligación universal de medir en todas las viviendas. Comprueba la versión aplicable al expediente y las condiciones contractuales. 
+En el marco del DB-HE modificado por los reales decretos 732/2019 y 450/2022, los edificios nuevos de uso residencial privado con superficie útil total superior a 120 m² están sujetos al límite de n50 de la tabla 3.1.3.b-HE1, dependiente de la compacidad. El Anejo H contempla la determinación mediante ensayo o valores de referencia en las condiciones previstas. Por tanto, no debe confundirse la exigencia con una obligación universal de medir en todas las viviendas. Comprueba la versión aplicable al expediente y las condiciones contractuales.
 
 ## Magnitudes y método
 
