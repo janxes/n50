@@ -1,0 +1,38 @@
+media:
+  input: public/images/blog
+  output: /images/blog
+
+content:
+  - name: blog
+    label: Artículos del Blog
+    type: collection
+    path: src/content/blog
+    view:
+      fields: [ title, date, draft ]
+    fields:
+      - name: title
+        label: Título del artículo
+        type: string
+        required: true
+      - name: slug
+        label: URL (slug sin barras ni espacios)
+        type: string
+        required: true
+      - name: description
+        label: Metadescripción SEO (máx. 155 caracteres)
+        type: text
+        required: true
+      - name: date
+        label: Fecha de publicación
+        type: date
+        required: true
+      - name: image
+        label: Imagen destacada
+        type: image
+      - name: draft
+        label: Borrador (ocultar en la web)
+        type: boolean
+        default: false
+      - name: body
+        label: Contenido del artículo
+        type: rich-text
