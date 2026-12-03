@@ -29,7 +29,7 @@ sources: >-
   [https://www.bcb.be/fr/controles/mesure-de-l-etancheite-a-l-air/](https://www.bcb.be/fr/controles/mesure-de-l-etancheite-a-l-air/)
 draft: false
 ---
-> Antes de comprar una vivienda puedes investigar cómo responde su envolvente frente a las infiltraciones de aire. Un ensayo Blower Door permite medir esa prestación si el vendedor autoriza el acceso y existen condiciones adecuadas. Complementa una inspección técnica previa a la compra, pero no sustituye la evaluación general del inmueble.
+> Antes de comprar una vivienda puedes investigar cómo responde su envolvente frente a las infiltraciones de aire. Un [ensayo Blower Door](https://www.hrcertif.be/blower-door) permite medir esa prestación si el vendedor autoriza el acceso y existen condiciones adecuadas. Complementa una inspección técnica previa a la compra, pero no sustituye la evaluación general del inmueble.
 
 ## Una decisión que no debería depender solo de las impresiones
 
@@ -37,7 +37,7 @@ En una visita inmobiliaria es fácil valorar la luz, la distribución y los acab
 
 ## Qué aporta un ensayo antes de comprar
 
-El Blower Door mide el paso de aire no controlado bajo condiciones de presión definidas. La localización complementaria puede señalar infiltraciones en encuentros de ventanas, persianas o pasos de instalaciones. El resultado ayuda a formular preguntas sobre actuaciones futuras; no permite calcular directamente cuánto gastarás en calefacción ni fijar el valor económico de la vivienda.
+El [Blower Door mide el paso de aire no controlado](https://www.bcb.be/fr/controles/mesure-de-l-etancheite-a-l-air) bajo condiciones de presión definidas. La localización complementaria puede señalar infiltraciones en encuentros de ventanas, persianas o pasos de instalaciones. El resultado ayuda a formular preguntas sobre actuaciones futuras; no permite calcular directamente cuánto gastarás en calefacción ni fijar el valor económico de la vivienda.
 
 ## Cómo organizar una comprobación precompra
 
