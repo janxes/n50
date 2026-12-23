@@ -40,7 +40,7 @@ Los acabados, la carpintería y el aspecto general son importantes, pero no perm
 
 El ensayo [Blower Door utiliza un ventilador](https://www.saena.de/qualitaetssicherung-12264.html) instalado en un hueco exterior y un manómetro para generar y medir diferencias de presión controladas. A partir de los caudales medidos se caracteriza la permeabilidad al aire del recinto. El indicador n50 expresa el caudal a 50 pascales en relación con el volumen interior de referencia; no describe las renovaciones reales en condiciones normales de uso.
 
-Si el encargo incluye localización de fugas, el técnico puede complementar la medición con humo trazador, anemometría y, cuando las condiciones sean adecuadas, termografía. Esto ayuda a distinguir dónde merece la pena investigar. Una medición global no permite atribuir automáticamente todo el caudal a un elemento concreto.
+Si el encargo incluye [localización de fugas](https://n50.es/deteccion-fugas), el técnico puede complementar la medición con humo trazador, anemometría y, cuando las condiciones sean adecuadas, termografía. Esto ayuda a distinguir dónde merece la pena investigar. Una medición global no permite atribuir automáticamente todo el caudal a un elemento concreto.
 
 ## Cuándo merece la pena medir
 
@@ -66,4 +66,4 @@ Puede aportar evidencia técnica; la atribución de responsabilidades requiere u
 
 ---
 
-Cuéntanos si tu vivienda está en obra, recién entregada o habitada. En N50.es podemos valorar un ensayo de hermeticidad con el alcance adecuado.
+Cuéntanos si tu vivienda está en obra, recién entregada o habitada. En N50.es realizamos [detección de infiltraciones y ensayos Blower Door desde 350 €](https://n50.es/deteccion-fugas) con el alcance adecuado.

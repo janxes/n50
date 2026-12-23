@@ -92,6 +92,9 @@ export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) 
                 <span>Calcula qué ensayo necesitas</span>
               </button>
             </div>
+            <p className="text-xs text-slate-400 font-mono">
+              Tarifas orientativas: ensayos Blower Door y diagnóstico termográfico <strong className="text-slate-200">desde 350 €</strong>.
+            </p>
           </div>
 
           {/* Right Column: Hero High-Impact Real Photography */}

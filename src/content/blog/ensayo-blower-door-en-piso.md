@@ -33,7 +33,7 @@ Además de ventanas, cajones de persiana y fachadas, un piso puede presentar com
 
 ## ¿Qué información aporta al propietario?
 
-Si notas corrientes, la medición puede orientar la investigación de las infiltraciones, acompañada de técnicas de localización adecuadas. No proporciona directamente el ahorro en calefacción ni una certificación del edificio completo. Antes de decidir una intervención, conviene conocer el origen de la molestia y la ventilación prevista. Si vas a adquirir la vivienda, consulta también [cómo comprobar infiltraciones antes de comprarla](https://n50.es/inspeccion-hermeticidad-antes-comprar-casa/).
+Si notas corrientes, la medición puede orientar la investigación de las infiltraciones, acompañada de técnicas de localización adecuadas como nuestro servicio de [detección de infiltraciones con Blower Door y termografía FLIR](https://n50.es/deteccion-fugas) en unas 2 horas y sin obras. No proporciona directamente el ahorro en calefacción ni una certificación del edificio completo. Antes de decidir una intervención, conviene conocer el origen de la molestia y la ventilación prevista. Si vas a adquirir la vivienda, consulta también [cómo comprobar infiltraciones antes de comprarla](https://n50.es/inspeccion-hermeticidad-antes-comprar-casa).
 
 ## ¿Cuándo conviene pedir un diagnóstico?
 
@@ -56,4 +56,4 @@ No por sí solo. La medición global se puede complementar con técnicas de diag
 
 ---
 
-¿Tienes corrientes de aire en un piso? [Cuéntanos qué ocurre y solicita una valoración](https://n50.es/contacto/).
+¿Tienes corrientes de aire en un piso? Consulta nuestro servicio de [detección de fugas sin obras desde 350 €](https://n50.es/deteccion-fugas) o [solicita una valoración](https://n50.es/contacto).

@@ -44,7 +44,7 @@ import { ArrowRight, CheckCircle2, Shield, FileText, Gauge } from 'lucide-react'
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-red-100 text-[#E30613] flex items-center justify-center font-bold">
+          <div class="w-10 h-10 rounded-xl bg-red-100 text-[#E30613] flex items-center justify-center font-bold">
             01
           </div>
           <h3 class="text-lg font-bold text-slate-900">Método A (Edificio en uso / Preparado)</h3>
@@ -54,7 +54,7 @@ import { ArrowRight, CheckCircle2, Shield, FileText, Gauge } from 'lucide-react'
         </div>
 
         <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold">
             02
           </div>
           <h3 class="text-lg font-bold text-slate-900">Método B (Ensayo de la Envolvente)</h3>
@@ -84,10 +84,13 @@ import { ArrowRight, CheckCircle2, Shield, FileText, Gauge } from 'lucide-react'
         </ul>
       </section>
 
-      <div class="bg-[#142E43] rounded-2xl p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+      <div class="bg-[#142E43] rounded-2xl p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl border-l-8 border-[#E30613]">
         <div class="space-y-2">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#E30613]">
+            Ensayos oficiales desde 350 €
+          </div>
           <h3 class="text-xl font-bold">¿Necesitas un ensayo oficial Blower Door?</h3>
-          <p class="text-sm text-slate-300">Desplazamos nuestros equipos a Madrid, Castilla y León, Asturias, Cantabria y Euskadi.</p>
+          <p class="text-sm text-slate-300">Desplazamos nuestros equipos a Madrid, Castilla y León, Asturias, Cantabria y Euskadi con presupuestos ajustados a superficie y fase de obra.</p>
         </div>
         <a
           href="/contacto"

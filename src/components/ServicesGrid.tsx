@@ -81,8 +81,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService }) =
             Ensayos de hermeticidad adaptados a cada fase y exigencia normativa
           </h2>
           <p className="text-base text-slate-600 leading-relaxed">
-            Desde la comprobación preventiva en fase de estructura hasta el certificado final oficial para
-            entregar a la dirección facultativa o entidad certificadora.
+            Desde la comprobación preventiva en fase de estructura hasta el certificado final oficial o la detección de fugas en viviendas habitadas, con tarifas orientativas <strong className="text-slate-900">desde 350 €</strong>.
           </p>
         </div>
 

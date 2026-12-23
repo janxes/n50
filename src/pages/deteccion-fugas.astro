@@ -1,30 +1,237 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { ArrowRight, CheckCircle2, Thermometer, Wind, Flame } from 'lucide-react';
+import { ContactForm } from '../components/ContactForm';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Thermometer,
+  Wind,
+  Flame,
+  Clock,
+  ShieldCheck,
+  FileText,
+  Euro,
+  ChevronDown,
+  Zap,
+  Home,
+} from 'lucide-react';
+
+const faqs = [
+  {
+    question: '¿Hace falta hacer obras o romper paredes para detectar las fugas de aire?',
+    answer:
+      'No, es una inspección 100 % sin obras ni suciedad. Colocamos un panel adaptable con ventilador en el marco de la puerta de entrada sin hacer agujeros y revisamos la vivienda en unas 2 horas con cámara termográfica FLIR y humo trazador inocuo.',
+  },
+  {
+    question: '¿Se puede realizar la detección de infiltraciones en un piso dentro de un edificio?',
+    answer:
+      'Sí. Toda la prueba se hace desde el interior de tu piso sin afectar a los vecinos. Además de localizar corrientes en ventanas y cajones de persiana hacia la calle, comprobamos si entra aire por enchufes, pasos de instalaciones, falsos techos o patinillos.',
+  },
+  {
+    question: '¿Qué incluye el informe visual y cuál es el precio del servicio?',
+    answer:
+      'El servicio completo parte desde 350 € (según superficie y desplazamiento) e incluye el ensayo Blower Door, el rastreo con termografía FLIR y la entrega de un informe visual con fotos térmicas de cada punto débil para que sepas exactamente qué sellar sin cambiar ventanas o hacer reformas innecesarias.',
+  },
+];
+
+const canonicalUrl = 'https://n50.es/deteccion-fugas';
+const flirImageAlt =
+  'Inspección con cámara termográfica FLIR detectando infiltraciones de aire frío en el marco de una ventana y cajón de persiana en un piso de Madrid';
+
+const jsonLdGraph = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Detección de infiltraciones de aire y termografía FLIR sin obras',
+    serviceType: 'Detección de fugas de aire mediante ensayo Blower Door y cámara termográfica FLIR',
+    description:
+      'Localización en ~2 horas y sin obras de infiltraciones de aire en carpinterías, cajones de persiana, enchufes y pasos de instalaciones mediante ensayo Blower Door y termografía FLIR, con informe visual desde 350 €.',
+    areaServed: 'Comunidad de Madrid',
+    url: canonicalUrl,
+    image: 'https://n50.es/assets/aistudio/deteccion-fugas-aire-ventana-piso-madrid_fefc16a5.webp',
+    provider: {
+      '@type': 'Organization',
+      name: 'N50.es Blowerdoor Test',
+      url: 'https://n50.es',
+      email: 'hola@n50.es',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '350',
+      priceCurrency: 'EUR',
+      description: 'Diagnóstico de detección de fugas con Blower Door y termografía FLIR desde 350 €',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://n50.es/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Detección de Fugas e Infiltraciones',
+        item: canonicalUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
 ---
 
 <Layout
-  title="Detección de Infiltraciones y Termografía Infrarroja | N50.es"
-  description="Localización quirúrgica de fugas de aire, puentes térmicos y defectos de sellado mediante termografía FLIR, lápices de humo trazador y microanemometría."
+  title="Detección de Infiltraciones y Termografía Infrarroja FLIR | N50.es"
+  description="Localización de fugas de aire, corrientes y pérdida de calor sin obras en ~2 horas mediante Blower Door y cámara termográfica FLIR. Informe visual desde 350 €."
+  canonical={canonicalUrl}
+  ogImage="https://n50.es/assets/aistudio/deteccion-fugas-aire-ventana-piso-madrid_fefc16a5.webp"
+  jsonLd={jsonLdGraph}
 >
-  <div class="py-16 bg-slate-900 text-white relative overflow-hidden">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
-      <div class="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
-        <span>Diagnóstico Avanzado</span>
-        <span>·</span>
-        <span>Termografía FLIR & Humo Trazador</span>
-      </div>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-balance">
-        Detección Quirúrgica de Infiltraciones y Puentes Térmicos
-      </h1>
-      <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
-        Un test Blower Door cuantifica la pérdida global, pero la auditoría de fugas localiza exactamente por dónde entra el aire frío, dónde se producen condensaciones y qué juntas fallan.
-      </p>
-    </div>
-  </div>
+  {/* Hero Section with Real FLIR Photo */}
+  <section class="py-16 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+            <span>Diagnóstico sin obras</span>
+            <span>·</span>
+            <span>Termografía FLIR & Humo Trazador</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-balance">
+            Detección de Infiltraciones de Aire y Pérdidas de Calor
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            En apenas <strong>2 horas y sin hacer obras</strong>, localizamos con precisión por dónde entra el aire frío en tu piso o vivienda: carpinterías, cajones de persiana, enchufes y pasos de instalaciones.
+          </p>
 
-  <div class="py-16 bg-white text-slate-800">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              href="#contacto-deteccion"
+              class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-lg"
+            >
+              <span>Solicitar Diagnóstico</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+            <div class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 text-sm font-semibold text-white">
+              <Euro class="w-4 h-4 text-[#E30613]" />
+              <span>Desde 350 € · Informe visual incluido</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <figure class="rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-800">
+            <img
+              src="/assets/aistudio/deteccion-fugas-aire-ventana-piso-madrid_fefc16a5.webp"
+              alt={flirImageAlt}
+              class="w-full h-auto max-h-[400px] object-cover"
+              loading="eager"
+            />
+            <figcaption class="px-4 py-3 text-xs text-slate-300 bg-slate-950/90 border-t border-slate-800">
+              Inspección con cámara termográfica FLIR durante ensayo Blower Door: visualización en directo de infiltraciones en ventana y cajón de persiana.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Homeowner-friendly explanation: ~2h, no works, 4 typical points, visual report */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Servicio para particulares y propietarios
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          ¿Tu vivienda es fría aunque tengas la calefacción encendida?
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          No hace falta levantar suelos ni cambiar ventanas a ciegas. Combinando la despresurización suave del <strong>ensayo Blower Door</strong> con nuestra <strong>cámara termográfica FLIR</strong>, detectamos en unas <strong>2 horas y sin obras</strong> dónde están las fugas reales y te entregamos un <strong>informe visual</strong> para sellar exactamente lo necesario.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2.5 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-red-50 text-[#E30613] flex items-center justify-center">
+            <Home class="w-5 h-5" />
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Carpinterías y ventanas</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Sellados perimetrales entre marco y obra, juntas de goma fatigadas o cierres de hoja mal ajustados.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2.5 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-[#142E43] text-white flex items-center justify-center">
+            <Wind class="w-5 h-5" />
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Cajones de persiana</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Registro superior, pasacintas y encuentros laterales que comunican el salón o dormitorio con el exterior.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2.5 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+            <Zap class="w-5 h-5" />
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Enchufes y mecanismos</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Corrientes de aire que salen por cajas eléctricas o focos empotrados conectados con la cámara de fachada.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-2.5 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+            <Thermometer class="w-5 h-5" />
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Pasos de instalaciones</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Tuberías de calefacción, desagües, patinillos, falsos techos y huecos hacia zonas comunes o bajantes.
+          </p>
+        </div>
+      </div>
+
+      {/* 3 Quick Process Highlights + Pricing Box */}
+      <div class="bg-[#142E43] text-white rounded-2xl p-7 sm:p-9 shadow-xl border-l-8 border-[#E30613] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300">
+            <span class="inline-flex items-center gap-1.5"><Clock class="w-4 h-4 text-[#E30613]" /> ~2 horas de inspección</span>
+            <span class="inline-flex items-center gap-1.5"><ShieldCheck class="w-4 h-4 text-[#E30613]" /> Sin obras</span>
+            <span class="inline-flex items-center gap-1.5"><FileText class="w-4 h-4 text-[#E30613]" /> Informe visual incluido</span>
+          </div>
+          <h3 class="text-2xl font-extrabold tracking-tight">
+            Diagnóstico completo de detección de fugas desde 350 €
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Tarifa orientativa para viviendas estándar en Madrid (ajustada según superficie y desplazamiento en Castilla y León, Asturias, Cantabria y Euskadi). Sabrás exactamente dónde pierdes calor antes de invertir en reformas.
+          </p>
+        </div>
+        <a
+          href="#contacto-deteccion"
+          class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-md shrink-0"
+        >
+          <span>Pedir Presupuesto</span>
+          <ArrowRight class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* Technical Methodology & Benefits */}
+  <div class="py-16 bg-white text-slate-800 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       <section class="space-y-4">
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
           Metodología de localización de fugas
@@ -52,7 +259,7 @@ import { ArrowRight, CheckCircle2, Thermometer, Wind, Flame } from 'lucide-react
           </div>
           <h3 class="text-lg font-bold text-slate-900">Lápices de Humo Trazador</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Permiten seguir de forma visual el flujo cinemático del aire en juntas de ventanas, cajas de persiana, pasos de instalaciones y unercorrientes perimetrales.
+            Permiten seguir de forma visual el flujo cinemático del aire en juntas de ventanas, cajas de persiana, pasos de instalaciones y corrientes perimetrales.
           </p>
         </div>
 
@@ -78,7 +285,7 @@ import { ArrowRight, CheckCircle2, Thermometer, Wind, Flame } from 'lucide-react
           </li>
           <li class="flex items-start gap-3">
             <CheckCircle2 class="w-5 h-5 text-[#E30613] shrink-0 mt-0.5" />
-            <span>Reduce drásticamente la factura energética al sellar las infiltraciones ocultas.</span>
+            <span>Reduce drásticamente la factura energética al sellar únicamente las infiltraciones reales.</span>
           </li>
           <li class="flex items-start gap-3">
             <CheckCircle2 class="w-5 h-5 text-[#E30613] shrink-0 mt-0.5" />
@@ -86,20 +293,50 @@ import { ArrowRight, CheckCircle2, Thermometer, Wind, Flame } from 'lucide-react
           </li>
         </ul>
       </section>
+    </div>
+  </div>
 
-      <div class="bg-[#142E43] rounded-2xl p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-        <div class="space-y-2">
-          <h3 class="text-xl font-bold">¿Tienes problemas de corrientes o aireación en tu edificio?</h3>
-          <p class="text-sm text-slate-300">Solicita una auditoría de detección de fugas con termografía y Blower Door.</p>
+  {/* FAQ Section (3 real questions matching FAQPage schema) */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-2">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Preguntas frecuentes
         </div>
-        <a
-          href="/contacto"
-          class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-md shrink-0"
-        >
-          <span>Solicitar Auditoría</span>
-          <ArrowRight class="w-4 h-4" />
-        </a>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Dudas frecuentes sobre la detección de fugas en pisos y viviendas
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq, idx) => (
+          <details
+            class="group border border-slate-200 rounded-xl overflow-hidden bg-white"
+            open={idx === 0}
+          >
+            <summary class="w-full p-5 text-left bg-white hover:bg-slate-50 flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-900">
+              <span>{faq.question}</span>
+              <ChevronDown class="w-5 h-5 text-slate-500 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div class="p-5 bg-slate-50 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
       </div>
     </div>
+  </section>
+
+  {/* Embedded Contact Form */}
+  <div id="contacto-deteccion">
+    <ContactForm
+      client:load
+      initialData={{
+        comunidad: 'Madrid y alrededores',
+        tipoInmueble: 'Piso en bloque plurifamiliar',
+        faseObra: 'Edificio existente habitado',
+        ensayoRecomendado: 'Detección de infiltraciones con Blower Door y termografía FLIR (desde 350 €)',
+      }}
+    />
   </div>
 </Layout>
