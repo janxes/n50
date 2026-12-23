@@ -33,6 +33,12 @@ N50.es ofrece servicios técnicos de medición de estanqueidad al aire y detecci
 - [Blog técnico](https://n50.es/blog): Guías, criterios de normativa y casos prácticos sobre hermeticidad al aire en viviendas y edificios.
 - [Contacto](https://n50.es/contacto): Formulario de solicitud de presupuesto y datos de contacto directo.
 
+## Problemas frecuentes que resolvemos para particulares y comunidades
+
+- **Pisos y viviendas frías en Madrid con corrientes de aire:** Localizamos por dónde entra el frío y se escapa la calefacción (persianas, ventanas, rodapiés, instalaciones) mediante ensayo Blower Door y termografía infrarroja sin realizar obras.
+- **Facturas de calefacción elevadas tras cambiar ventanas:** Comprobamos si la instalación de las carpinterías es hermética o si existen fugas perimetrales ocultas.
+
+
 ## Artículos del blog técnico
 
 - [¿Se puede hacer un ensayo Blower Door en un piso? Qué mide y qué no](https://n50.es/ensayo-blower-door-en-piso): Qué puede medir un ensayo Blower Door en un piso, cómo se interpretan las fugas hacia espacios vecinos y cuándo pedir un diagnóstico.
