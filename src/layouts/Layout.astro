@@ -8,14 +8,16 @@ interface Props {
   description: string;
   canonical?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
   jsonLd?: object | object[];
 }
 
 const {
   title = 'N50.es Blowerdoor Test - Ensayos de Hermeticidad',
   description = 'Ensayos Blowerdoor y diagnóstico de hermeticidad para viviendas, edificios y Passivhaus en Madrid, Castilla y León, Asturias, Cantabria y Euskadi.',
-  canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : 'https://n50.es/',
+  canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : 'https://n50.es',
   ogImage = 'https://n50.es/images/blower_door_model3_web_optimizada.webp',
+  ogType = 'website',
   jsonLd
 } = Astro.props;
 ---
@@ -29,13 +31,12 @@ const {
     
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="blowerdoor test, ensayo blowerdoor, hermeticidad al aire, passivhaus n50, infiltraciones de aire, test de estanqueidad, une-en iso 9972, minneapolis blowerdoor, termografia, blowerdoor madrid, castilla y leon, asturias, cantabria, euskadi" />
     <meta name="author" content="N50.es Blowerdoor Test" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href={canonical} />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

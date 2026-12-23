@@ -21,13 +21,18 @@ const faqs = extractFaqs(post.body || '');
 const canonicalUrl = `https://n50.es/${post.data.slug}`;
 const readingMinutes = Math.max(1, Math.round((post.body || '').split(/\s+/).length / 180));
 
+const cleanSeoTitle = (post.data.seoTitle || post.data.title)
+  .replace(/\s*\|\s*N50\.es.*$/i, '')
+  .trim();
+
 // Schema JSON-LD Graph
 const jsonLdGraph: any[] = [
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": post.data.seoTitle || post.data.title,
+    "headline": cleanSeoTitle,
     "description": post.data.description,
+    "articleSection": post.data.category || "Ensayos Blower Door",
     "image": post.data.featuredImage.src ? `https://n50.es${post.data.featuredImage.src}` : 'https://n50.es/images/blower_door_model3_web_optimizada.webp',
     "datePublished": post.data.date.toISOString(),
     "dateModified": post.data.date.toISOString(),
@@ -77,10 +82,11 @@ if (faqs.length > 0) {
 ---
 
 <Layout
-  title={`${post.data.seoTitle || post.data.title} | N50.es Blowerdoor Test`}
+  title={`${cleanSeoTitle} | N50.es Blowerdoor Test`}
   description={post.data.description}
   canonical={canonicalUrl}
   ogImage={post.data.featuredImage.src ? `https://n50.es${post.data.featuredImage.src}` : undefined}
+  ogType="article"
   jsonLd={jsonLdGraph}
 >
   <article class="min-h-screen bg-slate-50 py-12 text-slate-900">
