@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Send, CheckCircle2, Mail, Phone, MapPin, Building, ShieldCheck, AlertCircle, RefreshCw } from 'lucide-react';
+import { Send, CheckCircle2, Mail, Phone, MapPin, Building, ShieldCheck, AlertCircle, RefreshCw, Euro } from 'lucide-react';
 import { QuoteFormData } from '../types';
 
 interface ContactFormProps {
@@ -176,6 +176,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                   <div className="text-sm font-semibold text-white">Equipos oficiales calibrados según UNE-EN ISO 9972</div>
                   <p className="text-xs text-slate-400 mt-0.5">
                     Informes técnicos visables y válidos para certificación Passivhaus y CTE.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-[#142E43] border border-slate-700/80 border-l-4 border-l-[#E30613]">
+                <div className="p-2.5 rounded-lg bg-[#E30613] text-white shrink-0">
+                  <Euro className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
+                    Presupuesto transparente
+                  </div>
+                  <p className="text-sm font-semibold text-white mt-0.5 leading-snug">
+                    Tarifas orientativas: Ensayos Blower Door desde 350 € (según superficie, fase de obra y desplazamiento).
                   </p>
                 </div>
               </div>

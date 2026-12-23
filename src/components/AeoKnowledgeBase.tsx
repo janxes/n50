@@ -41,6 +41,10 @@ export const AeoKnowledgeBase: React.FC = () => {
 
   const faqs = [
     {
+      q: '¿Cuánto cuesta un ensayo Blower Door?',
+      a: 'El precio de un ensayo Blower Door parte desde 350 € para viviendas estándar en Madrid. El presupuesto final se ajusta según la tipología del inmueble, los metros cuadrados, la fase de obra (ensayo intermedio o final), la inclusión de termografía infrarroja y el desplazamiento.',
+    },
+    {
       q: '¿Cuál es la diferencia entre hermeticidad, aislamiento térmico y ventilación?',
       a: 'Son tres conceptos complementarios que a menudo se confunden:\n\n1. El aislamiento térmico (lana, EPS, corcho) frena la transmisión de calor por conducción a través de los materiales.\n2. La hermeticidad al aire frena el paso convectivo involuntario de aire a través de juntas y rendijas (impide que el viento entre en casa).\n3. La ventilación controlada (con recuperación de calor) aporta aire limpio y filtrado de forma continua y planificada, extrayendo CO₂ y humedad sin abrir ventanas ni perder energía.',
     },

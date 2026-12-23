@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://n50.es',
   output: 'static',
+  trailingSlash: 'never',
   integrations: [
     react(),
     sitemap({
