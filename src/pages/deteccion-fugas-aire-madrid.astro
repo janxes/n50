@@ -1,0 +1,338 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ContactForm } from '../components/ContactForm';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Thermometer,
+  Wind,
+  Clock,
+  ShieldCheck,
+  FileText,
+  MapPin,
+  Euro,
+  ChevronDown,
+  Zap,
+  Home,
+} from 'lucide-react';
+
+const faqs = [
+  {
+    question: '¿Hace falta hacer obras o romper paredes para localizar las fugas de aire?',
+    answer:
+      'No, el diagnóstico es 100 % no invasivo y sin obras. Instalamos un panel adaptable en el marco de la puerta de entrada sin hacer agujeros ni marcas y recorremos la vivienda con cámara termográfica FLIR y humo trazador inocuo. En unas 2 horas terminamos sin dejar polvo ni suciedad.',
+  },
+  {
+    question: '¿Se puede realizar el diagnóstico en un piso dentro de un edificio de vecinos en Madrid?',
+    answer:
+      'Sí. Toda la prueba se realiza desde el interior de tu piso sin molestar a los vecinos ni intervenir en zonas comunes. Además de localizar entradas de aire desde la calle en ventanas o persianas, identificamos corrientes procedentes de patinillos de instalaciones, falsos techos o medianeras.',
+  },
+  {
+    question: '¿Qué incluye el informe visual que entregáis al finalizar?',
+    answer:
+      'Te entregamos un informe visual claro y comprensible con fotografías normales y térmicas de cada punto de fuga detectado (cajones de persiana, encuentros de carpintería, enchufes o pasos de tubos), señalando su importancia y qué sellar exactamente para evitar gastos innecesarios.',
+  },
+  {
+    question: '¿Cuánto cuesta el servicio en Madrid y en qué época conviene hacerlo?',
+    answer:
+      'El diagnóstico completo en Madrid parte desde 350 €, variando según los metros cuadrados de la vivienda y el municipio. Puede realizarse en cualquier época del año gracias a la despresurización controlada con Blower Door, aunque los meses fríos ofrecen mayor contraste para la termografía.',
+  },
+];
+
+const canonicalUrl = 'https://n50.es/deteccion-fugas-aire-madrid';
+
+const jsonLdGraph = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Detección de corrientes de aire y pérdida de calor en pisos y viviendas de Madrid',
+    serviceType: 'Diagnóstico de infiltraciones de aire mediante ensayo Blower Door y termografía FLIR',
+    description:
+      'Localización sin obras de corrientes de aire y pérdidas de calefacción en cajones de persiana, ventanas, enchufes y pasos de instalaciones en Madrid.',
+    areaServed: 'Comunidad de Madrid',
+    url: canonicalUrl,
+    provider: {
+      '@type': 'Organization',
+      name: 'N50.es Blowerdoor Test',
+      url: 'https://n50.es',
+      email: 'hola@n50.es',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '350',
+      priceCurrency: 'EUR',
+      description: 'Diagnóstico completo en Madrid desde 350 €',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://n50.es/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Detección de fugas en Madrid',
+        item: canonicalUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Detección de corrientes de aire y pérdida de calor en pisos de Madrid | N50.es"
+  description="¿Tu piso en Madrid es frío o tiene corrientes de aire? Localizamos por dónde se escapa la calefacción con ensayo Blower Door y termografía sin obras. Desde 350 €."
+  canonical={canonicalUrl}
+  jsonLd={jsonLdGraph}
+>
+  {/* Hero Section */}
+  <section class="py-16 sm:py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+            <span>Comunidad de Madrid</span>
+            <span>·</span>
+            <span>Particulares y viviendas</span>
+            <span>·</span>
+            <span>Sin obras</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-balance">
+            Detección de corrientes de aire y pérdida de calor en pisos y viviendas de Madrid
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+            ¿Pones la calefacción y la casa sigue fría? ¿Notas corrientes junto a las ventanas incluso después de cambiarlas?
+            En apenas <strong>2 horas y sin hacer obras</strong>, localizamos los puntos exactos por donde se escapa el calor
+            para que sepas qué sellar y dejes de tirar dinero en energía.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#presupuesto-madrid"
+              class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-lg"
+            >
+              <span>Pedir cita o presupuesto</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+            <div class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 text-sm font-semibold text-white">
+              <Euro class="w-4 h-4 text-[#E30613]" />
+              <span>Diagnóstico completo en Madrid desde 350 €</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-[#142E43] border border-slate-700 rounded-2xl p-6 space-y-4 shadow-2xl">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
+            Resumen del servicio
+          </div>
+          <ul class="space-y-3 text-sm text-slate-100">
+            <li class="flex items-start gap-2.5">
+              <Clock class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Duración aproximada: <strong>~2 horas</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <ShieldCheck class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span><strong>100 % sin obras</strong>, polvo ni desperfectos</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Thermometer class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Blower Door + Cámara termográfica <strong>FLIR</strong></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <FileText class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span><strong>Informe visual</strong> para sellar solo lo necesario</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <MapPin class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Madrid capital y toda la Comunidad de Madrid</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Where heat escapes section */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Fugas invisibles habituales
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          ¿Por dónde suele entrar el frío y escaparse la calefacción?
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          Muchas veces el problema no es la caldera ni los cristales de las ventanas, sino pequeñas rendijas ocultas que
+          actúan como una ventana entreabierta las 24 horas del día.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-[#142E43] text-white flex items-center justify-center">
+            <Wind class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Cajones de persiana</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Uno de los puntos más críticos en pisos de Madrid: el cajón comunica directamente con la calle y deja pasar aire helado a través de la cinta o la tapa.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-red-100 text-[#E30613] flex items-center justify-center">
+            <Home class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Ventanas y encuentros</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Incluso en ventanas recién cambiadas, un mal sellado entre el marco y la pared o herrajes mal ajustados provocan corrientes molestas y ruido.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <Zap class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Enchufes e interruptores</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Los tubos corrugados de la instalación eléctrica conectan la cámara de aire de la fachada con el interior, dejando salir aire por mecanismos y focos.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+            <Thermometer class="w-5 h-5" />
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Pasos de instalaciones</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tuberías de calefacción, desagües, extractores de baño o falsos techos mal sellados generan pérdidas de calor constantes hacia patios o bajantes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* How it works in 2 hours without works */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Proceso rápido y sin molestias
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Cómo localizamos cada fuga en ~2 horas y sin hacer obras
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          Combinamos el ensayo de despresurización Blower Door con imagen térmica de alta resolución para ver con total claridad lo que a simple vista no se percibe.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-xs">
+          <div class="text-xs font-mono font-bold text-[#E30613]">PASO 01</div>
+          <h3 class="text-lg font-bold text-slate-900">Despresurización controlada</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Colocamos una lona ajustable y un ventilador en la puerta principal, sin dañar marcos ni suelos. Al bajar ligeramente la presión interior, todas las fugas ocultas empiezan a delatarse.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-xs">
+          <div class="text-xs font-mono font-bold text-[#E30613]">PASO 02</div>
+          <h3 class="text-lg font-bold text-slate-900">Termografía FLIR y humo</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Recorremos habitación por habitación con nuestra cámara termográfica FLIR y humo trazador inocuo, viendo en directo por dónde entra el aire exterior y si falta aislamiento.
+          </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 shadow-xs">
+          <div class="text-xs font-mono font-bold text-[#E30613]">PASO 03</div>
+          <h3 class="text-lg font-bold text-slate-900">Informe visual para sellar</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Recibes un informe gráfico fácil de entender con fotos térmicas de cada punto débil para que tú o un profesional selléis exactamente lo necesario, sin gastar de más.
+          </p>
+        </div>
+      </div>
+
+      {/* Pricing Callout Banner */}
+      <div class="bg-[#142E43] text-white rounded-2xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-l-8 border-[#E30613]">
+        <div class="space-y-2 max-w-2xl">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#E30613]">
+            Tarifa transparente para particulares
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Diagnóstico completo en Madrid desde 350 €
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Incluye desplazamiento en la Comunidad de Madrid, ensayo Blower Door, inspección completa con cámara termográfica FLIR e informe visual con pautas concretas de sellado.
+          </p>
+        </div>
+        <a
+          href="#presupuesto-madrid"
+          class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-md shrink-0"
+        >
+          <span>Solicitar Diagnóstico</span>
+          <ArrowRight class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ Section */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-2">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Preguntas frecuentes
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Dudas habituales sobre la detección de fugas en pisos y viviendas
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq, idx) => (
+          <details
+            class="group border border-slate-200 rounded-xl overflow-hidden bg-white"
+            open={idx === 0}
+          >
+            <summary class="w-full p-5 text-left bg-white hover:bg-slate-50 flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-900">
+              <span>{faq.question}</span>
+              <ChevronDown class="w-5 h-5 text-slate-500 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div class="p-5 bg-slate-50 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Contact Form Section */}
+  <div id="presupuesto-madrid">
+    <ContactForm
+      client:load
+      initialData={{
+        comunidad: 'Madrid y alrededores',
+        tipoInmueble: 'Piso en bloque plurifamiliar',
+        faseObra: 'Edificio existente habitado',
+        ensayoRecomendado: 'Detección de fugas y termografía en vivienda de Madrid (desde 350 €)',
+      }}
+    />
+  </div>
+</Layout>

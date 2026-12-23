@@ -1,4 +1,28 @@
-# N50.es Blowerdoor Test
+import { getCollection } from 'astro:content';
+
+interface BlogEntry {
+  data: {
+    draft?: boolean;
+    date: Date;
+    title: string;
+    slug: string;
+    description: string;
+  };
+}
+
+export async function GET() {
+  const posts: BlogEntry[] = (
+    await getCollection('blog', ({ data }: BlogEntry) => !data.draft)
+  ).sort((a: BlogEntry, b: BlogEntry) => b.data.date.valueOf() - a.data.date.valueOf());
+
+  const blogList = posts
+    .map(
+      (post: BlogEntry) =>
+        `- [${post.data.title.trim()}](https://n50.es/${post.data.slug}): ${post.data.description.trim()}`
+    )
+    .join('\n');
+
+  const content = `# N50.es Blowerdoor Test
 
 > Especialistas en ensayos oficiales de hermeticidad al aire (Blower Door Test) con equipo Minneapolis BlowerDoor según la norma UNE-EN ISO 9972 y el estándar Passivhaus, con base operativa en Madrid y cobertura en el centro y norte de España.
 
@@ -30,20 +54,24 @@ N50.es ofrece servicios técnicos de medición de estanqueidad al aire y detecci
 - [Inicio](https://n50.es/): Propuesta de valor, simulador de presión a 50 Pa, calculadora orientativa del ensayo y acceso a servicios y blog.
 - [Ensayo Blower Door](https://n50.es/ensayo-blower-door): Explicación técnica detallada, normativa UNE-EN ISO 9972, estándar Passivhaus, proceso de medición y cuándo realizar el ensayo.
 - [Detección de infiltraciones](https://n50.es/deteccion-fugas): Localización de fugas de aire mediante termografía infrarroja, humo trazador y anemometría de hilo caliente.
+- [Detección de corrientes de aire y pérdida de calor en Madrid](https://n50.es/deteccion-fugas-aire-madrid): Servicio específico para particulares con pisos o viviendas frías en Madrid: localización sin obras en ~2 horas mediante Blower Door y termografía FLIR con informe visual desde 350 €.
 - [Blog técnico](https://n50.es/blog): Guías, criterios de normativa y casos prácticos sobre hermeticidad al aire en viviendas y edificios.
 - [Contacto](https://n50.es/contacto): Formulario de solicitud de presupuesto y datos de contacto directo.
 
-## Problemas frecuentes que resolvemos para particulares y comunidades
+## Problemas frecuentes que resolvemos
 
-- **Pisos y viviendas frías en Madrid con corrientes de aire:** Localizamos por dónde entra el frío y se escapa la calefacción (persianas, ventanas, rodapiés, instalaciones) mediante ensayo Blower Door y termografía infrarroja sin realizar obras.
+- **Pisos y viviendas frías en Madrid con corrientes de aire o facturas altas de calefacción:** Diagnosticamos por dónde entra el aire exterior y se escapa el calor (cajones de persiana, ventanas, enchufes y pasos de instalaciones) mediante ensayo Blower Door y cámara termográfica FLIR sin hacer obras, entregando un informe visual para sellar exactamente lo necesario ([ver servicio en Madrid](https://n50.es/deteccion-fugas-aire-madrid)).
 - **Facturas de calefacción elevadas tras cambiar ventanas:** Comprobamos si la instalación de las carpinterías es hermética o si existen fugas perimetrales ocultas.
 
 
 ## Artículos del blog técnico
 
-- [¿Se puede hacer un ensayo Blower Door en un piso? Qué mide y qué no](https://n50.es/ensayo-blower-door-en-piso): Qué puede medir un ensayo Blower Door en un piso, cómo se interpretan las fugas hacia espacios vecinos y cuándo pedir un diagnóstico.
-- [Ensayo Blower Door en viviendas CTE y Passivhaus: metodología y control de calidad](https://n50.es/ensayo-blower-door-cte-passivhaus): Diferencias entre CTE y Passivhaus, interpretación del valor n50, UNE-EN ISO 9972 y planificación de ensayos intermedios y finales.
-- [¿Cómo saber si la rehabilitación energética de tu vivienda ha funcionado?](https://n50.es/comprobar-rehabilitacion-energetica): Medición de hermeticidad antes y después de rehabilitar una vivienda para comprobar resultados y detectar infiltraciones pendientes.
-- [Mi casa es fría aunque tenga calefacción: cómo descubrir por dónde entra el aire](https://n50.es/casa-fria-calefaccion-infiltraciones): Cómo investigar infiltraciones de aire en viviendas con corrientes o frío persistente y cuándo conviene un ensayo Blower Door.
-- [Antes de comprar una casa: cómo comprobar sus infiltraciones de aire](https://n50.es/inspeccion-hermeticidad-antes-comprar-casa): Qué puede medir un Blower Door antes de comprar una vivienda, condiciones de acceso y qué otras comprobaciones complementar.
-- [¿Cómo saber si tu vivienda está bien construida? Lo que revela la hermeticidad](https://n50.es/comprobar-hermeticidad-vivienda): Qué revela un ensayo Blower Door sobre la ejecución de una vivienda, localización de fugas y límites de la prueba.
+${blogList}
+`;
+
+  return new Response(content, {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
+  });
+}
