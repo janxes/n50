@@ -43,6 +43,7 @@ content:
             - Termografía
             - Normativa y certificaciones
             - Diagnóstico y rehabilitación
+            - Casos reales
       - name: date
         label: Fecha de publicación
         type: date

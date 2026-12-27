@@ -64,4 +64,4 @@ Sí, si las condiciones de ensayo lo permiten; la termografía requiere condicio
 
 ---
 
-Explícanos qué notas en casa, dónde ocurre y en qué localidad se encuentra. Descubre nuestro servicio de [detección de fugas e infiltraciones sin obras desde 350 €](https://n50.es/deteccion-fugas) o [consulta con N50.es](https://n50.es/contacto) si una medición de hermeticidad es el siguiente paso adecuado.
+Explícanos qué notas en casa, dónde ocurre y en qué localidad se encuentra. Descubre nuestra sección de [diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda), revisa el [caso real en un piso de Madrid con aislamiento previo](https://n50.es/caso-real-blower-door-vivienda-madrid), nuestro servicio de [detección de fugas e infiltraciones sin obras desde 350 €](https://n50.es/deteccion-fugas) o [consulta con N50.es](https://n50.es/contacto) si una medición de hermeticidad es el siguiente paso adecuado.

@@ -50,6 +50,11 @@ export const Footer: React.FC<FooterProps> = () => {
                 </a>
               </li>
               <li>
+                <a href="/diagnostico-vivienda" className="hover:text-white transition-colors">
+                  Diagnóstico de viviendas
+                </a>
+              </li>
+              <li>
                 <a href="/blog" className="hover:text-white transition-colors">
                   Blog Técnico
                 </a>
@@ -108,7 +113,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 </a>
               </li>
               <li>
-                <a href="/blog" className="hover:text-white transition-colors">
+                <a href="/diagnostico-vivienda#casos-reales" className="hover:text-white transition-colors">
                   Casos de Estudio
                 </a>
               </li>

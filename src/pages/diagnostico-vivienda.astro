@@ -1,0 +1,627 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ContactForm } from '../components/ContactForm';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Thermometer,
+  Wind,
+  ShieldCheck,
+  Building2,
+  Home,
+  Compass,
+  FileSearch,
+  Layers,
+  AlertTriangle,
+  ChevronDown,
+  ClipboardCheck,
+  BookOpen,
+} from 'lucide-react';
+
+const faqs = [
+  {
+    question: '¿En qué se diferencia esta evaluación de una detección puntual de fugas o de un ensayo de certificación?',
+    answer:
+      'El diagnóstico de confort e infiltraciones combina la medición Blower Door con el análisis de síntomas, el comportamiento de la envolvente y las limitaciones del edificio existente para decidir qué conviene intervenir antes de reformar. Cuando el objetivo es únicamente localizar puntos concretos de paso de aire en obra o vivienda habitada aplicamos el protocolo instrumental de detección de infiltraciones, y en obra nueva o Passivhaus el ensayo normativo completo UNE-EN ISO 9972.',
+  },
+  {
+    question: '¿Por qué una vivienda recién aislada o con ventanas nuevas puede seguir siendo fría?',
+    answer:
+      'Porque el aislamiento térmico frena la conducción a través de los materiales, pero no sella automáticamente juntas perimetrales de carpintería, cajones de persiana, pasos de instalaciones o cámaras conectadas con falsos techos. Además, pueden coexistir puentes térmicos, desajustes de ventilación o problemas de distribución de la calefacción.',
+  },
+  {
+    question: '¿Qué documentación recibe un arquitecto o aparejador para apoyar una rehabilitación?',
+    answer:
+      'Entregamos los datos de medición, la definición del recinto ensayado y sus límites, el registro de puntos débiles localizados, la distinción entre observaciones verificadas e hipótesis pendientes y criterios constructivos para priorizar el sellado y planificar el ensayo de comprobación final.',
+  },
+  {
+    question: '¿Es necesario hacer obras durante el diagnóstico inicial?',
+    answer:
+      'No. La toma de datos con equipo Blower Door y las técnicas auxiliares de localización se realizan de forma no invasiva sobre la vivienda existente o en la fase accesible de la reforma, salvo que posteriormente la dirección facultativa acuerde abrir un registro concreto para inspeccionar una cámara oculta.',
+  },
+];
+
+const canonicalUrl = 'https://n50.es/diagnostico-vivienda';
+
+const jsonLdGraph = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Diagnóstico de confort e infiltraciones en viviendas',
+    serviceType: 'Diagnóstico técnico de hermeticidad, infiltraciones y apoyo a la rehabilitación residencial',
+    description:
+      'Evaluación técnica de problemas de confort térmico, infiltraciones de aire y patologías de envolvente en viviendas existentes y proyectos de rehabilitación para propietarios, arquitectos y aparejadores.',
+    areaServed: [
+      'Comunidad de Madrid',
+      'Castilla y León',
+      'Principado de Asturias',
+      'Cantabria',
+      'País Vasco',
+    ],
+    url: canonicalUrl,
+    provider: {
+      '@type': 'Organization',
+      name: 'N50.es Blowerdoor Test',
+      url: 'https://n50.es',
+      email: 'hola@n50.es',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://n50.es/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Diagnóstico de viviendas',
+        item: canonicalUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+
+const symptoms = [
+  {
+    title: 'Estancias frías con calefacción activa',
+    desc: 'Habitaciones que pierden temperatura rápidamente al apagar los radiadores o en días de viento, pese a contar con aislamiento o reforma reciente.',
+  },
+  {
+    title: 'Corrientes localizadas y ruido exterior',
+    desc: 'Sensación de movimiento de aire junto a carpinterías, cajones de persiana, rodapiés, enchufes o focos empotrados en falso techo.',
+  },
+  {
+    title: 'Dudas tras cambiar ventanas o aislar',
+    desc: 'Inversión realizada sin la mejora esperada de confort, donde conviene separar si falla la envolvente opaca, la carpintería o la hermeticidad.',
+  },
+  {
+    title: 'Incertidumbre antes de rehabilitar o comprar',
+    desc: 'Necesidad de establecer un punto de partida objetivo en una vivienda existente antes de definir presupuesto de obra o cerrar una compra.',
+  },
+];
+
+const concepts = [
+  {
+    title: 'Infiltraciones de aire',
+    role: 'Paso convectivo no controlado',
+    detail:
+      'Entrada o salida involuntaria de aire a través de rendijas, juntas de montaje, cajones de persiana o pasos de instalaciones. Se mide cuantitativamente con Blower Door.',
+    badge: 'Hermeticidad',
+  },
+  {
+    title: 'Deficiencias de aislamiento',
+    role: 'Pérdida por conducción térmica',
+    detail:
+      'Escasa o discontinua resistencia térmica en muros, cubiertas o suelos. Enfría la superficie interior aunque no exista una corriente de aire perceptible.',
+    badge: 'Transmisión',
+  },
+  {
+    title: 'Puentes térmicos',
+    role: 'Zonas geométricas o constructivas débiles',
+    detail:
+      'Frentes de forjado, pilares o contornos de hueco donde el flujo de calor es mayor. Una mancha fría en termografía puede deberse a puente térmico y no a una fuga.',
+    badge: 'Geometría',
+  },
+  {
+    title: 'Ventilación prevista',
+    role: 'Renovación necesaria e higiénica',
+    detail:
+      'Admisión y extracción diseñadas para mantener la calidad del aire interior (CTE DB-HS 3) y evitar condensaciones. Nunca debe confundirse con una patología ni taparse sin criterio.',
+    badge: 'Salubridad',
+  },
+];
+
+const existingGuides = [
+  {
+    title: 'Mi casa es fría aunque tenga calefacción: cómo descubrir por dónde entra el aire',
+    href: '/casa-fria-calefaccion-infiltraciones',
+    audience: 'Propietarios',
+    summary: 'Criterios para diferenciar corrientes de aire, aislamiento, puentes térmicos y climatización antes de decidir reformas.',
+  },
+  {
+    title: '¿Se puede hacer un ensayo Blower Door en un piso? Qué mide y qué no',
+    href: '/ensayo-blower-door-en-piso',
+    audience: 'Propietarios y comunidades',
+    summary: 'Alcance real de ensayar una vivienda en bloque plurifamiliar y cómo interpretar posibles comunicaciones con espacios vecinos.',
+  },
+  {
+    title: '¿Cómo saber si la rehabilitación energética de tu vivienda ha funcionado?',
+    href: '/comprobar-rehabilitacion-energetica',
+    audience: 'Técnicos y propietarios',
+    summary: 'Cómo plantear mediciones comparables antes y después de rehabilitar para evaluar la continuidad de la envolvente.',
+  },
+  {
+    title: '¿Cómo saber si tu vivienda está bien construida? Lo que revela la hermeticidad',
+    href: '/comprobar-hermeticidad-vivienda',
+    audience: 'Propietarios y autopromotores',
+    summary: 'Qué puede verificar un ensayo Blower Door en una vivienda nueva o existente y cuáles son los límites técnicos de la prueba.',
+  },
+  {
+    title: 'Antes de comprar una casa: cómo comprobar sus infiltraciones de aire',
+    href: '/inspeccion-hermeticidad-antes-comprar-casa',
+    audience: 'Compradores',
+    summary: 'Condiciones de acceso, permisos con el vendedor y papel complementario frente a una inspección técnica completa.',
+  },
+  {
+    title: 'Ensayo Blower Door en viviendas CTE y Passivhaus: metodología y control de calidad',
+    href: '/ensayo-blower-door-cte-passivhaus',
+    audience: 'Arquitectos y aparejadores',
+    summary: 'Planificación de ensayos intermedios y finales según método, recinto definido y exigencias reglamentarias o Passivhaus.',
+  },
+];
+---
+
+<Layout
+  title="Diagnóstico de confort e infiltraciones en viviendas | N50.es"
+  description="Diagnóstico técnico de confort térmico, infiltraciones de aire y apoyo a la rehabilitación en viviendas existentes para propietarios, arquitectos y aparejadores."
+  canonical={canonicalUrl}
+  jsonLd={jsonLdGraph}
+>
+  {/* Hero Section: Dual Audience Hub */}
+  <section class="py-16 sm:py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+            <span>Viviendas existentes y rehabilitación</span>
+            <span>·</span>
+            <span>Propietarios y Dirección Facultativa</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-balance">
+            Diagnóstico de confort e infiltraciones en viviendas
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+            Cuando una vivienda no resulta confortable, hace frío pese a la calefacción o se prepara una reforma energética,
+            medir antes de intervenir evita actuaciones a ciegas. Ayudamos tanto a <strong>propietarios</strong> como a
+            <strong> arquitectos y aparejadores</strong> a distinguir infiltraciones de aire de otros fenómenos térmicos y a priorizar soluciones verificables.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#contacto-diagnostico"
+              class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-lg"
+            >
+              <span>Consultar mi vivienda</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+            <a
+              href="#contacto-diagnostico"
+              class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#142E43] hover:bg-[#1b3d59] border border-slate-600 rounded-xl transition-all"
+            >
+              <span>Solicitar apoyo técnico</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Two Profiles Summary Card */}
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-[#142E43] border border-slate-700 rounded-2xl p-6 space-y-3 shadow-xl">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#E30613]">
+              <Home class="w-4 h-4" />
+              <span>Para propietarios</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              Comprende por qué entra aire frío, qué zonas conviene revisar y qué margen de mejora real existe antes de cambiar ventanas o contratar obras.
+            </p>
+          </div>
+
+          <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-6 space-y-3 shadow-xl">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
+              <Building2 class="w-4 h-4 text-[#E30613]" />
+              <span>Para arquitectos y aparejadores</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Apoyo externo en rehabilitación: ensayos previos y de comprobación, delimitación de recintos, diagnóstico diferencial y control en obra.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Síntomas habituales */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Cuándo investigar la envolvente
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Síntomas habituales en viviendas existentes
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          Distintos fallos constructivos producen molestias parecidas. Identificar el patrón de los síntomas es el primer paso para plantear la prueba adecuada sin sustituir diagnósticos de instalaciones o estructura.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {symptoms.map((item) => (
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#142E43] text-white flex items-center justify-center">
+              <AlertTriangle class="w-5 h-5 text-[#E30613]" />
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 leading-snug">{item.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Diferencias técnicas clave */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Diagnóstico diferencial
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Infiltraciones, aislamiento, puentes térmicos y ventilación no son lo mismo
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          Confundir estas cuatro variables lleva a soluciones ineficaces —por ejemplo, añadir aislamiento cuando el problema es el paso convectivo de aire por juntas, o sellar rejillas necesarias comprometiendo la salubridad interior.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {concepts.map((c) => (
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-3 shadow-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#E30613]">
+                {c.role}
+              </span>
+              <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-[#142E43]">
+                {c.badge}
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">{c.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{c.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Metodología de diagnóstico N50 */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Metodología N50
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Cómo abordamos el diagnóstico paso a paso
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          Adaptamos el protocolo al alcance necesario, distinguiendo siempre las observaciones verificadas de las hipótesis pendientes y documentando las limitaciones del recinto ensayado.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div class="text-xs font-mono font-bold text-[#E30613]">01 · DELIMITACIÓN</div>
+          <h3 class="text-lg font-bold text-slate-900">Síntomas y recinto</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Recogemos antecedentes constructivos, reformas previas, ventilación e instalaciones, y definimos los límites reales del volumen a ensayar.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div class="text-xs font-mono font-bold text-[#E30613]">02 · MEDICIÓN</div>
+          <h3 class="text-lg font-bold text-slate-900">Ensayo Blower Door</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Establecemos diferencias de presión controladas para cuantificar la permeabilidad al aire (n₅₀ / q₅₀) según el método adecuado al objetivo.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div class="text-xs font-mono font-bold text-[#E30613]">03 · LOCALIZACIÓN</div>
+          <h3 class="text-lg font-bold text-slate-900">Rastreo instrumental</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Con depresión controlada empleamos humo trazador, anemometría y termografía (cuando las condiciones térmicas lo permiten) para identificar rutas reales.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+          <div class="text-xs font-mono font-bold text-[#E30613]">04 · CRITERIO</div>
+          <h3 class="text-lg font-bold text-slate-900">Informe y verificación</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Priorizamos actuaciones compatibles con la ventilación y seguridad, y planteamos ensayos de comprobación posterior tras ejecutar las mejoras.
+          </p>
+        </div>
+      </div>
+
+      {/* Aplicaciones por perfil y diferencia respecto a páginas de servicio */}
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-[#142E43] text-white rounded-2xl p-8 space-y-5 shadow-lg">
+          <div class="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#E30613]">
+            <Home class="w-4 h-4" />
+            <span>Aplicaciones en viviendas existentes</span>
+          </div>
+          <h3 class="text-2xl font-bold">Decisiones informadas para propietarios</h3>
+          <ul class="space-y-3 text-sm text-slate-200">
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Investigar viviendas frías tras haber cambiado ventanas o añadido aislamiento.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Evitar sustituciones completas innecesarias cuando el origen está en juntas, persianas o pasos de instalaciones.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Establecer un diagnóstico previo a una compra o antes de solicitar presupuestos de reforma.</span>
+            </li>
+          </ul>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a
+              href="#contacto-diagnostico"
+              class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-lg transition-colors"
+            >
+              <span>Consultar mi vivienda</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="/deteccion-fugas"
+              class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:text-white bg-white/10 rounded-lg transition-colors"
+            >
+              <span>Ver protocolo instrumental de fugas</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-2xl p-8 space-y-5 shadow-lg border border-slate-800">
+          <div class="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#E30613]">
+            <Compass class="w-4 h-4" />
+            <span>Asistencia técnica en rehabilitación</span>
+          </div>
+          <h3 class="text-2xl font-bold">Apoyo para arquitectos y aparejadores</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Línea base previa al proyecto de rehabilitación energética y detección de discontinuidades ocultas.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Ensayos intermedios antes de cerrar trasdosados y falsos techos para resolver encuentros críticos a bajo coste.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Ensayos comparables de fin de obra (UNE-EN ISO 9972, CTE DB-HE y EnerPHit / Passivhaus).</span>
+            </li>
+          </ul>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a
+              href="#contacto-diagnostico"
+              class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-lg transition-colors"
+            >
+              <span>Solicitar apoyo técnico</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="/ensayo-blower-door"
+              class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:text-white bg-white/10 rounded-lg transition-colors"
+            >
+              <span>Ver ensayo oficial ISO 9972</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Sección de Casos Reales */}
+  <section id="casos-reales" class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+            Casos reales documentados
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Evidencia técnica sobre viviendas reales
+          </h2>
+          <p class="text-base text-slate-600 leading-relaxed">
+            Documentamos mediciones reales con sus datos, método aplicado y limitaciones técnicas para mostrar qué puede aportar un ensayo antes de invertir en obras.
+          </p>
+        </div>
+      </div>
+
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <figure class="bg-slate-900 border-b border-slate-200">
+          <div class="relative">
+            <img
+              src="/assets/aistudio/ejemplo-termografico-ventana_01f8943d.jpg"
+              alt="Ilustración didáctica generada de junta de ventana en vista visible y térmica simulada; no es medición real del caso."
+              class="w-full h-auto block"
+              loading="eager"
+            />
+            <div class="absolute top-3 left-3 bg-[#142E43]/95 text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-md uppercase tracking-wider shadow-xs">
+              Caso real · Madrid · 03/02/2023
+            </div>
+          </div>
+          <figcaption class="px-5 py-2.5 bg-slate-50 text-[11px] text-slate-500 border-t border-slate-200">
+            Ilustración didáctica generada (vista visible y termografía simulada en junta de ventana); no corresponde a una fotografía ni a una medición real de la vivienda.
+          </figcaption>
+        </figure>
+
+        <div class="p-7 sm:p-9 space-y-5">
+          <div class="space-y-3">
+            <h3 class="text-2xl font-extrabold text-slate-900 leading-snug">
+              <a href="/caso-real-blower-door-vivienda-madrid" class="hover:text-[#E30613] transition-colors">
+                ¿Por qué entra aire frío en mi casa si está aislada? Un caso real de Blower Door en Madrid
+              </a>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Vivienda existente en bloque residencial de Madrid con incorporación previa de 6 cm de aislamiento añadido sobre 3 cm de EPS. La lectura puntual en despresurización (−50 Pa) registró <strong>1.066 m³/h</strong> (<strong>n₅₀ = 5,20 h⁻¹</strong> sobre un volumen estimado de 205 m³ ± 10 m³), orientando la revisión de carpinterías, huecos de iluminación y pasos de instalaciones.
+            </p>
+            <p class="text-xs text-slate-500">
+              Nota de rigor: lectura histórica de un único punto con exponente asumido de 0,650 (no equivale a certificación completa ni a ahorros medidos).
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-3 text-xs font-mono text-slate-600">
+              <span class="bg-slate-100 px-2.5 py-1 rounded-md">n₅₀: 5,20 h⁻¹</span>
+              <span class="bg-slate-100 px-2.5 py-1 rounded-md">V₅₀: 1.066 m³/h</span>
+              <span class="bg-slate-100 px-2.5 py-1 rounded-md">Vol: ~205 m³</span>
+            </div>
+            <a
+              href="/caso-real-blower-door-vivienda-madrid"
+              class="inline-flex items-center gap-2 text-sm font-bold text-[#E30613] hover:text-[#b90510] transition-colors"
+            >
+              <span>Leer caso real completo</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  {/* Enlaces a Servicios y Guías Existentes */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="space-y-2 max-w-3xl">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Recursos técnicos y servicios relacionados
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Servicios especializados y guías prácticas disponibles
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Accede directamente a nuestras páginas técnicas de ensayo o a las guías ya publicadas según el problema que quieras resolver:
+        </p>
+      </div>
+
+      {/* 3 Service cross-links clearly differentiated */}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a href="/ensayo-blower-door" class="group p-6 rounded-2xl border border-slate-200 bg-slate-50 hover:border-[#142E43] transition-colors space-y-2">
+          <div class="text-xs font-mono font-bold text-[#E30613] uppercase">Normativa e ISO 9972</div>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#142E43]">Ensayo Blower Door Oficial</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Medición reglamentaria para obra nueva, CTE DB-HE, ensayos intermedios y certificación Passivhaus/EnerPHit.
+          </p>
+        </a>
+
+        <a href="/deteccion-fugas" class="group p-6 rounded-2xl border border-slate-200 bg-slate-50 hover:border-[#142E43] transition-colors space-y-2">
+          <div class="text-xs font-mono font-bold text-[#E30613] uppercase">Localización instrumental</div>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#142E43]">Detección de Infiltraciones (FLIR y humo)</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Protocolo práctico con termografía infrarroja, lápices de humo trazador y anemometría de hilo caliente desde 350 €.
+          </p>
+        </a>
+
+        <a href="/deteccion-fugas-aire-madrid" class="group p-6 rounded-2xl border border-slate-200 bg-slate-50 hover:border-[#142E43] transition-colors space-y-2">
+          <div class="text-xs font-mono font-bold text-[#E30613] uppercase">Servicio local Madrid</div>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#142E43]">Corrientes y pérdida de calor en Madrid</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Atención específica para pisos y viviendas en la Comunidad de Madrid con informe visual en ~2 horas sin obras.
+          </p>
+        </a>
+      </div>
+
+      {/* Existing Guides Grid */}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {existingGuides.map((guide) => (
+          <a
+            href={guide.href}
+            class="group p-5 rounded-xl border border-slate-200 bg-white hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between gap-3"
+          >
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#142E43]">
+                <BookOpen class="w-3.5 h-3.5 text-[#E30613]" />
+                <span>{guide.audience}</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 group-hover:text-[#E30613] transition-colors leading-snug">
+                {guide.title}
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed">{guide.summary}</p>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-[#142E43] group-hover:text-[#E30613]">
+              <span>Leer guía</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ Section */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-2">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Preguntas frecuentes
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Dudas habituales de propietarios y técnicos
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq, idx) => (
+          <details
+            class="group border border-slate-200 rounded-xl overflow-hidden bg-white"
+            open={idx === 0}
+          >
+            <summary class="w-full p-5 text-left bg-white hover:bg-slate-50 flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-900">
+              <span>{faq.question}</span>
+              <ChevronDown class="w-5 h-5 text-slate-500 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div class="p-5 bg-slate-50 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Reused Contact Form */}
+  <div id="contacto-diagnostico">
+    <ContactForm
+      client:load
+      initialData={{
+        faseObra: 'Edificio existente habitado',
+        ensayoRecomendado: 'Diagnóstico de confort e infiltraciones en vivienda',
+      }}
+    />
+  </div>
+</Layout>

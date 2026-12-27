@@ -151,12 +151,20 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService }) =
               El <strong>Método A</strong> evalúa el edificio en estado de uso (con sellados funcionales abiertos o cerrados según operativa normal), mientras que el <strong>Método B</strong> evalúa específicamente la envolvente del edificio sellando deliberadamente todas las aberturas intencionadas (ventilación, chimeneas, bajantes).
             </p>
           </div>
-          <button
-            onClick={() => onSelectService('Consulta Técnica ISO 9972')}
-            className="shrink-0 px-5 py-3 text-xs font-bold text-slate-900 bg-white hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
-          >
-            Consultar con un técnico
-          </button>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a
+              href="/diagnostico-vivienda"
+              className="px-5 py-3 text-xs font-bold text-white border border-slate-500 hover:border-white rounded-xl transition-colors text-center"
+            >
+              Diagnóstico de viviendas
+            </a>
+            <button
+              onClick={() => onSelectService('Consulta Técnica ISO 9972')}
+              className="px-5 py-3 text-xs font-bold text-slate-900 bg-white hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            >
+              Consultar con un técnico
+            </button>
+          </div>
         </div>
       </div>
     </section>

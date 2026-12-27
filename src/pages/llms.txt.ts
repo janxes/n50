@@ -55,6 +55,7 @@ N50.es ofrece servicios técnicos de medición de estanqueidad al aire y detecci
 - [Ensayo Blower Door](https://n50.es/ensayo-blower-door): Explicación técnica detallada, normativa UNE-EN ISO 9972, estándar Passivhaus, proceso de medición y cuándo realizar el ensayo.
 - [Detección de infiltraciones](https://n50.es/deteccion-fugas): Localización de fugas de aire sin obras en ~2 horas en carpinterías, cajones de persiana, enchufes y pasos de instalaciones mediante Blower Door, termografía FLIR, humo trazador y anemometría, con informe visual desde 350 €.
 - [Detección de corrientes de aire y pérdida de calor en Madrid](https://n50.es/deteccion-fugas-aire-madrid): Servicio específico para particulares con pisos o viviendas frías en Madrid: localización sin obras en ~2 horas mediante Blower Door y termografía FLIR con informe visual desde 350 €.
+- [Diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda): Sección central orientada a propietarios y a arquitectos/aparejadores sobre síntomas habituales, diagnóstico diferencial (infiltraciones, aislamiento, puentes térmicos y ventilación), metodología N50, aplicaciones en rehabilitación y casos reales.
 - [Blog técnico](https://n50.es/blog): Guías, criterios de normativa y casos prácticos sobre hermeticidad al aire en viviendas y edificios.
 - [Contacto](https://n50.es/contacto): Formulario de solicitud de presupuesto y datos de contacto directo.
 

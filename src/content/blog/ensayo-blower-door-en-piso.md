@@ -56,4 +56,4 @@ No por sí solo. La medición global se puede complementar con técnicas de diag
 
 ---
 
-¿Tienes corrientes de aire en un piso? Consulta nuestro servicio de [detección de fugas sin obras desde 350 €](https://n50.es/deteccion-fugas) o [solicita una valoración](https://n50.es/contacto).
+¿Tienes corrientes de aire en un piso? Consulta nuestra sección de [diagnóstico de viviendas](https://n50.es/diagnostico-vivienda), lee este [caso real de Blower Door en un piso de Madrid](https://n50.es/caso-real-blower-door-vivienda-madrid), revisa el servicio de [detección de fugas sin obras desde 350 €](https://n50.es/deteccion-fugas) o [solicita una valoración](https://n50.es/contacto).
