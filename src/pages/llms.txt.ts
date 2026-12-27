@@ -33,6 +33,7 @@ N50.es ofrece servicios técnicos de medición de estanqueidad al aire y detecci
 - Ensayos intermedios en obra (antes de cerrar trasdosados) para localizar y corregir puntos de fuga en la barrera hermética durante la ejecución.
 - Ensayos finales de recepción conforme a UNE-EN ISO 9972 (Métodos A y B) y requisitos del CTE DB-HE.
 - Certificación de hermeticidad para proyectos Passivhaus y EnerPHit (objetivo n50 ≤ 0,60 h⁻¹ en obra nueva Passivhaus).
+- Ensayos Door Fan Test de integridad de recintos (ISO 14520, UNE-EN 15004, NFPA 2001) para salas CPD, servidores, archivos y extinción automática por gas.
 - Auditoría y detección de infiltraciones en edificios existentes mediante termografía infrarroja, humo trazador y anemometría de hilo caliente.
 
 ## Tarifas orientativas
@@ -53,6 +54,7 @@ N50.es ofrece servicios técnicos de medición de estanqueidad al aire y detecci
 
 - [Inicio](https://n50.es/): Propuesta de valor, simulador de presión a 50 Pa, calculadora orientativa del ensayo y acceso a servicios y blog.
 - [Ensayo Blower Door](https://n50.es/ensayo-blower-door): Explicación técnica detallada, normativa UNE-EN ISO 9972, estándar Passivhaus, proceso de medición y cuándo realizar el ensayo.
+- [Ensayo Door Fan Test en Salas CPD y Extinción por Gas](https://n50.es/ensayo-estanqueidad-salas-cpd-extincion-gas): Servicio B2B de integridad de recintos (ISO 14520 / UNE-EN 15004 / NFPA 2001) con cálculo de ELA y tiempo de retención para centros de datos, archivos judiciales, cuartos de servidores y extinción por Novec 1230, FM-200, Inergen, Argón o CO₂.
 - [Detección de infiltraciones](https://n50.es/deteccion-fugas): Localización de fugas de aire sin obras en ~2 horas en carpinterías, cajones de persiana, enchufes y pasos de instalaciones mediante Blower Door, termografía FLIR, humo trazador y anemometría, con informe visual desde 350 €.
 - [Detección de corrientes de aire y pérdida de calor en Madrid](https://n50.es/deteccion-fugas-aire-madrid): Servicio específico para particulares con pisos o viviendas frías en Madrid: localización sin obras en ~2 horas mediante Blower Door y termografía FLIR con informe visual desde 350 €.
 - [Diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda): Sección central orientada a propietarios y a arquitectos/aparejadores sobre síntomas habituales, diagnóstico diferencial (infiltraciones, aislamiento, puentes térmicos y ventilación), metodología N50, aplicaciones en rehabilitación y casos reales.

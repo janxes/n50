@@ -50,6 +50,11 @@ export const Footer: React.FC<FooterProps> = () => {
                 </a>
               </li>
               <li>
+                <a href="/ensayo-estanqueidad-salas-cpd-extincion-gas" className="hover:text-white transition-colors">
+                  Salas CPD y Extinción por Gas
+                </a>
+              </li>
+              <li>
                 <a href="/diagnostico-vivienda" className="hover:text-white transition-colors">
                   Diagnóstico de viviendas
                 </a>

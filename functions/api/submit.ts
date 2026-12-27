@@ -20,6 +20,9 @@ interface ContactPayload {
   mensaje?: string;
   detalles?: string;
   ensayoRecomendado?: string;
+  empresa?: string;
+  salasDimensiones?: string;
+  sistemaExtincion?: string;
 }
 
 // Soporte para peticiones previas de comprobación de CORS (Preflight)
@@ -96,6 +99,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
             <div style="padding: 24px; background-color: #ffffff;">
               <h2 style="color: #142E43; font-size: 16px; margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 8px;">Datos de Contacto del Cliente</h2>
               <p style="margin: 6px 0;"><strong>Nombre:</strong> ${data.nombre}</p>
+              ${data.empresa ? `<p style="margin: 6px 0;"><strong>Empresa / Ingeniería / Constructora:</strong> ${data.empresa}</p>` : ''}
               <p style="margin: 6px 0;"><strong>Email:</strong> <a href="mailto:${data.email}" style="color: #E30613;">${data.email}</a></p>
               <p style="margin: 6px 0;"><strong>Teléfono:</strong> ${data.telefono || 'No facilitado'}</p>
               <p style="margin: 6px 0;"><strong>Comunidad / Territorio:</strong> ${data.comunidad || 'No especificada'}</p>
@@ -103,7 +107,8 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
 
               <h2 style="color: #142E43; font-size: 16px; margin-top: 20px; border-bottom: 1px solid #eee; padding-bottom: 8px;">Detalles del Inmueble y Ensayo</h2>
               <p style="margin: 6px 0;"><strong>Tipo de inmueble:</strong> ${data.tipoInmueble || 'No especificado'}</p>
-              <p style="margin: 6px 0;"><strong>Superficie aproximada:</strong> ${data.superficieM2 ? `${data.superficieM2} m²` : 'No indicada'}</p>
+              ${data.salasDimensiones ? `<p style="margin: 6px 0;"><strong>Salas y dimensiones:</strong> ${data.salasDimensiones}</p>` : `<p style="margin: 6px 0;"><strong>Superficie aproximada:</strong> ${data.superficieM2 ? `${data.superficieM2} m²` : 'No indicada'}</p>`}
+              ${data.sistemaExtincion ? `<p style="margin: 6px 0;"><strong>Sistema de extinción:</strong> ${data.sistemaExtincion}</p>` : ''}
               <p style="margin: 6px 0;"><strong>Fase de obra:</strong> ${data.faseObra || 'No especificada'}</p>
               <p style="margin: 6px 0;"><strong>Objetivo:</strong> ${data.objetivo || 'Estándar'}</p>
               ${data.ensayoRecomendado ? `<p style="margin: 6px 0; color: #E30613;"><strong>Ensayo sugerido por el calculador:</strong> ${data.ensayoRecomendado}</p>` : ''}

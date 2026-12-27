@@ -1,0 +1,481 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { CpdContactForm } from '../components/CpdContactForm';
+import smokeImg from '../assets/images/cpd_smoke_cable_penetration_1798371293218.jpg';
+import archiveImg from '../assets/images/judicial_archive_integrity_test_1798371292050.jpg';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Server,
+  Archive,
+  Zap,
+  ShieldCheck,
+  ChevronDown,
+} from 'lucide-react';
+
+const canonicalUrl = 'https://n50.es/ensayo-estanqueidad-salas-cpd-extincion-gas';
+
+const faqs = [
+  {
+    question: '¿Cuánto cuesta un ensayo de estanqueidad para una sala CPD o archivo?',
+    answer:
+      'El presupuesto depende del número de salas a ensayar, el volumen total del recinto, la necesidad de cálculo de retención de gas y el desplazamiento. Realizar varias salas en una misma jornada (como en edificios corporativos o judiciales) reduce significativamente el coste unitario por recinto. Enviamos presupuesto cerrado en menos de 24 horas.',
+  },
+  {
+    question: '¿Se puede hacer un ensayo BlowerDoor en una sala de servidores muy pequeña (menos de 40 m²)?',
+    answer:
+      'Sí. Contamos con anillos de estrangulación específicos para caudales muy reducidos y manómetros diferenciales DG-1000 capaces de medir con precisión ±1%. Esto nos permite certificar cuartos técnicos y archivos compactos donde otros equipos pierden estabilidad.',
+  },
+  {
+    question: '¿Qué condiciones debe cumplir la sala el día del ensayo?',
+    answer:
+      'La sala debe estar limpia, con los cerramientos terminados, todos los pasos de instalaciones (bandejas eléctricas, tuberías, conductos) sellados con material cortafuego/hermético, las compuertas de climatización cerradas en posición de disparo y una toma de corriente de 230V cercana a la puerta de acceso.',
+  },
+  {
+    question: '¿Es necesario parar los servidores durante la prueba?',
+    answer:
+      'No. El ensayo trabaja con diferenciales de presión muy bajos (entre 10 y 50 Pascales, equivalente a una brisa suave) y utiliza humo trazador completamente inocuo y libre de residuos, por lo que es 100% seguro para equipos electrónicos en funcionamiento.',
+  },
+  {
+    question: '¿En qué zonas geográficas realizáis ensayos para salas técnicas?',
+    answer:
+      'Tenemos base operativa en Madrid y desplazamos nuestras unidades móviles equipadas a Castilla y León, Asturias, Cantabria y País Vasco, así como a proyectos singulares en el resto de la península.',
+  },
+];
+
+const normParameters = [
+  {
+    parameter: 'Normativas de referencia',
+    spec: 'ISO 14520 · UNE-EN 15004 · NFPA 2001 · UNE 23570',
+    relevance: 'Cumplimiento obligatorio en sistemas de extinción por agentes gaseosos.',
+  },
+  {
+    parameter: 'Tiempo de retención mínimo',
+    spec: '≥ 10 minutos (estándar habitual)',
+    relevance: 'Garantiza que la concentración de extinción se mantiene por encima de la altura de los racks o archivos.',
+  },
+  {
+    parameter: 'Instrumentación empleada',
+    spec: 'Minneapolis BlowerDoor + Manómetro DG-1000',
+    relevance: 'Precisión de ±1% de lectura con calibración trazable oficial.',
+  },
+  {
+    parameter: 'Rango de volumen de sala',
+    spec: 'Desde recintos compactos (< 40 m²) hasta grandes CPD',
+    relevance: 'Uso de anillos calibrados de bajo y alto caudal adaptados a cada geometría.',
+  },
+  {
+    parameter: 'Diagnóstico de fugas',
+    spec: 'Termografía FLIR + Humo trazador + Anemometría',
+    relevance: 'Localización exacta de infiltraciones para subsanación inmediata en obra.',
+  },
+];
+
+const methodologySteps = [
+  {
+    num: '01.',
+    title: 'Ensayo multipunto de presurización y despresurización',
+    description:
+      'Instalamos el bastidor hermético en la puerta de la sala y ejecutamos secuencias de presión controlada registrando la curva de fuga real del recinto.',
+  },
+  {
+    num: '02.',
+    title: 'Localización milimétrica de puntos débiles in situ',
+    description:
+      'Si la fuga supera el umbral admisible, inspeccionamos con cámara termográfica y humo inocuo pasamuros eléctricos, collarines de tuberías, encuentros forjado-tabique bajo falso techo, puertas cortafuego y compuertas de sobrepresión.',
+  },
+  {
+    num: '03.',
+    title: 'Re-verificación e informe técnico visable',
+    description:
+      'Tras el sellado con masillas intumescentes o burletes por parte del instalador, revalidamos la medición y emitimos el informe técnico completo con curvas de fuga, ELA y cálculo de tiempo de retención.',
+  },
+];
+
+const jsonLdGraph = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Ensayo Door Fan Test en Salas CPD y Extinción por Gas',
+    serviceType: 'Prueba de integridad de recintos (Door Fan Test) según ISO 14520, UNE-EN 15004 y NFPA 2001',
+    description:
+      'Ensayos de integridad y estanqueidad BlowerDoor (ISO 14520 / UNE-EN 15004) para salas CPD, servidores y archivos protegidos con agentes extintores gaseosos. Experiencia contrastada en 22 salas judiciales.',
+    areaServed: [
+      'Comunidad de Madrid',
+      'Castilla y León',
+      'Principado de Asturias',
+      'Cantabria',
+      'País Vasco',
+    ],
+    url: canonicalUrl,
+    image: 'https://n50.es/assets/aistudio/sala-cpd-blowerdoor_263fc34c.webp',
+    provider: {
+      '@type': 'Organization',
+      name: 'N50.es Blowerdoor Test',
+      url: 'https://n50.es',
+      email: 'hola@n50.es',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://n50.es/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Salas CPD y Extinción',
+        item: canonicalUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Ensayo Door Fan Test en Salas CPD y Extinción por Gas | N50.es"
+  description="Ensayos de integridad y estanqueidad BlowerDoor (ISO 14520 / UNE-EN 15004) para salas CPD, servidores y archivos. Experiencia en 22 salas judiciales. Presupuesto 24h."
+  canonical={canonicalUrl}
+  ogImage="https://n50.es/assets/aistudio/sala-cpd-blowerdoor_263fc34c.webp"
+  jsonLd={jsonLdGraph}
+>
+  {/* SECCIÓN 1: HERO B2B */}
+  <section class="py-16 sm:py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div class="lg:col-span-6 flex flex-col justify-center space-y-6">
+          <div class="text-xs font-mono font-bold tracking-wider text-[#E30613] uppercase leading-relaxed">
+            ENSAYOS DE INTEGRIDAD DE RECINTOS · DOOR FAN TEST · ISO 14520 / UNE-EN 15004
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl xl:text-[42px] font-extrabold tracking-tight leading-[1.15] text-balance">
+            Ensayos de estanqueidad BlowerDoor para salas CPD, archivos y sistemas de extinción por gas
+          </h1>
+
+          <p class="text-base text-slate-300 leading-relaxed">
+            Verificamos la hermeticidad al aire y el tiempo de retención de agentes extintores en salas de
+            servidores, centros de datos (CPD) y archivos documentales mediante equipamiento calibrado
+            Minneapolis BlowerDoor. Servicio técnico en Madrid, Castilla y León, Asturias, Cantabria y País Vasco.
+          </p>
+
+          <ul class="space-y-2.5 text-sm text-slate-200 pt-1">
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Precisión en recintos pequeños (<span class="tabular-nums">&lt; 40 m²</span>) y grandes salas</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Detección inmediata de fugas con termografía FLIR y humo trazador</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Informes técnicos conforme a ISO 14520, UNE-EN 15004 y pliegos de obra pública</span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#presupuesto-cpd"
+              class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-lg whitespace-nowrap shrink-0"
+            >
+              <span>Solicitar presupuesto técnico en 24h</span>
+              <ArrowRight class="w-4 h-4" />
+            </a>
+            <a
+              href="#presupuesto-cpd"
+              class="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-[#142E43] hover:bg-[#1b3d59] border border-slate-600 rounded-xl transition-all whitespace-nowrap shrink-0"
+            >
+              <span>Consultar requisitos con un técnico</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col justify-center">
+          <figure class="rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-800 h-full flex flex-col">
+            <div class="relative flex-1 bg-slate-800 min-h-[260px]">
+              <img
+                src="/assets/aistudio/sala-cpd-blowerdoor_263fc34c.webp"
+                alt="Equipo Minneapolis BlowerDoor con manómetro digital DG-1000 instalado en puerta de acceso a sala de servidores CPD equipada con cilindros de extinción por gas"
+                class="w-full h-full object-cover"
+                loading="eager"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <figcaption class="px-4 py-2.5 text-[11px] text-slate-300 bg-slate-950/90 border-t border-slate-800">
+              Ensayo Door Fan Test con sistema Minneapolis BlowerDoor y manómetro DG-1000 en sala de servidores protegida por gas.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 2: DEFINICIÓN DIRECTA PARA GEO / IA */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-3 max-w-3xl">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Definición técnica · Integridad de recintos
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
+          ¿Qué es un ensayo Door Fan Test o prueba de integridad en salas técnicas?
+        </h2>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
+        <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+          Un ensayo Door Fan Test (o prueba de integridad de recintos mediante sistema BlowerDoor) es un diagnóstico cuantitativo que mide la estanqueidad al aire de una sala protegida por extinción automática mediante gas para garantizar que el agente extintor permanecerá concentrado el tiempo suficiente para sofocar un incendio.
+        </p>
+      </div>
+
+      <p class="text-base text-slate-600 leading-relaxed">
+        Mediante un ventilador calibrado instalado temporalmente en la puerta de acceso, sometemos el recinto a ciclos controlados de presurización y despresurización. Con los datos de caudal y presión diferencial calculamos el <strong>Área Equivalente de Fuga (ELA)</strong> y determinamos si la sala cumple el tiempo mínimo de retención (habitualmente <strong class="tabular-nums">10 minutos</strong>) exigido por las normativas contra incendios <strong>ISO 14520</strong>, <strong>UNE-EN 15004</strong> y <strong>NFPA 2001</strong>.
+      </p>
+    </div>
+  </section>
+
+  {/* SECCIÓN 3: CASO DE ÉXITO REAL (E-E-A-T) */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <article class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#E30613] shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="lg:col-span-5 bg-slate-900 flex flex-col">
+            <div class="relative flex-1 bg-slate-800 min-h-[240px]">
+              <img
+                src={archiveImg.src}
+                alt="Archivo documental institucional con estanterías móviles de alta densidad, tubería aérea de extinción por gas y puerta cortafuego sometido a prueba de estanqueidad"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div class="px-4 py-2 text-[11px] text-slate-400 bg-slate-950 border-t border-slate-800">
+              Imagen ilustrativa de ensayo de integridad en recinto técnico
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-7 sm:p-10 space-y-6">
+            <div class="space-y-3">
+              <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+                EXPERIENCIA CONTRASTADA EN INFRAESTRUCTURAS CRÍTICAS
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight text-balance">
+                Control de estanqueidad en 22 salas de protección de datos y registro judicial
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Nuestro equipo técnico ha ejecutado con éxito las pruebas de hermeticidad BlowerDoor en <strong class="tabular-nums text-slate-900">22 recintos críticos</strong> de almacenamiento de datos y archivo documental de registro dentro de un complejo judicial.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-slate-100">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-2">
+                <h3 class="text-sm font-bold text-[#142E43]">El reto técnico</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Auditar salas de volumen reducido (superficies inferiores a <span class="tabular-nums">40 m²</span>), donde los caudales de fuga son muy bajos y cualquier error de montaje invalida la lectura.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-2">
+                <h3 class="text-sm font-bold text-[#142E43]">La solución N50.es</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Empleo de anillos de estrangulación de bajo caudal en el sistema Minneapolis BlowerDoor junto con el manómetro digital de alta precisión DG-1000 (<span class="tabular-nums">±1%</span>), complementado con inspección termográfica y humo trazador en pasamuros y carpinterías cortafuego para garantizar la recepción satisfactoria de los <span class="tabular-nums">22 recintos</span>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  {/* SECCIÓN 4: RIESGOS Y TABLA DE NORMATIVAS */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Requisitos de diseño y recepción
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
+          Parámetros técnicos y normativas aplicables en extinción por gas
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          En recintos protegidos con Novec 1230 (FK-5-1-12), FM-200 (HFC-227ea), Inergen, Argón o CO₂, una infiltración no detectada provoca la pérdida prematura del gas antes de extinguir el fuego.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-[#142E43] text-white">
+              <th class="py-4 px-5 font-bold text-xs uppercase tracking-wider font-mono">Parámetro</th>
+              <th class="py-4 px-5 font-bold text-xs uppercase tracking-wider font-mono">Especificación Técnica</th>
+              <th class="py-4 px-5 font-bold text-xs uppercase tracking-wider font-mono">Relevancia en el Proyecto</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            {normParameters.map((row, idx) => (
+              <tr class={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}>
+                <td class="py-4 px-5 font-bold text-slate-900 align-top whitespace-nowrap">
+                  {row.parameter}
+                </td>
+                <td class="py-4 px-5 font-mono text-xs sm:text-sm text-[#142E43] font-semibold tabular-nums align-top">
+                  {row.spec}
+                </td>
+                <td class="py-4 px-5 text-slate-600 leading-relaxed align-top">
+                  {row.relevance}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 5: METODOLOGÍA EN 3 PASOS + IMAGEN DE DIAGNÓSTICO */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Protocolo operativo en obra
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
+          No solo medimos: localizamos la fuga para aprobar a la primera
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-6 space-y-4">
+          {methodologySteps.map((step) => (
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-2">
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-sm font-mono font-bold text-[#E30613] tabular-nums">{step.num}</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  {step.title}
+                </h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col">
+          <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm h-full flex flex-col">
+            <div class="relative flex-1 bg-slate-900 min-h-[280px]">
+              <img
+                src={smokeImg.src}
+                alt="Técnico realizando prueba con lápiz de humo trazador inocuo alrededor de pasamuros de bandejas eléctricas y sellado intumescente en sala CPD"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <figcaption class="px-5 py-3 text-[11px] text-slate-500 bg-white border-t border-slate-200">
+              Imagen ilustrativa de ensayo de integridad en recinto técnico
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 6: SECTORES Y APLICACIONES */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Ámbito de aplicación
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
+          Tipología de recintos que auditamos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-[#142E43] text-white flex items-center justify-center">
+            <Server class="w-5 h-5 text-[#E30613]" />
+          </div>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">
+            Centros de Proceso de Datos (CPD) y cuartos de servidores.
+          </h3>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-[#142E43] text-white flex items-center justify-center">
+            <Archive class="w-5 h-5 text-[#E30613]" />
+          </div>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">
+            Archivos documentales, registros públicos, juzgados, bibliotecas y museos.
+          </h3>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-[#142E43] text-white flex items-center justify-center">
+            <Zap class="w-5 h-5 text-[#E30613]" />
+          </div>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">
+            Salas de cuadros eléctricos, centros de transformación y salas de SAI (UPS).
+          </h3>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+          <div class="w-11 h-11 rounded-xl bg-[#142E43] text-white flex items-center justify-center">
+            <ShieldCheck class="w-5 h-5 text-[#E30613]" />
+          </div>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">
+            Cámaras acorazadas, salas blancas, laboratorios y recintos hospitalarios.
+          </h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 7: PREGUNTAS FRECUENTES (FAQ ACORDEÓN) */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-2">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Resolución técnica B2B
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Preguntas frecuentes sobre el ensayo Door Fan Test
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq, idx) => (
+          <details
+            class="group border border-slate-200 rounded-xl overflow-hidden bg-white"
+            open={idx === 0}
+          >
+            <summary class="w-full p-5 text-left bg-white hover:bg-slate-50 flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-900">
+              <span>{faq.question}</span>
+              <ChevronDown class="w-5 h-5 text-slate-500 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div class="p-5 bg-slate-50 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 8: FORMULARIO DE PRESUPUESTO B2B */}
+  <CpdContactForm client:load />
+</Layout>
