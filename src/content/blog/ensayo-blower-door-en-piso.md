@@ -37,7 +37,7 @@ Si notas corrientes, la medición puede orientar la investigación de las infilt
 
 ## ¿Cuándo conviene pedir un diagnóstico?
 
-Si vives en un piso en Madrid, Castilla y León, Asturias, Cantabria o Euskadi, informa de la tipología, la ubicación de las corrientes y las zonas a las que se dispone de acceso. N50.es puede valorar contigo qué ensayo de hermeticidad es adecuado y qué límites tendrá la interpretación.
+Si vives en un piso en Madrid, Castilla y León, Asturias, Cantabria, Euskadi o La Rioja, informa de la tipología, la ubicación de las corrientes y las zonas a las que se dispone de acceso. N50.es puede valorar contigo qué ensayo de hermeticidad es adecuado y qué límites tendrá la interpretación.
 
 ## Preguntas frecuentes
 

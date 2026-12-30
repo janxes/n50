@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Send, CheckCircle2, Mail, Phone, MapPin, Building, ShieldCheck, AlertCircle, RefreshCw, Euro } from 'lucide-react';
+import { Send, CheckCircle2, Mail, MapPin, ShieldCheck, AlertCircle, RefreshCw, Euro } from 'lucide-react';
 import { QuoteFormData } from '../types';
+import {
+  QUOTE_TRANSFER_EVENT,
+  QUOTE_TRANSFER_STORAGE_KEY,
+  normalizeQuoteData,
+} from '../utils/quoteBridge';
 
 interface ContactFormProps {
   initialData?: Partial<QuoteFormData>;
@@ -31,10 +36,50 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
     if (initialData) {
       setFormData((prev) => ({
         ...prev,
-        ...initialData,
+        ...normalizeQuoteData(initialData),
       }));
     }
   }, [initialData]);
+
+  useEffect(() => {
+    const applyIncoming = (incoming: Partial<QuoteFormData>) => {
+      const normalized = normalizeQuoteData(incoming);
+      setIsSubmitted(false);
+      setErrorMessage('');
+      setFormData((prev) => ({
+        ...prev,
+        ...normalized,
+      }));
+    };
+
+    try {
+      const pendingRaw = window.sessionStorage.getItem(QUOTE_TRANSFER_STORAGE_KEY);
+      if (pendingRaw) {
+        const parsed = JSON.parse(pendingRaw) as Partial<QuoteFormData>;
+        applyIncoming(parsed);
+        window.sessionStorage.removeItem(QUOTE_TRANSFER_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore invalid or inaccessible storage
+    }
+
+    const handleQuoteTransfer = (event: Event) => {
+      const customEvent = event as CustomEvent<Partial<QuoteFormData>>;
+      if (customEvent.detail) {
+        applyIncoming(customEvent.detail);
+        try {
+          window.sessionStorage.removeItem(QUOTE_TRANSFER_STORAGE_KEY);
+        } catch {
+          // Ignore storage errors
+        }
+      }
+    };
+
+    window.addEventListener(QUOTE_TRANSFER_EVENT, handleQuoteTransfer);
+    return () => {
+      window.removeEventListener(QUOTE_TRANSFER_EVENT, handleQuoteTransfer);
+    };
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -116,7 +161,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
   };
 
   return (
-    <section id="contacto" className="py-20 bg-slate-900 text-white relative">
+    <section id="contacto" className="py-20 bg-slate-900 text-white relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Direct Contact Info & Value Promises (5 cols) */}
@@ -160,7 +205,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                 </div>
                 <div>
                   <div className="text-xs text-slate-400 font-mono">Base operativa y desplazamientos</div>
-                  <div className="text-sm font-bold text-white">Madrid · Castilla y León · Asturias · Cantabria · Euskadi</div>
+                  <div className="text-sm font-bold text-white">Madrid · Castilla y León · Asturias · Cantabria · Euskadi · La Rioja</div>
                   <p className="text-xs text-slate-400 mt-0.5">
                     Furgón técnico totalmente equipado con sistema Minneapolis BlowerDoor.
                   </p>
@@ -269,10 +314,24 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                   </div>
                 )}
 
-                {/* Pre-fill banner if coming from calculator */}
+                {/* Pre-fill banner if coming from calculator or service selector */}
                 {formData.ensayoRecomendado && (
-                  <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-[#E30613]">
-                    <strong>Ensayo seleccionado en el calculador:</strong> {formData.ensayoRecomendado}
+                  <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-slate-800 space-y-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="text-[#E30613]">
+                        <strong>Ensayo preseleccionado:</strong> {formData.ensayoRecomendado}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setFormData((prev) => ({ ...prev, ensayoRecomendado: '' }))}
+                        className="text-[11px] font-semibold text-slate-500 hover:text-slate-800 underline shrink-0 cursor-pointer"
+                      >
+                        Quitar
+                      </button>
+                    </div>
+                    <div className="text-[11px] text-slate-600">
+                      {formData.comunidad} · {formData.tipoInmueble} · {formData.faseObra} · {formData.objetivo}
+                    </div>
                   </div>
                 )}
 
@@ -341,6 +400,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialData }) => {
                       <option value="Asturias">Asturias (Oviedo, Gijón...)</option>
                       <option value="Cantabria">Cantabria (Santander...)</option>
                       <option value="Euskadi">Euskadi (Bilbao, Donostia, Vitoria)</option>
+                      <option value="La Rioja">La Rioja (Logroño, Calahorra, Haro...)</option>
                       <option value="Otras provincias">Otras provincias limítrofes</option>
                     </select>
                   </div>

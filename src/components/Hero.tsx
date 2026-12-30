@@ -1,9 +1,10 @@
 import React from 'react';
 import { ArrowRight, Calculator, CheckCircle2, MapPin, Gauge } from 'lucide-react';
+import { scrollToSection } from '../utils/quoteBridge';
 
 interface HeroProps {
-  onStartCalculator: () => void;
-  onGoToContact: () => void;
+  onStartCalculator?: () => void;
+  onGoToContact?: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) => {
@@ -37,6 +38,8 @@ export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) 
               <span>Cantabria</span>
               <span aria-hidden="true">·</span>
               <span>Euskadi</span>
+              <span aria-hidden="true">·</span>
+              <span>La Rioja</span>
             </div>
 
             {/* Main Headline */}
@@ -77,7 +80,8 @@ export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) 
             {/* CTAs */}
             <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
-                onClick={onGoToContact}
+                type="button"
+                onClick={() => (onGoToContact ? onGoToContact() : scrollToSection('contacto'))}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] active:scale-[0.98] transition-all rounded-xl shadow-lg shadow-red-950/40 cursor-pointer"
               >
                 <span>Solicitar ensayo Blowerdoor</span>
@@ -85,7 +89,8 @@ export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) 
               </button>
 
               <button
-                onClick={onStartCalculator}
+                type="button"
+                onClick={() => (onStartCalculator ? onStartCalculator() : scrollToSection('calculador'))}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 hover:border-slate-600 transition-colors rounded-xl cursor-pointer"
               >
                 <Calculator className="w-4 h-4 text-slate-400" />
@@ -161,10 +166,10 @@ export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) 
 
           <div className="space-y-1">
             <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white font-mono tabular-nums">
-              5 Territorios
+              6 Territorios
             </div>
             <p className="text-xs text-slate-400">
-              Madrid (sede), Castilla y León, Asturias, Cantabria y País Vasco.
+              Madrid (sede), Castilla y León, Asturias, Cantabria, País Vasco y La Rioja.
             </p>
           </div>
         </div>

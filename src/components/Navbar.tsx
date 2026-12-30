@@ -205,7 +205,7 @@ export const Navbar: React.FC = () => {
             href="/ensayo-estanqueidad-salas-cpd-extincion-gas/"
             className="hover:text-[#E30613] focus-visible:text-[#E30613] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#E30613] rounded-sm transition-colors whitespace-nowrap shrink-0"
           >
-            Salas CPD y Extinción
+            Door Fan Test
           </a>
           <a
             href="/blog/"
@@ -316,7 +316,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="py-2.5 px-3 rounded-md hover:bg-slate-100 focus-visible:bg-slate-100 focus:outline-hidden transition-colors"
             >
-              Salas CPD y Extinción
+              Door Fan Test
             </a>
             <a
               href="/blog/"

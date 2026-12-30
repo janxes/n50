@@ -7,28 +7,32 @@ import {
   ShieldCheck,
   AlertCircle,
   RefreshCw,
-  Clock,
+  FileText,
 } from 'lucide-react';
 
 interface CpdFormState {
-  nombre: string;
   empresa: string;
+  nombre: string;
   email: string;
   telefono: string;
   ubicacion: string;
+  numRecintos: string;
   salasDimensiones: string;
   sistemaExtincion: string;
+  fechaPrevista: string;
   comentarios: string;
 }
 
 const initialFormState: CpdFormState = {
-  nombre: '',
   empresa: '',
+  nombre: '',
   email: '',
   telefono: '',
   ubicacion: '',
+  numRecintos: '',
   salasDimensiones: '',
-  sistemaExtincion: 'Novec 1230',
+  sistemaExtincion: 'Novec 1230 (FK-5-1-12)',
+  fechaPrevista: '',
   comentarios: '',
 };
 
@@ -52,11 +56,12 @@ export const CpdContactForm: React.FC = () => {
     setErrorMessage('');
 
     if (
-      !formData.nombre.trim() ||
       !formData.empresa.trim() ||
+      !formData.nombre.trim() ||
       !formData.email.trim() ||
       !formData.telefono.trim() ||
       !formData.ubicacion.trim() ||
+      !formData.numRecintos.trim() ||
       !formData.salasDimensiones.trim()
     ) {
       setErrorMessage('Por favor, completa todos los campos obligatorios marcados con *.');
@@ -75,18 +80,20 @@ export const CpdContactForm: React.FC = () => {
       empresa: formData.empresa,
       email: formData.email,
       telefono: formData.telefono,
-      comunidad: 'Consulta B2B Salas CPD / Extinción',
+      comunidad: 'Consulta B2B · Door Fan Test',
       localidad: formData.ubicacion,
-      tipoInmueble: 'Sala CPD / Archivo / Recinto con Extinción por Gas',
+      tipoInmueble: 'Recinto técnico protegido mediante extinción por gas',
+      numRecintos: formData.numRecintos,
       salasDimensiones: formData.salasDimensiones,
       sistemaExtincion: formData.sistemaExtincion,
-      faseObra: 'Ensayo Door Fan Test (ISO 14520 / UNE-EN 15004)',
+      fechaPrevista: formData.fechaPrevista,
+      faseObra: 'Ensayo Door Fan Test (revisión de estanqueidad del recinto)',
       objetivo: `Integridad de recinto · ${formData.sistemaExtincion}`,
       mensaje:
         formData.comentarios ||
-        `Solicitud técnica Door Fan Test para ${formData.salasDimensiones} (${formData.sistemaExtincion}).`,
+        `Solicitud técnica Door Fan Test para ${formData.numRecintos} recinto(s), dimensiones/volumen: ${formData.salasDimensiones} (${formData.sistemaExtincion}).`,
       detalles: formData.comentarios,
-      ensayoRecomendado: 'Ensayo Door Fan Test (Salas CPD y Extinción por Gas)',
+      ensayoRecomendado: 'Door Fan Test — Revisión de estanqueidad del recinto',
     };
 
     try {
@@ -102,7 +109,7 @@ export const CpdContactForm: React.FC = () => {
 
       if (!response.ok) {
         throw new Error(
-          responseData.error || responseData.details || 'Error al procesar el envío a través de Resend.'
+          responseData.error || responseData.details || 'Error al procesar el envío del formulario.'
         );
       }
 
@@ -110,7 +117,7 @@ export const CpdContactForm: React.FC = () => {
       setFormData(initialFormState);
       setIsSubmitted(true);
     } catch (err: any) {
-      console.error('Error en el formulario CPD:', err);
+      console.error('Error en el formulario Door Fan Test:', err);
       setErrorMessage(err.message || 'Hubo un problema de conexión al enviar tu solicitud.');
     } finally {
       setIsSubmitting(false);
@@ -118,21 +125,21 @@ export const CpdContactForm: React.FC = () => {
   };
 
   return (
-    <section id="presupuesto-cpd" className="py-20 bg-slate-900 text-white relative">
+    <section id="presupuesto-cpd" className="py-20 bg-slate-900 text-white relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: B2B Engineering Contact Guarantees */}
+          {/* Left Column: B2B Engineering & PCI Contact Info */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
               <div className="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
-                Atención a ingenierías y contratas
+                Atención a ingenierías, empresas PCI y contratas
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white text-balance">
-                Solicita presupuesto para tu ensayo de integridad de recinto
+                Solicita un presupuesto técnico
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Indícanos las características de la sala o proyecto y recibirás una propuesta técnica y
-                económica en menos de 24 horas en{' '}
+                Indícanos el número de recintos, el volumen aproximado y el agente extintor previsto para
+                preparar una propuesta adaptada a tu obra o instalación en{' '}
                 <a href="mailto:hola@n50.es" className="text-white font-semibold underline hover:text-[#E30613]">
                   hola@n50.es
                 </a>
@@ -143,13 +150,13 @@ export const CpdContactForm: React.FC = () => {
             <div className="space-y-4">
               <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-800/80 border border-slate-700/80">
                 <div className="p-2.5 rounded-lg bg-[#E30613]/20 text-[#E30613] shrink-0">
-                  <Clock className="w-5 h-5" />
+                  <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400 font-mono">Compromiso de respuesta</div>
-                  <div className="text-sm font-bold text-white">Propuesta técnica cerrada en &lt; 24 h</div>
+                  <div className="text-xs text-slate-400 font-mono">Estudio previo y planificación</div>
+                  <div className="text-sm font-bold text-white">Propuesta por recinto o por jornada</div>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Presupuestos optimizados por jornada cuando se auditan múltiples salas en un mismo complejo.
+                    Optimizamos el coste unitario cuando se coordinan varios recintos en un mismo complejo o edificio.
                   </p>
                 </div>
               </div>
@@ -159,12 +166,12 @@ export const CpdContactForm: React.FC = () => {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400 font-mono">Trazabilidad y pliegos</div>
+                  <div className="text-xs text-slate-400 font-mono">Marco de referencia</div>
                   <div className="text-sm font-bold text-white">
-                    ISO 14520 · UNE-EN 15004 · NFPA 2001 · UNE 23570
+                    UNE-EN 15004-1:2025 · ISO 14520-1:2023 · NFPA 2001 · UNE-ISO 6183 · RIPCI
                   </div>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Informes técnicos visables con cálculo de ELA, tiempo de retención y certificados de calibración DG-1000.
+                    Informes técnicos con curvas de fuga, áreas equivalentes de fuga y estimación del tiempo de permanencia previsto.
                   </p>
                 </div>
               </div>
@@ -174,12 +181,12 @@ export const CpdContactForm: React.FC = () => {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400 font-mono">Cobertura técnica</div>
+                  <div className="text-xs text-slate-400 font-mono">Cobertura operativa</div>
                   <div className="text-sm font-bold text-white">
-                    Madrid · Castilla y León · Asturias · Cantabria · País Vasco
+                    Madrid · Castilla y León · Asturias · Cantabria · País Vasco · La Rioja
                   </div>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Desplazamiento a proyectos singulares e infraestructuras críticas en el resto de la península.
+                    Desplazamiento a proyectos e infraestructuras críticas en el resto de la península bajo coordinación previa.
                   </p>
                 </div>
               </div>
@@ -190,14 +197,17 @@ export const CpdContactForm: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
-                    Envío directo de planos o pliegos
+                    Envío directo de planos, pliegos o esquemas
                   </div>
                   <a
-                    href="mailto:hola@n50.es"
+                    href="mailto:hola@n50.es?subject=Env%C3%ADo%20de%20planos%20o%20pliego%20%E2%80%94%20Door%20Fan%20Test"
                     className="text-sm font-bold text-white hover:text-[#E30613] transition-colors inline-block mt-0.5"
                   >
                     hola@n50.es
                   </a>
+                  <p className="text-xs text-slate-300 mt-1">
+                    Puedes adjuntar plantas acotadas, alturas de falso suelo/techo o extractos del pliego técnico.
+                  </p>
                 </div>
               </div>
             </div>
@@ -216,34 +226,41 @@ export const CpdContactForm: React.FC = () => {
                 <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                   Hemos recibido los datos del proyecto de{' '}
                   <strong className="text-slate-900">{(submittedSummary || formData).empresa}</strong> y los
-                  hemos remitido al equipo de ingeniería en{' '}
-                  <strong className="text-slate-900">hola@n50.es</strong>. Recibirás respuesta en menos de 24 horas laborables.
+                  hemos remitido al equipo técnico en{' '}
+                  <strong className="text-slate-900">hola@n50.es</strong>.
                 </p>
 
-                <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 text-left text-xs space-y-1.5 max-w-md mx-auto">
+                <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 text-left text-xs space-y-1.5 max-w-md mx-auto tabular-nums">
                   <div className="font-bold text-slate-900 border-b border-slate-200 pb-1.5 mb-2">
                     Resumen de la solicitud:
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Responsable:</span>{' '}
-                    {(submittedSummary || formData).nombre} ({(submittedSummary || formData).email})
                   </div>
                   <div>
                     <span className="text-slate-500">Empresa:</span>{' '}
                     {(submittedSummary || formData).empresa}
                   </div>
                   <div>
-                    <span className="text-slate-500">Ubicación de la obra:</span>{' '}
+                    <span className="text-slate-500">Persona de contacto:</span>{' '}
+                    {(submittedSummary || formData).nombre} ({(submittedSummary || formData).email})
+                  </div>
+                  <div>
+                    <span className="text-slate-500">Ubicación del proyecto:</span>{' '}
                     {(submittedSummary || formData).ubicacion}
                   </div>
                   <div>
-                    <span className="text-slate-500">Salas y dimensiones:</span>{' '}
+                    <span className="text-slate-500">Recintos y volumen:</span>{' '}
+                    {(submittedSummary || formData).numRecintos} recinto(s) ·{' '}
                     {(submittedSummary || formData).salasDimensiones}
                   </div>
                   <div>
-                    <span className="text-slate-500">Sistema de extinción:</span>{' '}
+                    <span className="text-slate-500">Agente extintor:</span>{' '}
                     {(submittedSummary || formData).sistemaExtincion}
                   </div>
+                  {(submittedSummary || formData).fechaPrevista && (
+                    <div>
+                      <span className="text-slate-500">Fecha prevista:</span>{' '}
+                      {(submittedSummary || formData).fechaPrevista}
+                    </div>
+                  )}
                 </div>
 
                 <div className="pt-4">
@@ -266,7 +283,7 @@ export const CpdContactForm: React.FC = () => {
                     Formulario técnico B2B · Door Fan Test
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Atención directa de ingeniería en <strong className="text-slate-700">hola@n50.es</strong>
+                    Envío directo al área técnica de N50.es (<strong className="text-slate-700">hola@n50.es</strong>)
                   </p>
                 </div>
 
@@ -277,24 +294,8 @@ export const CpdContactForm: React.FC = () => {
                   </div>
                 )}
 
-                {/* Row 1: Nombre y Empresa */}
+                {/* Row 1: Empresa y Persona de contacto */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="cpd-nombre" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Nombre y Apellidos *
-                    </label>
-                    <input
-                      id="cpd-nombre"
-                      type="text"
-                      name="nombre"
-                      required
-                      value={formData.nombre}
-                      onChange={handleChange}
-                      placeholder="Ej. Laura Gómez"
-                      className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] focus:border-transparent transition-all"
-                    />
-                  </div>
-
                   <div>
                     <label htmlFor="cpd-empresa" className="block text-xs font-semibold text-slate-700 mb-1">
                       Empresa / Ingeniería / Constructora *
@@ -310,13 +311,29 @@ export const CpdContactForm: React.FC = () => {
                       className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] focus:border-transparent transition-all"
                     />
                   </div>
+
+                  <div>
+                    <label htmlFor="cpd-nombre" className="block text-xs font-semibold text-slate-700 mb-1">
+                      Persona de contacto *
+                    </label>
+                    <input
+                      id="cpd-nombre"
+                      type="text"
+                      name="nombre"
+                      required
+                      value={formData.nombre}
+                      onChange={handleChange}
+                      placeholder="Ej. Laura Gómez"
+                      className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] focus:border-transparent transition-all"
+                    />
+                  </div>
                 </div>
 
-                {/* Row 2: Email Corporativo y Teléfono */}
+                {/* Row 2: Correo electrónico y Teléfono */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="cpd-email" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Correo Electrónico Corporativo *
+                      Correo electrónico *
                     </label>
                     <input
                       id="cpd-email"
@@ -332,7 +349,7 @@ export const CpdContactForm: React.FC = () => {
 
                   <div>
                     <label htmlFor="cpd-telefono" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Teléfono de Contacto *
+                      Teléfono *
                     </label>
                     <input
                       id="cpd-telefono"
@@ -347,11 +364,11 @@ export const CpdContactForm: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Row 3: Ubicación de la obra y Salas/Dimensiones */}
+                {/* Row 3: Ubicación del proyecto y Número de recintos */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="cpd-ubicacion" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Ubicación de la obra - Provincia / Localidad *
+                      Ubicación del proyecto *
                     </label>
                     <input
                       id="cpd-ubicacion"
@@ -360,14 +377,33 @@ export const CpdContactForm: React.FC = () => {
                       required
                       value={formData.ubicacion}
                       onChange={handleChange}
-                      placeholder="Ej. Tres Cantos (Madrid)"
+                      placeholder="Ej. Tres Cantos (Madrid) / Logroño"
                       className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] focus:border-transparent transition-all"
                     />
                   </div>
 
                   <div>
+                    <label htmlFor="cpd-num-recintos" className="block text-xs font-semibold text-slate-700 mb-1">
+                      Número de recintos *
+                    </label>
+                    <input
+                      id="cpd-num-recintos"
+                      type="text"
+                      name="numRecintos"
+                      required
+                      value={formData.numRecintos}
+                      onChange={handleChange}
+                      placeholder="Ej. 2 salas CPD y 1 archivo"
+                      className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] focus:border-transparent transition-all"
+                    />
+                  </div>
+                </div>
+
+                {/* Row 4: Dimensiones/volumen y Tipo de agente extintor */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
                     <label htmlFor="cpd-dimensiones" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Número de salas y dimensiones aprox. (m² y altura libre) *
+                      Dimensiones y volumen aproximado *
                     </label>
                     <input
                       id="cpd-dimensiones"
@@ -376,38 +412,53 @@ export const CpdContactForm: React.FC = () => {
                       required
                       value={formData.salasDimensiones}
                       onChange={handleChange}
-                      placeholder="Ej. 3 salas de 35 m² x 3,2 m altura"
+                      placeholder="Ej. 45 m² × 3,2 m altura (~144 m³)"
                       className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] focus:border-transparent transition-all"
                     />
                   </div>
+
+                  <div>
+                    <label htmlFor="cpd-sistema" className="block text-xs font-semibold text-slate-700 mb-1">
+                      Tipo de agente extintor
+                    </label>
+                    <select
+                      id="cpd-sistema"
+                      name="sistemaExtincion"
+                      value={formData.sistemaExtincion}
+                      onChange={handleChange}
+                      className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] bg-white"
+                    >
+                      <option value="Novec 1230 (FK-5-1-12)">Novec 1230 (FK-5-1-12)</option>
+                      <option value="FM-200 (HFC-227ea)">FM-200 (HFC-227ea)</option>
+                      <option value="Inergen / Gas inerte (IG-541 / IG-55)">Inergen / Gas inerte (IG-541 / IG-55)</option>
+                      <option value="Argón / Nitrógeno (IG-01 / IG-100)">Argón / Nitrógeno (IG-01 / IG-100)</option>
+                      <option value="CO₂ (UNE-ISO 6183)">CO₂ (UNE-ISO 6183)</option>
+                      <option value="Sin extinción por gas (solo hermeticidad)">Sin extinción por gas (solo hermeticidad)</option>
+                      <option value="Por determinar / Otro agente">Por determinar / Otro agente</option>
+                    </select>
+                  </div>
                 </div>
 
-                {/* Row 4: Sistema de extinción instalado */}
+                {/* Row 5: Fecha prevista del ensayo */}
                 <div>
-                  <label htmlFor="cpd-sistema" className="block text-xs font-semibold text-slate-700 mb-1">
-                    Sistema de extinción instalado
+                  <label htmlFor="cpd-fecha" className="block text-xs font-semibold text-slate-700 mb-1">
+                    Fecha prevista del ensayo
                   </label>
-                  <select
-                    id="cpd-sistema"
-                    name="sistemaExtincion"
-                    value={formData.sistemaExtincion}
+                  <input
+                    id="cpd-fecha"
+                    type="text"
+                    name="fechaPrevista"
+                    value={formData.fechaPrevista}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] bg-white"
-                  >
-                    <option value="Novec 1230">Novec 1230</option>
-                    <option value="FM-200">FM-200</option>
-                    <option value="Inergen">Inergen</option>
-                    <option value="Argón">Argón</option>
-                    <option value="CO₂">CO₂</option>
-                    <option value="Sin extinción - Solo hermeticidad">Sin extinción - Solo hermeticidad</option>
-                    <option value="No lo sé">No lo sé</option>
-                  </select>
+                    placeholder="Ej. Semana del 15 de mayo o fase de entrega de obra"
+                    className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] focus:border-transparent transition-all"
+                  />
                 </div>
 
-                {/* Row 5: Comentarios o requisitos del pliego */}
+                {/* Row 6: Requisitos técnicos del proyecto */}
                 <div>
                   <label htmlFor="cpd-comentarios" className="block text-xs font-semibold text-slate-700 mb-1">
-                    Comentarios o requisitos del pliego
+                    Requisitos técnicos del proyecto
                   </label>
                   <textarea
                     id="cpd-comentarios"
@@ -415,9 +466,19 @@ export const CpdContactForm: React.FC = () => {
                     rows={3}
                     value={formData.comentarios}
                     onChange={handleChange}
-                    placeholder="Indica tiempo de retención exigido (ej. 10 min), existencia de falso suelo/techo, fecha prevista o requisitos de acreditación..."
+                    placeholder="Indica tiempo de permanencia previsto en proyecto, existencia de falso suelo o falso techo, norma aplicada (UNE-EN 15004, ISO 14520, NFPA 2001, UNE-ISO 6183) o condiciones de acceso..."
                     className="w-full px-3.5 py-2.5 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-[#E30613] focus:border-transparent"
                   />
+                  <p className="text-[11px] text-slate-500 mt-1.5">
+                    ¿Necesitas remitir planos o pliego técnico? Puedes enviarlos directamente a{' '}
+                    <a
+                      href="mailto:hola@n50.es?subject=Documentaci%C3%B3n%20t%C3%A9cnica%20Door%20Fan%20Test"
+                      className="text-[#142E43] font-semibold underline hover:text-[#E30613]"
+                    >
+                      hola@n50.es
+                    </a>{' '}
+                    indicando el nombre de tu empresa y proyecto.
+                  </p>
                 </div>
 
                 {/* RGPD Consent */}
@@ -431,7 +492,7 @@ export const CpdContactForm: React.FC = () => {
                   />
                   <label htmlFor="cpd-rgpd" className="text-[11px] text-slate-500 leading-tight">
                     Acepto el tratamiento de mis datos profesionales exclusivamente por parte de{' '}
-                    <strong>N50.es Blowerdoor Test</strong> para preparar la oferta técnica solicitada conforme al RGPD.
+                    <strong>N50.es</strong> para preparar la oferta técnica solicitada conforme al RGPD.
                   </label>
                 </div>
 
@@ -450,7 +511,7 @@ export const CpdContactForm: React.FC = () => {
                     ) : (
                       <>
                         <Send className="w-4 h-4" />
-                        <span>Enviar solicitud técnica</span>
+                        <span>Solicitar presupuesto Door Fan Test</span>
                       </>
                     )}
                   </button>

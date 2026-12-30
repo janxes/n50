@@ -1,11 +1,16 @@
 import React from 'react';
 import { Home, Building2, Award, Construction, FileCheck2, Search, ArrowRight } from 'lucide-react';
+import { dispatchQuoteTransfer } from '../utils/quoteBridge';
 
 interface ServicesGridProps {
-  onSelectService: (serviceName: string) => void;
+  onSelectService?: (serviceName: string) => void;
 }
 
 export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService }) => {
+  const handleSelect = (serviceName: string) => {
+    onSelectService?.(serviceName);
+    dispatchQuoteTransfer({ ensayoRecomendado: serviceName }, 'contacto');
+  };
   const services = [
     {
       id: 'viviendas',
@@ -129,7 +134,8 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService }) =
 
                 <div className="mt-6 pt-4 border-t border-slate-100">
                   <button
-                    onClick={() => onSelectService(service.title)}
+                    type="button"
+                    onClick={() => handleSelect(service.title)}
                     className="w-full flex items-center justify-between text-xs font-bold text-[#142E43] group-hover:text-[#E30613] transition-colors cursor-pointer"
                   >
                     <span>Solicitar este ensayo</span>
@@ -159,7 +165,8 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService }) =
               Diagnóstico de viviendas
             </a>
             <button
-              onClick={() => onSelectService('Consulta Técnica ISO 9972')}
+              type="button"
+              onClick={() => handleSelect('Consulta Técnica ISO 9972')}
               className="px-5 py-3 text-xs font-bold text-slate-900 bg-white hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
             >
               Consultar con un técnico

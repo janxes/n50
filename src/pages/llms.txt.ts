@@ -34,7 +34,7 @@ N50.es presta servicios técnicos independientes tanto a particulares, arquitect
 - **Marca y web oficial:** N50.es Blowerdoor Test (https://n50.es/)
 - **Correo de contacto técnico y presupuestos:** hola@n50.es
 - **Base operativa:** Madrid (sin oficina abierta al público).
-- **Cobertura geográfica regular:** Comunidad de Madrid, Castilla y León, Principado de Asturias, Cantabria y País Vasco (Euskadi), además de proyectos singulares de salas técnicas en el resto de la península.
+- **Cobertura geográfica regular:** Comunidad de Madrid, Castilla y León, Principado de Asturias, Cantabria, País Vasco (Euskadi) y La Rioja, además de proyectos singulares de salas técnicas en el resto de la península.
 - **Instrumentación calibrada:** Sistema Minneapolis BlowerDoor con manómetro digital DG-1000 (±1 % de precisión de lectura), anillos de estrangulación de bajo caudal para recintos compactos (< 40 m²), cámara termográfica infrarroja FLIR, lápices de humo trazador inocuo y anemometría de hilo caliente.
 - **Normativas y estándares aplicados:** UNE-EN ISO 9972 (Métodos A y B), Código Técnico de la Edificación (CTE DB-HE y referencia de ventilación CTE DB-HS 3), estándar Passivhaus (n50 ≤ 0,60 h⁻¹) y EnerPHit (n50 ≤ 1,0 h⁻¹), ISO 14520, UNE-EN 15004, NFPA 2001 y UNE 23570.
 

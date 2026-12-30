@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Check, ArrowRight, ArrowLeft, Calculator, Sparkles, Building, Calendar, Target, MapPin } from 'lucide-react';
 import { QuoteFormData } from '../types';
+import { dispatchQuoteTransfer } from '../utils/quoteBridge';
 
 interface CalculatorProps {
-  onApplyRecommendation: (data: Partial<QuoteFormData>) => void;
+  onApplyRecommendation?: (data: Partial<QuoteFormData>) => void;
 }
 
 export const BlowerdoorCalculator: React.FC<CalculatorProps> = ({ onApplyRecommendation }) => {
@@ -12,6 +13,7 @@ export const BlowerdoorCalculator: React.FC<CalculatorProps> = ({ onApplyRecomme
   const [faseObra, setFaseObra] = useState<string>('Obra en curso (estructura y cerramiento)');
   const [objetivo, setObjetivo] = useState<string>('Certificación Passivhaus / EnerPHit');
   const [comunidad, setComunidad] = useState<string>('Madrid y alrededores');
+  const [transferred, setTransferred] = useState<boolean>(false);
 
   // Compute recommendation
   const isPassivhaus = objetivo.includes('Passivhaus');
@@ -51,13 +53,17 @@ export const BlowerdoorCalculator: React.FC<CalculatorProps> = ({ onApplyRecomme
   }
 
   const handleFinish = () => {
-    onApplyRecommendation({
+    const payload: Partial<QuoteFormData> = {
       tipoInmueble,
       faseObra,
       objetivo,
       comunidad,
       ensayoRecomendado: recommendationTitle,
-    });
+    };
+    onApplyRecommendation?.(payload);
+    dispatchQuoteTransfer(payload, 'contacto');
+    setTransferred(true);
+    window.setTimeout(() => setTransferred(false), 3000);
   };
 
   return (
@@ -259,14 +265,21 @@ export const BlowerdoorCalculator: React.FC<CalculatorProps> = ({ onApplyRecomme
                     desc: 'Bilbao/Bizkaia, San Sebastián/Gipuzkoa, Vitoria/Álava',
                   },
                   {
-                    title: 'Otras provincias limítrofes',
-                    desc: 'Guadalajara, Toledo, La Rioja, Navarra...',
+                    title: 'La Rioja',
+                    desc: 'Logroño, Calahorra, Arnedo, Haro y toda la comunidad',
                   },
-                ].map((item) => (
+                  {
+                    title: 'Otras provincias limítrofes',
+                    desc: 'Guadalajara, Toledo, Navarra, Aragón...',
+                  },
+                ].map((item, idx, arr) => (
                   <button
                     key={item.title}
+                    type="button"
                     onClick={() => setComunidad(item.title)}
                     className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
+                      idx === arr.length - 1 && arr.length % 2 === 1 ? 'sm:col-span-2' : ''
+                    } ${
                       comunidad === item.title
                         ? 'bg-white border-[#E30613] shadow-md ring-1 ring-[#E30613]'
                         : 'bg-white border-slate-200 hover:border-slate-300 text-slate-700'
@@ -314,18 +327,36 @@ export const BlowerdoorCalculator: React.FC<CalculatorProps> = ({ onApplyRecomme
 
               <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <button
-                  onClick={() => setStep(1)}
-                  className="px-4 py-2 text-xs text-slate-600 hover:text-slate-900 transition-colors font-semibold"
+                  type="button"
+                  onClick={() => {
+                    setTransferred(false);
+                    setStep(1);
+                  }}
+                  className="px-4 py-2 text-xs text-slate-600 hover:text-slate-900 transition-colors font-semibold cursor-pointer"
                 >
                   Volver a calcular
                 </button>
 
                 <button
+                  type="button"
                   onClick={handleFinish}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 text-xs sm:text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl shadow-md transition-all cursor-pointer"
+                  className={`inline-flex items-center justify-center gap-2 px-6 py-3 text-xs sm:text-sm font-bold text-white rounded-xl shadow-md transition-all cursor-pointer ${
+                    transferred
+                      ? 'bg-emerald-600 hover:bg-emerald-700'
+                      : 'bg-[#E30613] hover:bg-[#c30510]'
+                  }`}
                 >
-                  <span>Trasladar al formulario de presupuesto</span>
-                  <ArrowRight className="w-4 h-4" />
+                  {transferred ? (
+                    <>
+                      <Check className="w-4 h-4" />
+                      <span>Datos aplicados en el presupuesto</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Llevar datos al formulario de presupuesto</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
                 </button>
               </div>
             </div>

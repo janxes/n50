@@ -59,6 +59,17 @@ export const GeographicCoverage: React.FC = () => {
         'Territorio pionero en estándar Passivhaus y construcción industrializada en madera técnica. Exigencia habitual de sellado intermedio exhaustivo antes de certificar la envolvente.',
       disponibilidad: 'Desplazamiento directo coordinado',
     },
+    {
+      id: 'la-rioja',
+      nombre: 'La Rioja',
+      subtitulo: 'Logroño, Calahorra, Arnedo, Haro y toda la comunidad',
+      ciudades: ['Logroño', 'Calahorra', 'Arnedo', 'Haro', 'Lardero', 'Alfaro', 'Nájera', 'Santo Domingo de la Calzada'],
+      zonaClimaticaCTE: 'D2 / D3 / E1 (Valle del Ebro y Sierra de la Demanda)',
+      vientoPredominante: 'Cierzo persistente en el valle del Ebro e inversiones térmicas invernales',
+      particularidadTecnica:
+        'El cierzo del valle del Ebro y los inviernos fríos de la Rioja Alta y sierra someten carpinterías y cubiertas a presiones constantes de viento. Verificar la hermeticidad a 50 Pa evita infiltraciones continuas y maximiza el rendimiento de la aerotermia y la recuperación de calor.',
+      disponibilidad: 'Desplazamiento directo coordinado',
+    },
   ];
 
   const [activeZone, setActiveZone] = useState<RegionalZone>(zones[0]);
@@ -76,7 +87,7 @@ export const GeographicCoverage: React.FC = () => {
           </h2>
           <p className="text-base text-slate-600 leading-relaxed">
             Con base operativa en Madrid, nuestro equipo técnico se desplaza regularmente con furgón
-            equipado a Castilla y León, Asturias, Cantabria y País Vasco. Adaptamos la inspección
+            equipado a Castilla y León, Asturias, Cantabria, País Vasco y La Rioja. Adaptamos la inspección
             a la severidad climática específica de cada zona geográfica.
           </p>
         </div>

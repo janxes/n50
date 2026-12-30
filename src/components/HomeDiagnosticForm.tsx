@@ -172,7 +172,7 @@ export const HomeDiagnosticForm: React.FC = () => {
                 <div>
                   <div className="text-xs text-slate-400 font-mono">Cobertura geográfica</div>
                   <div className="text-sm font-bold text-white">
-                    Madrid · Castilla y León · Asturias · Cantabria · País Vasco
+                    Madrid · Castilla y León · Asturias · Cantabria · País Vasco · La Rioja
                   </div>
                 </div>
               </div>

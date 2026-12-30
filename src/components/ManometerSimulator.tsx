@@ -1,9 +1,10 @@
 import React, { useState, useId } from 'react';
 import { Gauge, Wind, Thermometer, Flame, ArrowRight, RefreshCw, AlertCircle, CheckCircle, Eye } from 'lucide-react';
 import { InspectionMode } from '../types';
+import { scrollToSection } from '../utils/quoteBridge';
 
 interface SimulatorProps {
-  onGoToContact: () => void;
+  onGoToContact?: () => void;
 }
 
 export const ManometerSimulator: React.FC<SimulatorProps> = ({ onGoToContact }) => {
@@ -405,7 +406,8 @@ export const ManometerSimulator: React.FC<SimulatorProps> = ({ onGoToContact }) 
                 ¿Necesitas comprobar los valores reales de tu proyecto?
               </div>
               <button
-                onClick={onGoToContact}
+                type="button"
+                onClick={() => (onGoToContact ? onGoToContact() : scrollToSection('contacto'))}
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-lg transition-colors cursor-pointer"
               >
                 <span>Solicitar ensayo para tu inmueble</span>

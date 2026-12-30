@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a href="/ensayo-estanqueidad-salas-cpd-extincion-gas/" className="hover:text-white transition-colors">
-                  Salas CPD y Extinción
+                  Door Fan Test
                 </a>
               </li>
               <li>
@@ -88,6 +88,9 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <span className="text-slate-300">Euskadi (País Vasco)</span>
+              </li>
+              <li>
+                <span className="text-slate-300">La Rioja</span>
               </li>
             </ul>
           </div>

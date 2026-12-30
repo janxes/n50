@@ -13,17 +13,15 @@ import { ContactForm } from '../components/ContactForm';
 
 <Layout
   title="N50.es Blowerdoor Test - Ensayos de Hermeticidad y Passivhaus"
-  description="Ensayos Blowerdoor oficiales UNE-EN ISO 9972 y diagnóstico de hermeticidad para viviendas, edificios y Passivhaus en Madrid, Castilla y León, Asturias, Cantabria y Euskadi."
+  description="Ensayos Blowerdoor oficiales UNE-EN ISO 9972 y diagnóstico de hermeticidad para viviendas, edificios y Passivhaus en Madrid, Castilla y León, Asturias, Cantabria, Euskadi y La Rioja."
 >
   <Hero client:load />
   <DiagnosticTech />
   <ManometerSimulator client:load />
-  <ServicesGrid />
+  <ServicesGrid client:load />
   <BlowerdoorCalculator client:load />
-  <GeographicCoverage />
+  <GeographicCoverage client:load />
   <LatestBlogPosts />
   <AeoKnowledgeBase client:load />
-  <div id="contacto">
-    <ContactForm client:load />
-  </div>
+  <ContactForm client:load />
 </Layout>

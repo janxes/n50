@@ -21,8 +21,10 @@ interface ContactPayload {
   detalles?: string;
   ensayoRecomendado?: string;
   empresa?: string;
+  numRecintos?: string;
   salasDimensiones?: string;
   sistemaExtincion?: string;
+  fechaPrevista?: string;
 }
 
 // Soporte para peticiones previas de comprobación de CORS (Preflight)
@@ -106,12 +108,14 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
               <p style="margin: 6px 0;"><strong>Municipio / Localidad:</strong> ${data.localidad || 'No indicado'}</p>
 
               <h2 style="color: #142E43; font-size: 16px; margin-top: 20px; border-bottom: 1px solid #eee; padding-bottom: 8px;">Detalles del Inmueble y Ensayo</h2>
-              <p style="margin: 6px 0;"><strong>Tipo de inmueble:</strong> ${data.tipoInmueble || 'No especificado'}</p>
-              ${data.salasDimensiones ? `<p style="margin: 6px 0;"><strong>Salas y dimensiones:</strong> ${data.salasDimensiones}</p>` : `<p style="margin: 6px 0;"><strong>Superficie aproximada:</strong> ${data.superficieM2 ? `${data.superficieM2} m²` : 'No indicada'}</p>`}
-              ${data.sistemaExtincion ? `<p style="margin: 6px 0;"><strong>Sistema de extinción:</strong> ${data.sistemaExtincion}</p>` : ''}
-              <p style="margin: 6px 0;"><strong>Fase de obra:</strong> ${data.faseObra || 'No especificada'}</p>
+              <p style="margin: 6px 0;"><strong>Tipo de inmueble / recinto:</strong> ${data.tipoInmueble || 'No especificado'}</p>
+              ${data.numRecintos ? `<p style="margin: 6px 0;"><strong>Número de recintos:</strong> ${data.numRecintos}</p>` : ''}
+              ${data.salasDimensiones ? `<p style="margin: 6px 0;"><strong>Dimensiones y volumen aprox.:</strong> ${data.salasDimensiones}</p>` : `<p style="margin: 6px 0;"><strong>Superficie aproximada:</strong> ${data.superficieM2 ? `${data.superficieM2} m²` : 'No indicada'}</p>`}
+              ${data.sistemaExtincion ? `<p style="margin: 6px 0;"><strong>Tipo de agente extintor:</strong> ${data.sistemaExtincion}</p>` : ''}
+              ${data.fechaPrevista ? `<p style="margin: 6px 0;"><strong>Fecha prevista del ensayo:</strong> ${data.fechaPrevista}</p>` : ''}
+              <p style="margin: 6px 0;"><strong>Fase / Protocolo:</strong> ${data.faseObra || 'No especificada'}</p>
               <p style="margin: 6px 0;"><strong>Objetivo:</strong> ${data.objetivo || 'Estándar'}</p>
-              ${data.ensayoRecomendado ? `<p style="margin: 6px 0; color: #E30613;"><strong>Ensayo sugerido por el calculador:</strong> ${data.ensayoRecomendado}</p>` : ''}
+              ${data.ensayoRecomendado ? `<p style="margin: 6px 0; color: #E30613;"><strong>Ensayo sugerido:</strong> ${data.ensayoRecomendado}</p>` : ''}
 
               <h2 style="color: #142E43; font-size: 16px; margin-top: 20px; border-bottom: 1px solid #eee; padding-bottom: 8px;">Mensaje o Comentarios del Cliente</h2>
               <div style="background-color: #f8fafc; padding: 12px; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 14px; white-space: pre-wrap;">
