@@ -43,6 +43,8 @@ Por este motivo, conservar las prestaciones alcanzadas en el primer ensayo hasta
 
 El primer ensayo Blower Door, realizado una vez completada la envolvente estanca durante la fase de construcción, arrojó un resultado de n50 = 0,61 h⁻¹.
 
+![a hermeticidad del edificio mejoró un 4,9 % respecto a la medición inicial.](/images/blog/evolucion-hermeticidad.svg)
+
 Lejos de deteriorarse durante las sucesivas intervenciones de los diferentes gremios, la hermeticidad del edificio mejoró hasta alcanzar un valor final de 0,58 h⁻¹, lo que supone una reducción del 4,9 % respecto a la medición inicial.
 
 Esta evolución permitió situarse por debajo del límite de 0,64 h⁻¹ (0,6 porque se redondea a un decimal) exigido por el estándar Passivhaus.
