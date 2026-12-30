@@ -8,6 +8,10 @@ slug: casa-mogona-hermeticidad-blower-door-passivhaus
 description: >-
   Casa Mogona mejora su hermeticidad durante la construcción y alcanza 0,58 h⁻¹
   en el ensayo Blower Door final de n50. Un caso de éxito Passivhaus Premium.
+excerpt: >-
+  Alcanzar los requisitos de hermeticidad del estándar Passivhaus es un logro
+  técnico. Mantenerlos durante todas las fases de construcción es un reto.
+  Mejorarlos hasta el final de obra es algo verdaderamente excepcional.
 category: Ensayos Blower Door
 date: 2026-12-30
 featuredImage:
