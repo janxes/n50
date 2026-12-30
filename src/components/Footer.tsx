@@ -36,32 +36,32 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="/ensayo-blower-door" className="hover:text-white transition-colors">
+                <a href="/ensayo-blower-door/" className="hover:text-white transition-colors">
                   Ensayo Blower Door (ISO 9972)
                 </a>
               </li>
               <li>
-                <a href="/deteccion-fugas" className="hover:text-white transition-colors">
+                <a href="/deteccion-fugas/" className="hover:text-white transition-colors">
                   Detección de Infiltraciones
                 </a>
               </li>
               <li>
-                <a href="/ensayo-estanqueidad-salas-cpd-extincion-gas" className="hover:text-white transition-colors">
+                <a href="/ensayo-estanqueidad-salas-cpd-extincion-gas/" className="hover:text-white transition-colors">
                   Salas CPD y Extinción
                 </a>
               </li>
               <li>
-                <a href="/diagnostico-fugas-aire-vivienda" className="hover:text-white transition-colors">
+                <a href="/diagnostico-fugas-aire-vivienda/" className="hover:text-white transition-colors">
                   Diagnóstico de viviendas
                 </a>
               </li>
               <li>
-                <a href="/blog" className="hover:text-white transition-colors">
+                <a href="/blog/" className="hover:text-white transition-colors">
                   Blog Técnico
                 </a>
               </li>
               <li>
-                <a href="/contacto" className="hover:text-white transition-colors">
+                <a href="/contacto/" className="hover:text-white transition-colors">
                   Contacto y Presupuesto
                 </a>
               </li>
@@ -99,7 +99,7 @@ export const Footer: React.FC = () => {
             </div>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="/ensayo-blower-door" className="hover:text-white transition-colors">
+                <a href="/ensayo-blower-door/" className="hover:text-white transition-colors">
                   Norma UNE-EN ISO 9972
                 </a>
               </li>
@@ -114,7 +114,7 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="/diagnostico-vivienda#casos-reales" className="hover:text-white transition-colors">
+                <a href="/diagnostico-vivienda/#casos-reales" className="hover:text-white transition-colors">
                   Casos de Estudio
                 </a>
               </li>

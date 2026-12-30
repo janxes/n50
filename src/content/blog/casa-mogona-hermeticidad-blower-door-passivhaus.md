@@ -9,9 +9,9 @@ description: >-
   Casa Mogona mejora su hermeticidad durante la construcción y alcanza 0,58 h⁻¹
   en el ensayo Blower Door final de n50. Un caso de éxito Passivhaus Premium.
 excerpt: >-
-  Alcanzar los requisitos de hermeticidad del estándar Passivhaus es un logro
-  técnico. Mantenerlos durante todas las fases de construcción es un reto.
-  Mejorarlos hasta el final de obra es algo verdaderamente excepcional.
+  Casa Mogona, vivienda unifamiliar en La Adrada (Ávila) de ARSITEK, pasó de
+  n50 = 0,61 h⁻¹ en fase de obra a 0,58 h⁻¹ en el ensayo Blower Door final
+  conforme a ISO 9972, logrando la certificación Passivhaus Premium.
 category: Ensayos Blower Door
 date: 2026-12-30
 featuredImage:
@@ -42,8 +42,6 @@ Cada intervención puede afectar a la continuidad de la barrera de hermeticidad.
 Por este motivo, conservar las prestaciones alcanzadas en el primer ensayo hasta la finalización de la obra constituye, por sí mismo, un indicador positivo de control de calidad.
 
 El primer ensayo Blower Door, realizado una vez completada la envolvente estanca durante la fase de construcción, arrojó un resultado de n50 = 0,61 h⁻¹.
-
-![a hermeticidad del edificio mejoró un 4,9 % respecto a la medición inicial.](/images/blog/evolucion-hermeticidad.svg)
 
 Lejos de deteriorarse durante las sucesivas intervenciones de los diferentes gremios, la hermeticidad del edificio mejoró hasta alcanzar un valor final de 0,58 h⁻¹, lo que supone una reducción del 4,9 % respecto a la medición inicial.
 

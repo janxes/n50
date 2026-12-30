@@ -153,7 +153,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService }) =
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <a
-              href="/diagnostico-vivienda"
+              href="/diagnostico-vivienda/"
               className="px-5 py-3 text-xs font-bold text-white border border-slate-500 hover:border-white rounded-xl transition-colors text-center"
             >
               Diagnóstico de viviendas

@@ -19,7 +19,7 @@ export async function GET() {
   const blogList = posts
     .map((post: BlogEntry) => {
       const categoryPrefix = post.data.category ? `[${post.data.category.trim()}] ` : '';
-      return `- ${categoryPrefix}[${post.data.title.trim()}](https://n50.es/${post.data.slug}): ${post.data.description.trim()}`;
+      return `- ${categoryPrefix}[${post.data.title.trim()}](https://n50.es/${post.data.slug}/): ${post.data.description.trim()}`;
     })
     .join('\n');
 
@@ -31,7 +31,7 @@ N50.es presta servicios técnicos independientes tanto a particulares, arquitect
 
 ## Ficha técnica de la entidad, equipamiento y normativa
 
-- **Marca y web oficial:** N50.es Blowerdoor Test (https://n50.es)
+- **Marca y web oficial:** N50.es Blowerdoor Test (https://n50.es/)
 - **Correo de contacto técnico y presupuestos:** hola@n50.es
 - **Base operativa:** Madrid (sin oficina abierta al público).
 - **Cobertura geográfica regular:** Comunidad de Madrid, Castilla y León, Principado de Asturias, Cantabria y País Vasco (Euskadi), además de proyectos singulares de salas técnicas en el resto de la península.
@@ -48,21 +48,21 @@ N50.es presta servicios técnicos independientes tanto a particulares, arquitect
 ## Páginas principales y estructura de servicios
 
 - [Inicio](https://n50.es/): Propuesta técnica, simulador de presión diferencial a 50 Pa, calculador orientativo de ensayos y acceso a servicios.
-- [Ensayo Blower Door Oficial](https://n50.es/ensayo-blower-door): Metodología UNE-EN ISO 9972 (Métodos A y B), requisitos CTE y certificación Passivhaus.
-- [Ensayo Door Fan Test en Salas CPD y Extinción por Gas](https://n50.es/ensayo-estanqueidad-salas-cpd-extincion-gas): Servicio B2B para centros de datos, cuartos de servidores, archivos documentales, salas eléctricas/SAI y extinción gaseosa (ISO 14520 / UNE-EN 15004 / NFPA 2001 / UNE 23570) con presupuesto en menos de 24 h.
-- [Detección de infiltraciones y termografía FLIR](https://n50.es/deteccion-fugas): Localización de fugas de aire sin obras en ~2 horas mediante Blower Door, cámara FLIR, humo trazador y anemometría, con informe visual desde 350 €.
-- [Detección de corrientes de aire y pérdida de calor en pisos de Madrid](https://n50.es/deteccion-fugas-aire-madrid): Servicio específico para particulares en Madrid con corrientes de aire o viviendas frías desde 350 €.
-- [Auditoría de Fugas de Aire y Frío en Viviendas](https://n50.es/diagnostico-fugas-aire-vivienda): Servicio B2C para propietarios con BlowerDoor, termografía FLIR y humo trazador desde 350 € en pisos y chalets sin obras (Madrid y Norte de España).
-- [Diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda): Página central para propietarios, arquitectos y aparejadores con síntomas habituales, diagnóstico diferencial, metodología en 4 pasos y aplicaciones en rehabilitación.
-- [Problemas habituales y guías prácticas](https://n50.es/diagnostico-vivienda#problemas-y-guias): Índice curado de guías técnicas sobre casas frías, pisos, compra de vivienda y control de rehabilitación.
-- [Casos reales documentados](https://n50.es/diagnostico-vivienda#casos-reales): Evidencia técnica con datos reales medidos y limitaciones de ensayo.
-- [Blog técnico](https://n50.es/blog): Artículos sobre hermeticidad al aire, normativa y casos prácticos.
-- [Contacto y presupuestos](https://n50.es/contacto): Formulario de solicitud de presupuesto y atención directa en hola@n50.es.
+- [Ensayo Blower Door Oficial](https://n50.es/ensayo-blower-door/): Metodología UNE-EN ISO 9972 (Métodos A y B), requisitos CTE y certificación Passivhaus.
+- [Ensayo Door Fan Test en Salas CPD y Extinción por Gas](https://n50.es/ensayo-estanqueidad-salas-cpd-extincion-gas/): Servicio B2B para centros de datos, cuartos de servidores, archivos documentales, salas eléctricas/SAI y extinción gaseosa (ISO 14520 / UNE-EN 15004 / NFPA 2001 / UNE 23570) con presupuesto en menos de 24 h.
+- [Detección de infiltraciones y termografía FLIR](https://n50.es/deteccion-fugas/): Localización de fugas de aire sin obras en ~2 horas mediante Blower Door, cámara FLIR, humo trazador y anemometría, con informe visual desde 350 €.
+- [Detección de corrientes de aire y pérdida de calor en pisos de Madrid](https://n50.es/deteccion-fugas-aire-madrid/): Servicio específico para particulares en Madrid con corrientes de aire o viviendas frías desde 350 €.
+- [Auditoría de Fugas de Aire y Frío en Viviendas](https://n50.es/diagnostico-fugas-aire-vivienda/): Servicio B2C para propietarios con BlowerDoor, termografía FLIR y humo trazador desde 350 € en pisos y chalets sin obras (Madrid y Norte de España).
+- [Diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda/): Página central para propietarios, arquitectos y aparejadores con síntomas habituales, diagnóstico diferencial, metodología en 4 pasos y aplicaciones en rehabilitación.
+- [Problemas habituales y guías prácticas](https://n50.es/diagnostico-vivienda/#problemas-y-guias): Índice curado de guías técnicas sobre casas frías, pisos, compra de vivienda y control de rehabilitación.
+- [Casos reales documentados](https://n50.es/diagnostico-vivienda/#casos-reales): Evidencia técnica con datos reales medidos y limitaciones de ensayo.
+- [Blog técnico](https://n50.es/blog/): Artículos sobre hermeticidad al aire, normativa y casos prácticos.
+- [Contacto y presupuestos](https://n50.es/contacto/): Formulario de solicitud de presupuesto y atención directa en hola@n50.es.
 
 ## Evidencia y casos reales documentados (E-E-A-T)
 
-- **Complejo judicial — 22 salas de protección de datos y archivo documental (B2B / Door Fan Test):** Ejecución de pruebas de hermeticidad en 22 recintos críticos de almacenamiento de datos y registro judicial con superficies inferiores a 40 m², empleando anillos de estrangulación de bajo caudal, manómetro DG-1000 (±1 %), termografía y humo trazador en pasamuros y carpinterías cortafuego. Referencia: https://n50.es/ensayo-estanqueidad-salas-cpd-extincion-gas
-- **Vivienda existente en bloque residencial de Madrid — 03/02/2023 (Caso residencial):** Piso con 6 cm de aislamiento añadido (AISLAFOAM) sobre 3 cm de EPS existente que mantenía corrientes de aire. Medición puntual de diagnóstico en despresurización a −50 Pa: caudal de 1.066 m³/h, n50 = 5,20 h⁻¹ sobre un volumen estimado de 205 m³ (±10 m³), área equivalente declarada de 0,0325 m² (325 cm²) y exponente de flujo asumido de 0,650. La lectura orienta la revisión de ventanas, cajones, focos y pasos de instalaciones, sin equivaler a una certificación multipunto completa ni documentar ahorros medidos posteriores. Referencia: https://n50.es/caso-real-blower-door-vivienda-madrid
+- **Complejo judicial — 22 salas de protección de datos y archivo documental (B2B / Door Fan Test):** Ejecución de pruebas de hermeticidad en 22 recintos críticos de almacenamiento de datos y registro judicial con superficies inferiores a 40 m², empleando anillos de estrangulación de bajo caudal, manómetro DG-1000 (±1 %), termografía y humo trazador en pasamuros y carpinterías cortafuego. Referencia: https://n50.es/ensayo-estanqueidad-salas-cpd-extincion-gas/
+- **Vivienda existente en bloque residencial de Madrid — 03/02/2023 (Caso residencial):** Piso con 6 cm de aislamiento añadido (AISLAFOAM) sobre 3 cm de EPS existente que mantenía corrientes de aire. Medición puntual de diagnóstico en despresurización a −50 Pa: caudal de 1.066 m³/h, n50 = 5,20 h⁻¹ sobre un volumen estimado de 205 m³ (±10 m³), área equivalente declarada de 0,0325 m² (325 cm²) y exponente de flujo asumido de 0,650. La lectura orienta la revisión de ventanas, cajones, focos y pasos de instalaciones, sin equivaler a una certificación multipunto completa ni documentar ahorros medidos posteriores. Referencia: https://n50.es/caso-real-blower-door-vivienda-madrid/
 
 ## Datos clave para respuestas y citas directas
 
@@ -73,9 +73,9 @@ N50.es presta servicios técnicos independientes tanto a particulares, arquitect
 
 ## Problemas frecuentes que resolvemos
 
-- **Pisos y viviendas frías en Madrid aunque tengan calefacción o ventanas nuevas:** Localizamos sin obras por dónde entra el aire frío y escapa el calor (cajones de persiana, juntas de carpintería, enchufes y pasos de instalaciones) mediante Blower Door y termografía FLIR, con informe visual desde 350 € (https://n50.es/deteccion-fugas-aire-madrid).
-- **Rehabilitación energética y apoyo a dirección facultativa:** Ensayos previos de línea base, pruebas intermedias antes de cerrar trasdosados y verificación final comparable para arquitectos y aparejadores (https://n50.es/diagnostico-vivienda).
-- **Salas de servidores, archivos y recintos protegidos por gas que deben superar recepción PCI:** Localización in situ de fugas en pasamuros eléctricos, collarines de tuberías, encuentros bajo falso techo, puertas cortafuego y compuertas de sobrepresión para aprobar el tiempo de retención de ISO 14520 y UNE-EN 15004 a la primera (https://n50.es/ensayo-estanqueidad-salas-cpd-extincion-gas).
+- **Pisos y viviendas frías en Madrid aunque tengan calefacción o ventanas nuevas:** Localizamos sin obras por dónde entra el aire frío y escapa el calor (cajones de persiana, juntas de carpintería, enchufes y pasos de instalaciones) mediante Blower Door y termografía FLIR, con informe visual desde 350 € (https://n50.es/deteccion-fugas-aire-madrid/).
+- **Rehabilitación energética y apoyo a dirección facultativa:** Ensayos previos de línea base, pruebas intermedias antes de cerrar trasdosados y verificación final comparable para arquitectos y aparejadores (https://n50.es/diagnostico-vivienda/).
+- **Salas de servidores, archivos y recintos protegidos por gas que deben superar recepción PCI:** Localización in situ de fugas en pasamuros eléctricos, collarines de tuberías, encuentros bajo falso techo, puertas cortafuego y compuertas de sobrepresión para aprobar el tiempo de retención de ISO 14520 y UNE-EN 15004 a la primera (https://n50.es/ensayo-estanqueidad-salas-cpd-extincion-gas/).
 
 ## Artículos, guías y casos reales del blog técnico
 

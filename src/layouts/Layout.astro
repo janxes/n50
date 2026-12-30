@@ -12,14 +12,33 @@ interface Props {
   jsonLd?: object | object[];
 }
 
+const rawCanonical =
+  Astro.props.canonical ||
+  (Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : 'https://n50.es/');
+
+const ensureTrailingSlash = (urlStr: string): string => {
+  try {
+    const parsed = new URL(urlStr);
+    const hasFileExtension = /\.[a-z0-9]{1,8}$/i.test(parsed.pathname);
+    if (!hasFileExtension && !parsed.pathname.endsWith('/')) {
+      parsed.pathname = `${parsed.pathname}/`;
+    }
+    return parsed.toString();
+  } catch {
+    return urlStr;
+  }
+};
+
 const {
   title = 'N50.es Blowerdoor Test - Ensayos de Hermeticidad',
   description = 'Ensayos Blowerdoor y diagnóstico de hermeticidad para viviendas, edificios y Passivhaus en Madrid, Castilla y León, Asturias, Cantabria y Euskadi.',
-  canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : 'https://n50.es',
+  canonical: _canonicalProp,
   ogImage = 'https://n50.es/images/blower_door_model3_web_optimizada.webp',
   ogType = 'website',
   jsonLd
 } = Astro.props;
+
+const canonical = ensureTrailingSlash(rawCanonical);
 ---
 
 <!doctype html>
@@ -69,7 +88,7 @@ const {
         "@context": "https://schema.org",
         "@type": ["ProfessionalService", "EngineeringService"],
         "name": "N50.es Blowerdoor Test",
-        "url": "https://n50.es",
+        "url": "https://n50.es/",
         "logo": "https://n50.es/logo-n50.png",
         "image": "https://n50.es/images/blower_door_model3_web_optimizada.webp",
         "email": "hola@n50.es",

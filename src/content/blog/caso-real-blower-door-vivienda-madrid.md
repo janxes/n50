@@ -35,7 +35,7 @@ draft: false
 
 El **03/02/2023**, N50 realizó un ensayo de hermeticidad en una vivienda existente situada en un bloque plurifamiliar de Madrid (datos identificativos del portal, planta y propietarios omitidos). La prueba se solicitó tras una actuación previa de mejora del aislamiento en la que se incorporaron **6 cm de aislamiento adicional (AISLAFOAM) sobre 3 cm de EPS existente**.
 
-El objetivo era disponer de una lectura objetiva del comportamiento frente al paso de aire tras esa mejora térmica. Como se expone en nuestra página central de [diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda), aumentar el espesor aislante reduce la transmisión de calor a través de los cerramientos, pero no prueba la ausencia de puentes térmicos ni garantiza por sí solo que las juntas y penetraciones sean estancas al aire.
+El objetivo era disponer de una lectura objetiva del comportamiento frente al paso de aire tras esa mejora térmica. Como se expone en nuestra página central de [diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda/), aumentar el espesor aislante reduce la transmisión de calor a través de los cerramientos, pero no prueba la ausencia de puentes térmicos ni garantiza por sí solo que las juntas y penetraciones sean estancas al aire.
 
 ### Datos históricos registrados el 03/02/2023
 
@@ -62,7 +62,7 @@ Conviene interpretar estas cifras con rigor técnico, tanto para el propietario 
 
 En el registro histórico del caso se anotaron corrientes e incidencias por familias constructivas —entorno de ventanas y puertas, juntas entre paredes, techos y suelos, huecos de iluminación, extracción de cocina, aireación del aseo, pasos de tuberías y cables, y rendijas de fachada—, aunque sin asignar un caudal individual por punto ni un levantamiento por estancia con termogramas originales.
 
-Para profundizar en cómo se localizan hoy estos recorridos sobre el terreno, puedes consultar el servicio de [detección de infiltraciones con Blower Door, humo trazador y termografía](https://n50.es/deteccion-fugas). La siguiente tabla resume los frentes habituales de revisión y el criterio técnico de actuación:
+Para profundizar en cómo se localizan hoy estos recorridos sobre el terreno, puedes consultar el servicio de [detección de infiltraciones con Blower Door, humo trazador y termografía](https://n50.es/deteccion-fugas/). La siguiente tabla resume los frentes habituales de revisión y el criterio técnico de actuación:
 
 | Zona que revisar | Qué comprobar | Posible actuación técnica |
 |---|---|---|
@@ -97,7 +97,7 @@ A título meramente aritmético, si en un recinto del mismo volumen (**205 m³**
 - **Para propietarios:** permite pasar de la intuición («noto frío aunque he aislado») a una comprobación objetiva antes de sustituir ventanas o emprender reformas sin diagnóstico.
 - **Para arquitectos, aparejadores y técnicos:** aporta datos base de permeabilidad, delimitación del recinto y familias de puntos débiles para redactar detalles de sellado en rehabilitación y verificar posteriormente la ejecución.
 
-Si necesitas valorar una vivienda existente o apoyar un proyecto de rehabilitación, revisa nuestra guía central de [diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda) o explora también [cómo comprobar una rehabilitación energética](https://n50.es/comprobar-rehabilitacion-energetica) y [qué ocurre cuando una casa sigue fría pese a la calefacción](https://n50.es/casa-fria-calefaccion-infiltraciones).
+Si necesitas valorar una vivienda existente o apoyar un proyecto de rehabilitación, revisa nuestra guía central de [diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda/) o explora también [cómo comprobar una rehabilitación energética](https://n50.es/comprobar-rehabilitacion-energetica/) y [qué ocurre cuando una casa sigue fría pese a la calefacción](https://n50.es/casa-fria-calefaccion-infiltraciones/).
 
 ## Preguntas frecuentes
 
@@ -115,4 +115,4 @@ No. No se conservan termogramas originales de esta visita de 2023; las comparati
 
 ---
 
-¿Notas corrientes o falta de confort en una vivienda ya aislada o estás planificando una rehabilitación? Puedes consultar nuestra sección de [diagnóstico de viviendas](https://n50.es/diagnostico-vivienda) o [solicitar una valoración técnica](https://n50.es/contacto).
+¿Notas corrientes o falta de confort en una vivienda ya aislada o estás planificando una rehabilitación? Puedes consultar nuestra sección de [diagnóstico de viviendas](https://n50.es/diagnostico-vivienda/) o [solicitar una valoración técnica](https://n50.es/contacto/).

@@ -31,7 +31,7 @@ const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueO
         {posts.map((post) => (
           <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-slate-300 transition-all flex flex-col justify-between group">
             <div>
-              <a href={`/${post.data.slug}`} class="block relative h-52 overflow-hidden bg-slate-100">
+              <a href={`/${post.data.slug}/`} class="block relative h-52 overflow-hidden bg-slate-100">
                 <img
                   src={post.data.featuredImage.src}
                   alt={post.data.featuredImage.alt}
@@ -54,7 +54,7 @@ const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueO
                 </div>
 
                 <h2 class="text-lg font-bold text-slate-900 group-hover:text-[#E30613] transition-colors leading-snug line-clamp-2">
-                  <a href={`/${post.data.slug}`}>
+                  <a href={`/${post.data.slug}/`}>
                     {post.data.title}
                   </a>
                 </h2>
@@ -67,7 +67,7 @@ const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueO
 
             <div class="p-6 pt-0 border-t border-slate-100 mt-2">
               <a
-                href={`/${post.data.slug}`}
+                href={`/${post.data.slug}/`}
                 class="inline-flex items-center gap-1.5 text-xs font-bold text-[#142E43] group-hover:text-[#E30613] transition-colors pt-4"
               >
                 <span>Leer artículo completo</span>

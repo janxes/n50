@@ -63,4 +63,4 @@ Sí, dentro del protocolo y demás requisitos de certificación aplicables.
 
 ---
 
-¿Estás planificando o acabas de terminar una rehabilitación? Consulta nuestra sección de [diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda) o el [caso real de Blower Door en un piso ya aislado en Madrid](https://n50.es/caso-real-blower-door-vivienda-madrid) para valorar con N50.es qué mediciones son adecuadas para tu proyecto.
+¿Estás planificando o acabas de terminar una rehabilitación? Consulta nuestra sección de [diagnóstico de confort e infiltraciones en viviendas](https://n50.es/diagnostico-vivienda/) o el [caso real de Blower Door en un piso ya aislado en Madrid](https://n50.es/caso-real-blower-door-vivienda-madrid/) para valorar con N50.es qué mediciones son adecuadas para tu proyecto.
