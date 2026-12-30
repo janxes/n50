@@ -2,14 +2,10 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Logo } from './Logo';
 import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 
-interface NavbarProps {
-  onOpenCloudflareModal?: () => void;
-}
-
 const diagnosticoLinks = [
   {
     label: 'Diagnóstico de viviendas',
-    href: '/diagnostico-vivienda',
+    href: '/diagnostico-fugas-aire-vivienda',
   },
   {
     label: 'Problemas habituales y guías',
@@ -21,7 +17,7 @@ const diagnosticoLinks = [
   },
 ];
 
-export const Navbar: React.FC<NavbarProps> = () => {
+export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [diagnosticoOpen, setDiagnosticoOpen] = useState(false);
   const [mobileDiagnosticoOpen, setMobileDiagnosticoOpen] = useState(false);
@@ -125,14 +121,14 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-8 px-4 sm:px-6 lg:px-8 h-20">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 lg:gap-6 px-3 sm:px-6 lg:px-8 h-16 sm:h-20">
         {/* Brand (Logo links to Home /) */}
         <a
           href="/"
           className="whitespace-nowrap shrink-0 group focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#E30613] rounded-md"
           aria-label="N50.es Blowerdoor Test - Inicio"
         >
-          <Logo />
+          <Logo className="h-9 sm:h-11 lg:h-12" />
         </a>
 
         {/* Desktop Navigation Links */}
@@ -226,13 +222,14 @@ export const Navbar: React.FC<NavbarProps> = () => {
         </nav>
 
         {/* Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <a
             href="/contacto"
-            className="inline-flex items-center gap-1 px-4 py-2 text-xs md:text-sm font-semibold text-white bg-[#E30613] hover:bg-[#c30510] active:scale-[0.98] transition-all rounded-lg shadow-sm whitespace-nowrap shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#142E43]"
+            className="inline-flex items-center gap-1 px-2.5 sm:px-4 py-2 text-xs md:text-sm font-semibold text-white bg-[#E30613] hover:bg-[#c30510] active:scale-[0.98] transition-all rounded-lg shadow-sm whitespace-nowrap shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#142E43]"
           >
-            <span>Pedir Presupuesto</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <span className="sm:hidden">Presupuesto</span>
+            <span className="hidden sm:inline">Pedir Presupuesto</span>
+            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
           </a>
 
           {/* Mobile hamburger */}
@@ -242,7 +239,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
-            className="lg:hidden p-2 text-slate-700 hover:text-slate-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#E30613] rounded-md cursor-pointer"
+            className="lg:hidden shrink-0 w-10 h-10 flex items-center justify-center text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#E30613] rounded-md cursor-pointer"
             aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

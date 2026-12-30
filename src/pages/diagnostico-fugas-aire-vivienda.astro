@@ -1,0 +1,463 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { HomeDiagnosticForm } from '../components/HomeDiagnosticForm';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Wind,
+  Thermometer,
+  Euro,
+  Volume2,
+  Droplets,
+  Home,
+  ChevronDown,
+} from 'lucide-react';
+
+const canonicalUrl = 'https://n50.es/diagnostico-fugas-aire-vivienda';
+
+const faqs = [
+  {
+    question: '¿Cuánto cuesta un diagnóstico de fugas de aire en un piso o chalet?',
+    answer:
+      'Nuestras auditorías de hermeticidad y termografía para viviendas particulares parten desde 350 € en Madrid y alrededores. El precio exacto depende de los metros cuadrados de la vivienda, la ubicación y el alcance del informe requerido.',
+  },
+  {
+    question: '¿Se puede hacer esta prueba en un piso dentro de un bloque de vecinos?',
+    answer:
+      'Sí, totalmente. Realizamos ensayos en pisos individuales de forma habitual. El equipo se monta en la puerta de entrada de tu vivienda y permite identificar tanto las fugas hacia la calle como las entradas de aire procedentes de patinillos, falsos techos o zonas comunes.',
+  },
+  {
+    question: '¿El ensayo ensucia o puede dañar la puerta de entrada?',
+    answer:
+      'En absoluto. El bastidor cuenta con protecciones de goma blanda que se ajustan por presión sin tornillos ni adhesivos, y el humo trazador utilizado es completamente inocuo, sin olor y no deja ningún residuo en paredes ni muebles.',
+  },
+  {
+    question: '¿Cuál es la mejor época del año para hacer la inspección?',
+    answer:
+      'Aunque el ensayo BlowerDoor mide el caudal de fuga en cualquier época del año, el otoño, el invierno y la primavera son ideales para combinarlo con la cámara termográfica, ya que la diferencia de temperatura entre el interior y el exterior hace que las entradas de aire frío brillen con total nitidez en pantalla.',
+  },
+  {
+    question: '¿Vosotros hacéis también la obra de sellado?',
+    answer:
+      'Somos una consultora técnica independiente de medición y diagnóstico. No vendemos ventanas ni reformas, lo que garantiza que nuestro informe es 100% objetivo y te dice exactamente qué debes reparar sin intentar venderte obras innecesarias.',
+  },
+];
+
+const signals = [
+  {
+    icon: Home,
+    title: 'Cambiaste las ventanas y sigues notando frío',
+    desc: 'Las ventanas nuevas de triple vidrio no sirven de nada si el perímetro del premarco o el cajón de persiana no quedaron sellados herméticamente.',
+  },
+  {
+    icon: Wind,
+    title: 'Corrientes de aire y pies fríos en invierno',
+    desc: 'El aire exterior helado se cuela por rodapiés, cajas de enchufes o falsos techos, enfriando el suelo de la estancia.',
+  },
+  {
+    icon: Euro,
+    title: 'Facturas de gas o electricidad disparadas',
+    desc: 'Calientas o enfrías la casa, pero el aire climatizado se escapa continuamente por rendijas que suman el equivalente a tener una ventana abierta las 24 horas.',
+  },
+  {
+    icon: Volume2,
+    title: 'Ruido exterior excesivo y entrada de polvo',
+    desc: 'Por donde pasa el aire, pasa el ruido del tráfico y la contaminación. Sellar las microfugas mejora de inmediato el aislamiento acústico.',
+  },
+  {
+    icon: Droplets,
+    title: 'Condensaciones, moho y paredes frías',
+    desc: 'Las corrientes internas enfrían zonas puntuales de muros y esquinas, favoreciendo la aparición de humedades por condensación.',
+  },
+];
+
+const auditSteps = [
+  {
+    num: '01.',
+    title: 'Medición real con equipo Minneapolis BlowerDoor',
+    desc: 'Instalamos el ventilador calibrado en la puerta de entrada sin dañar marcos ni pintura y cuantificamos el volumen exacto de aire que pierde tu vivienda.',
+  },
+  {
+    num: '02.',
+    title: 'Escaneo con Cámara Termográfica FLIR y Humo Trazador',
+    desc: 'Recorremos contigo cada habitación detectando en directo los chorros de aire frío en cajones de persiana, juntas de ventanas, cajas eléctricas, conductos de campana y trasdosados.',
+  },
+  {
+    num: '03.',
+    title: 'Dictamen técnico y guía de soluciones',
+    desc: 'Recibes un informe visual con las fotografías térmicas de tus puntos críticos y recomendaciones concretas (cintas expansivas, sellados elásticos, ajuste de herrajes) para que cualquier instalador o tú mismo podáis solucionarlo.',
+  },
+];
+
+const comparisonRows = [
+  {
+    criterio: 'Inversión económica',
+    ciegas: 'Gastar entre 6.000 € y 15.000 € en ventanas o trasdosados sin saber dónde está el fallo real',
+    n50: 'Invertir desde 350 € para atacar exactamente el origen del problema.',
+  },
+  {
+    criterio: 'Resultado garantizado',
+    ciegas: 'Riesgo de seguir teniendo corrientes de aire si la fuga estaba en el cajón de persiana o el falso techo',
+    n50: 'Localización milimétrica verificada con instrumentación científica.',
+  },
+  {
+    criterio: 'Obras y molestias',
+    ciegas: 'Semanas de albañilería y polvo en casa',
+    n50: 'Prueba limpia, no invasiva y realizada en 1,5 - 2 horas.',
+  },
+];
+
+const jsonLdGraph = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Auditoría de Fugas de Aire y Frío en Viviendas',
+    serviceType: 'Diagnóstico de hermeticidad en viviendas con ensayo BlowerDoor, termografía FLIR y humo trazador',
+    description:
+      'Detección de fugas de aire frío, corrientes y pérdidas de calefacción en pisos y chalets sin obras mediante Minneapolis BlowerDoor y termografía FLIR desde 350 € en Madrid y norte de España.',
+    areaServed: [
+      'Comunidad de Madrid',
+      'Castilla y León',
+      'Principado de Asturias',
+      'Cantabria',
+      'País Vasco',
+    ],
+    url: canonicalUrl,
+    image: 'https://n50.es/assets/aistudio/auditoria-fugas-aire-piso-madrid_0355cecc.webp',
+    provider: {
+      '@type': 'Organization',
+      name: 'N50.es Blowerdoor Test',
+      url: 'https://n50.es',
+      email: 'hola@n50.es',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '350',
+      priceCurrency: 'EUR',
+      description: 'Auditoría de fugas de aire y termografía en vivienda desde 350 €',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://n50.es/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Diagnóstico de viviendas',
+        item: canonicalUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Auditoría de Fugas de Aire y Frío en Viviendas | N50.es"
+  description="¿Entra aire frío en tu casa o pagas demasiado de calefacción? Detectamos fugas invisibles con BlowerDoor y termografía FLIR desde 350 €. Madrid y Norte."
+  canonical={canonicalUrl}
+  ogImage="https://n50.es/assets/aistudio/auditoria-fugas-aire-piso-madrid_0355cecc.webp"
+  jsonLd={jsonLdGraph}
+>
+  {/* SECCIÓN 1: HERO B2C ORIENTADO A SÍNTOMAS */}
+  <section class="py-16 sm:py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div class="lg:col-span-6 flex flex-col justify-center space-y-6">
+          <div class="text-xs font-mono font-bold tracking-wider text-[#E30613] uppercase">
+            DIAGNÓSTICO DE CONFORT Y EFICIENCIA · DESDE 350 €
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl xl:text-[42px] font-extrabold tracking-tight leading-[1.15] text-balance">
+            ¿Por qué entra aire frío en tu casa si las ventanas están cerradas?
+          </h1>
+
+          <p class="text-base text-slate-300 leading-relaxed">
+            Localizamos exactamente por dónde se escapa el calor y el dinero de tu vivienda mediante ensayo
+            BlowerDoor, termografía infrarroja FLIR y humo trazador. Sin obras, sin suposiciones y en una sola visita.
+          </p>
+
+          <ul class="space-y-2.5 text-sm text-slate-200 pt-1">
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Diagnóstico completo en pisos y chalets en menos de <span class="tabular-nums">2 horas</span></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Mapeo visual exacto de cada punto de fuga (persianas, ventanas, rodapiés)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-[#E30613] shrink-0 mt-0.5" />
+              <span>Informe práctico con soluciones de sellado antes de gastar miles de euros en reformas</span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href="#presupuesto-vivienda"
+              class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-lg text-center"
+            >
+              <span>Pedir diagnóstico desde 350 €</span>
+              <ArrowRight class="w-4 h-4 shrink-0" />
+            </a>
+            <a
+              href="/caso-real-blower-door-vivienda-madrid"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-[#142E43] hover:bg-[#1b3d59] border border-slate-600 rounded-xl transition-all text-center"
+            >
+              <span>Ver caso real en piso de Madrid</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col justify-center">
+          <figure class="rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-800 h-full flex flex-col">
+            <div class="relative flex-1 bg-slate-800 min-h-[260px]">
+              <img
+                src="/assets/aistudio/auditoria-fugas-aire-piso-madrid_0355cecc.webp"
+                alt="Equipo Minneapolis BlowerDoor con bastidor rojo, ventilador de aro blanco, maletín técnico negro y ordenador en el recibidor de una vivienda en España"
+                class="w-full h-full object-cover"
+                loading="eager"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <figcaption class="px-4 py-2.5 text-[11px] text-slate-300 bg-slate-950/90 border-t border-slate-800">
+              Imagen ilustrativa de diagnóstico de hermeticidad en vivienda
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 2: RESPUESTA DIRECTA PARA GEO / BÚSQUEDAS DE SÍNTOMAS */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-3 max-w-3xl">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Origen de las pérdidas térmicas
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
+          ¿Cómo saber por dónde pierde calor y confort una vivienda?
+        </h2>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
+        <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+          Cuando una vivienda tiene habitaciones frías, corrientes de aire cerca de las ventanas o un gasto excesivo en calefacción y aire acondicionado a pesar de tener buen aislamiento o ventanas nuevas, la causa habitual son las infiltraciones de aire no controladas a través de juntas ocultas en la envolvente.
+        </p>
+      </div>
+
+      <p class="text-base text-slate-600 leading-relaxed">
+        Mediante un ensayo BlowerDoor residencial sometemos la vivienda a una ligera depresión controlada (<strong class="tabular-nums text-slate-900">50 Pascales</strong>, equivalente a una brisa suave) para forzar la entrada de aire por las rendijas ocultas y visualizarlas al instante con cámara termográfica de alta resolución y filamentos de humo inocuo.
+      </p>
+    </div>
+  </section>
+
+  {/* SECCIÓN 3: LOS 5 PROBLEMAS QUE RESOLVEMOS EN TU HOGAR */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Diagnóstico de síntomas en el hogar
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
+          Señales de que tu vivienda sufre infiltraciones de aire
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {signals.map((item, idx) => {
+          const Icon = item.icon;
+          return (
+            <div
+              class={`bg-white border border-slate-200 rounded-2xl p-6 space-y-3 ${
+                idx === 0 ? 'lg:col-span-2' : ''
+              }`}
+            >
+              <div class="w-11 h-11 rounded-xl bg-[#142E43] text-white flex items-center justify-center">
+                <Icon class="w-5 h-5 text-[#E30613]" />
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 leading-snug">{item.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 4: CASO REAL DOCUMENTADO EN MADRID (PRUEBA DE AUTORIDAD) */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <article class="bg-slate-50 rounded-2xl border border-slate-200 border-t-4 border-t-[#E30613] p-7 sm:p-10 space-y-6">
+        <div class="space-y-3 max-w-4xl">
+          <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+            CASO REAL AUDITADO POR N50.ES
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight text-balance">
+            Caso real en Madrid: Un piso recién aislado que seguía teniendo corrientes de aire
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Auditamos un piso en Madrid cuyo propietario había invertido en añadir aislamiento térmico, pero seguía sufriendo corrientes molestas en invierno. Al realizar el ensayo Minneapolis BlowerDoor a <strong class="tabular-nums">-50 Pa</strong> medimos un caudal de fuga de <strong class="tabular-nums">1.066 m³/h</strong> (una tasa <strong class="tabular-nums">n₅₀ de 5,20 renovaciones por hora</strong> en un volumen de <strong class="tabular-nums">205 m³</strong>), lo que equivale a tener una abertura permanente hacia el exterior.
+          </p>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Gracias al ensayo en depresión fue posible orientar la localización de los puntos de entrada en carpinterías y encuentros constructivos, evitando levantar toda la casa y distinguiendo el alcance técnico de la prueba en el registro documentado del caso.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-600 tabular-nums">
+            <span>Caudal (-50 Pa): 1.066 m³/h</span>
+            <span aria-hidden="true">·</span>
+            <span>Índice n₅₀: 5,20 h⁻¹</span>
+            <span aria-hidden="true">·</span>
+            <span>Volumen: 205 m³</span>
+          </div>
+
+          <a
+            href="/caso-real-blower-door-vivienda-madrid"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-bold text-white bg-[#142E43] hover:bg-[#1d415e] rounded-xl transition-colors text-center"
+          >
+            <span>Leer el análisis técnico completo en nuestro blog</span>
+            <ArrowRight class="w-4 h-4 shrink-0" />
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  {/* SECCIÓN 5: QUÉ INCLUYE TU AUDITORÍA DESDE 350 € */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Qué incluye tu auditoría desde 350 €
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
+          ¿Qué hacemos durante la inspección en tu vivienda?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 space-y-4">
+          {auditSteps.map((step) => (
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-2">
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-sm font-mono font-bold text-[#E30613] tabular-nums">{step.num}</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">{step.title}</h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col">
+          <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-white h-full flex flex-col">
+            <div class="relative flex-1 bg-slate-900 min-h-[260px]">
+              <img
+                src="/assets/aistudio/deteccion-fugas-aire-ventana-piso-madrid_fefc16a5.webp"
+                alt="Técnico utilizando cámara termográfica FLIR frente a una ventana y cajón de persiana en un piso para detectar filtraciones de aire frío"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <figcaption class="px-5 py-3 text-[11px] text-slate-500 bg-white border-t border-slate-200">
+              Imagen ilustrativa de diagnóstico de hermeticidad en vivienda
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 6: COMPARATIVA ANTES DE REFORMAR (TABLA DE DECISIÓN) */}
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="max-w-3xl space-y-3">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Decisión informada
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
+          Por qué diagnosticar antes de cambiar ventanas o poner aislamiento
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-[#142E43] text-white">
+              <th class="py-4 px-5 font-bold text-xs uppercase tracking-wider font-mono">Criterio</th>
+              <th class="py-4 px-5 font-bold text-xs uppercase tracking-wider font-mono">Reformar a ciegas</th>
+              <th class="py-4 px-5 font-bold text-xs uppercase tracking-wider font-mono bg-[#E30613]">
+                Diagnosticar con N50.es
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            {comparisonRows.map((row, idx) => (
+              <tr class={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}>
+                <td class="py-4 px-5 font-bold text-slate-900 align-top">
+                  {row.criterio}
+                </td>
+                <td class="py-4 px-5 text-slate-600 leading-relaxed tabular-nums align-top">
+                  {row.ciegas}
+                </td>
+                <td class="py-4 px-5 text-slate-900 font-semibold leading-relaxed tabular-nums align-top bg-red-50/40">
+                  {row.n50}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 7: PREGUNTAS FRECUENTES DE PROPIETARIOS (FAQ) */}
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-2">
+        <div class="text-xs font-mono font-bold tracking-widest text-[#E30613] uppercase">
+          Preguntas frecuentes
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Dudas habituales de propietarios antes de contratar el diagnóstico
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq, idx) => (
+          <details
+            class="group border border-slate-200 rounded-xl overflow-hidden bg-white"
+            open={idx === 0}
+          >
+            <summary class="w-full p-5 text-left bg-white hover:bg-slate-50 flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-900">
+              <span>{faq.question}</span>
+              <ChevronDown class="w-5 h-5 text-slate-500 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <div class="p-5 bg-slate-50 border-t border-slate-200 text-sm text-slate-700 leading-relaxed">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SECCIÓN 8: FORMULARIO DE CONTACTO RÁPIDO PARA PARTICULARES */}
+  <HomeDiagnosticForm client:load />
+</Layout>

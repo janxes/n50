@@ -26,7 +26,7 @@ export const DiagnosticTech: React.FC = () => {
           {/* 01. Minneapolis Blowerdoor - Marquee Feature (7 cols) */}
           <div className="lg:col-span-7 bg-slate-900 text-white rounded-2xl p-8 flex flex-col justify-between border border-slate-800 shadow-xl relative overflow-hidden">
             <div className="space-y-4 relative z-10">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-mono font-semibold text-[#E30613] tracking-wider uppercase">
                   Instrumento Principal
                 </span>
@@ -57,7 +57,7 @@ export const DiagnosticTech: React.FC = () => {
               </ul>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <div className="mt-8 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <div className="flex items-center gap-2">
                 <Gauge className="w-4 h-4 text-[#E30613]" />
                 <span className="font-semibold text-slate-200">Precisión ±1% de lectura</span>
@@ -127,7 +127,7 @@ export const DiagnosticTech: React.FC = () => {
           {/* 04. Anemometría Digital (7 cols) */}
           <div className="lg:col-span-7 bg-[#142E43] text-white rounded-2xl p-8 flex flex-col justify-between border border-slate-800 shadow-md">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-mono font-semibold text-amber-400 tracking-wider uppercase">
                   Cuantificación Puntual
                 </span>

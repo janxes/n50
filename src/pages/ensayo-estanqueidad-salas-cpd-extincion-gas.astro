@@ -188,14 +188,14 @@ const jsonLdGraph = [
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <a
               href="#presupuesto-cpd"
-              class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-lg whitespace-nowrap shrink-0"
+              class="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm font-bold text-white bg-[#E30613] hover:bg-[#c30510] rounded-xl transition-all shadow-lg text-center"
             >
               <span>Solicitar presupuesto técnico en 24h</span>
-              <ArrowRight class="w-4 h-4" />
+              <ArrowRight class="w-4 h-4 shrink-0" />
             </a>
             <a
               href="#presupuesto-cpd"
-              class="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-[#142E43] hover:bg-[#1b3d59] border border-slate-600 rounded-xl transition-all whitespace-nowrap shrink-0"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-[#142E43] hover:bg-[#1b3d59] border border-slate-600 rounded-xl transition-all text-center"
             >
               <span>Consultar requisitos con un técnico</span>
             </a>
@@ -327,7 +327,7 @@ const jsonLdGraph = [
           <tbody class="divide-y divide-slate-200">
             {normParameters.map((row, idx) => (
               <tr class={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}>
-                <td class="py-4 px-5 font-bold text-slate-900 align-top whitespace-nowrap">
+                <td class="py-4 px-5 font-bold text-slate-900 align-top">
                   {row.parameter}
                 </td>
                 <td class="py-4 px-5 font-mono text-xs sm:text-sm text-[#142E43] font-semibold tabular-nums align-top">

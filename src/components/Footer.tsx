@@ -2,11 +2,7 @@ import React from 'react';
 import { Logo } from './Logo';
 import { Mail, ArrowUp } from 'lucide-react';
 
-interface FooterProps {
-  onOpenCloudflareModal?: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = () => {
+export const Footer: React.FC = () => {
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-800 text-xs pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -55,7 +51,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 </a>
               </li>
               <li>
-                <a href="/diagnostico-vivienda" className="hover:text-white transition-colors">
+                <a href="/diagnostico-fugas-aire-vivienda" className="hover:text-white transition-colors">
                   Diagnóstico de viviendas
                 </a>
               </li>

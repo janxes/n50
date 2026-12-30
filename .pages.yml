@@ -16,12 +16,13 @@ content:
         type: string
         required: true
       - name: focusKeyword
-        label: Frase clave principal (solo referencia interna SEO)
+        label: Frase clave principal (solo referencia interna SEO, opcional)
         type: string
+        required: false
       - name: seoTitle
-        label: Título SEO (etiqueta <title> para Google)
+        label: Título SEO (etiqueta <title> para Google, opcional)
         type: string
-        required: true
+        required: false
       - name: slug
         label: URL (slug, ej. comprobar-hermeticidad-vivienda)
         type: string
@@ -33,9 +34,12 @@ content:
       - name: excerpt
         label: Extracto (resumen para listados del blog)
         type: text
+        required: true
       - name: category
         label: Categoría
         type: select
+        required: true
+        default: Ensayos Blower Door
         options:
           values:
             - Problemas en viviendas
@@ -51,6 +55,7 @@ content:
       - name: featuredImage
         label: Imagen destacada y SEO
         type: object
+        required: true
         fields:
           - name: src
             label: Archivo de imagen
@@ -63,12 +68,15 @@ content:
           - name: caption
             label: Pie de foto o descripción (opcional)
             type: string
+            required: false
       - name: sources
-        label: Fuentes externas (una URL por línea)
+        label: Fuentes externas (una URL por línea, opcional)
         type: text
+        required: false
       - name: draft
         label: Borrador (ocultar en la web)
         type: boolean
+        required: false
         default: false
       - name: body
         label: Contenido del artículo

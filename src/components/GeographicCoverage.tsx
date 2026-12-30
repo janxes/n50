@@ -159,9 +159,9 @@ export const GeographicCoverage: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 text-emerald-700 font-semibold">
-                <CheckCircle2 className="w-4 h-4" />
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{activeZone.disponibilidad}</span>
               </div>
               <span className="text-slate-500 font-mono">Traslado con equipo completo</span>

@@ -131,9 +131,9 @@ export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) 
         </div>
 
         {/* Full-width 4-metric strip below hero */}
-        <div className="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+        <div className="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
           <div className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono tabular-nums">
+            <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white font-mono tabular-nums">
               UNE-EN ISO 9972
             </div>
             <p className="text-xs text-slate-400">
@@ -142,7 +142,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) 
           </div>
 
           <div className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-extrabold text-[#E30613] font-mono tabular-nums">
+            <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#E30613] font-mono tabular-nums">
               n50 ≤ 0.60 h⁻¹
             </div>
             <p className="text-xs text-slate-400">
@@ -151,7 +151,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) 
           </div>
 
           <div className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono tabular-nums">
+            <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white font-mono tabular-nums">
               4 Tecnologías
             </div>
             <p className="text-xs text-slate-400">
@@ -160,7 +160,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartCalculator, onGoToContact }) 
           </div>
 
           <div className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono tabular-nums">
+            <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white font-mono tabular-nums">
               5 Territorios
             </div>
             <p className="text-xs text-slate-400">
