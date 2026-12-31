@@ -18,8 +18,9 @@ const { Content } = await render(post);
 const sourcesUrls = parseSources(post.data.sources);
 const rawFaqs = extractFaqs(post.body || '');
 const faqs = rawFaqs.filter((faq) => faq.question.includes('?'));
-const site = 'https://n50.es';
-const canonicalUrl = `${site}/${post.data.slug}/`;
+
+const origin = Astro.url.origin;
+const canonicalUrl = `${origin}/${post.data.slug}/`;
 const readingMinutes = Math.max(1, Math.round((post.body || '').split(/\s+/).length / 180));
 
 const cleanSeoTitle = (post.data.seoTitle || post.data.title)
@@ -27,8 +28,8 @@ const cleanSeoTitle = (post.data.seoTitle || post.data.title)
   .trim();
 
 const imageUrl = post.data.featuredImage.src
-  ? `${site}${post.data.featuredImage.src}`
-  : `${site}/images/blower_door_model3_web_optimizada.webp`;
+  ? `${origin}${post.data.featuredImage.src}`
+  : `${origin}/images/blower_door_model3_web_optimizada.webp`;
 
 // Schema JSON-LD Graph
 const jsonLdGraph: any[] = [
@@ -55,7 +56,7 @@ const jsonLdGraph: any[] = [
       "name": "N50.es Blowerdoor Test",
       "logo": {
         "@type": "ImageObject",
-        "url": `${site}/logo-n50.png`
+        "url": `${origin}/logo-n50.png`
       }
     }
   },
@@ -63,13 +64,12 @@ const jsonLdGraph: any[] = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": `${site}/` },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${site}/blog/` },
+      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": `${origin}/` },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${origin}/blog/` },
       { "@type": "ListItem", "position": 3, "name": post.data.title, "item": canonicalUrl }
     ]
   }
 ];
-
 
 if (faqs.length > 0) {
   jsonLdGraph.push({
@@ -91,7 +91,7 @@ if (faqs.length > 0) {
   title={`${cleanSeoTitle} | N50.es Blowerdoor Test`}
   description={post.data.description}
   canonical={canonicalUrl}
-  ogImage={post.data.featuredImage.src ? `https://n50.es${post.data.featuredImage.src}` : undefined}
+  ogImage={post.data.featuredImage.src ? `${origin}${post.data.featuredImage.src}` : undefined}
   ogType="article"
   jsonLd={jsonLdGraph}
 >
