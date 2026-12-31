@@ -130,6 +130,12 @@ Especialmente relevantes son:
 
 La calidad de estos puntos no depende únicamente de su definición en proyecto, sino también del cuidado con el que se ejecutan y mantienen.
 
+## Hermeticidad y Feng Shui: cuando la técnica favorece el bienestar
+
+Además del rigor constructivo Passivhaus, Casa Mogona fue proyectada por ARSITEK aplicando criterios de **Feng Shui y arquitectura saludable**. Desde el punto de vista físico y de confort interior, ambos enfoques comparten un objetivo fundamental: proteger el espacio habitado frente a agresiones externas y corrientes de aire no deseadas.
+
+En el Feng Shui aplicado a la edificación, las corrientes de aire frío provocadas por rendijas o falta de estanqueidad (conocidas como *flechas envenenadas* o flujo *Sha*) generan incomodidad térmica, ruido y pérdida de bienestar, especialmente en zonas de descanso. Una envolvente hermética verificada mediante ensayo Blower Door elimina estas infiltraciones parásitas y garantiza un ambiente interior sereno, silencioso y estable todo el año.
+
 ## El valor de realizar dos ensayos Blower Door
 
 La experiencia de Casa Mogona refuerza nuestra recomendación de integrar el control de hermeticidad en diferentes momentos del proceso constructivo.
