@@ -3,15 +3,15 @@ title: >-
   Casa Mogona: ensayo Blower Door y mejora de la hermeticidad hasta el final de
   obra
 focusKeyword: Ensayo Blower Door Casa Mogona
-seoTitle: "Casa Mogona: hermeticidad Passivhaus y Blower Door | n50"
+seoTitle: "Casa Mogona: hermeticidad Passivhaus y Blower Door"
 slug: casa-mogona-hermeticidad-blower-door-passivhaus
 description: >-
   Casa Mogona mejora su hermeticidad durante la construcción y alcanza 0,58 h⁻¹
   en el ensayo Blower Door final de n50. Un caso de éxito Passivhaus Premium.
 excerpt: >-
-  Casa Mogona, vivienda unifamiliar en La Adrada (Ávila) de ARSITEK, pasó de
-  n50 = 0,61 h⁻¹ en fase de obra a 0,58 h⁻¹ en el ensayo Blower Door final
-  conforme a ISO 9972, logrando la certificación Passivhaus Premium.
+  Casa Mogona, vivienda unifamiliar en La Adrada (Ávila) de ARSITEK, pasó de n50
+  = 0,61 h⁻¹ en fase de obra a 0,58 h⁻¹ en el ensayo Blower Door final conforme
+  a ISO 9972, logrando la certificación Passivhaus Premium.
 category: Ensayos Blower Door
 date: 2026-12-30
 featuredImage:
@@ -19,11 +19,16 @@ featuredImage:
   alt: >-
     Fachada de Casa Mogona en La Adrada, Ávila, vivienda Passivhaus Premium con
     ensayo Blower Door realizado por n50.
+sources: |-
+  https://plataforma-pep.org/ejemplos-ph/casa-mogona/
+  https://arsitekstudio.com/arquitecto-passivhaus-madrid/proyectos/
+  https://passivehouse-database.org/details/8379
+  https://passivehouse.com/downloads/03_building_criteria_en.pdf
 draft: false
 ---
 Alcanzar los requisitos de hermeticidad del estándar Passivhaus es un logro técnico. Mantenerlos durante todas las fases de construcción es un reto. Mejorarlos hasta el final de obra es algo verdaderamente excepcional.
 
-Casa Mogona, una vivienda unifamiliar situada en La Adrada (Ávila), proyectada y construida por ARSITEK Oficina de Arquitectura, constituye un magnífico ejemplo de cómo el rigor técnico, la atención al detalle y el compromiso del equipo de construcción pueden traducirse en prestaciones medibles.
+Casa Mogona, una vivienda unifamiliar situada en La Adrada (Ávila), **en pleno Valle del Tiétar y a un paso de la Comunidad de Madrid**, proyectada y construida por ARSITEK Oficina de Arquitectura, constituye un magnífico ejemplo de cómo el rigor técnico, la atención al detalle y el compromiso del equipo de construcción pueden traducirse en prestaciones medibles.
 
 Desde n50 hemos tenido la oportunidad de participar en la verificación de su hermeticidad durante el proceso constructivo y en el ensayo Blower Door final, realizado el 15 de julio de 2025 conforme a la norma ISO 9972.
 
@@ -43,15 +48,13 @@ Por este motivo, conservar las prestaciones alcanzadas en el primer ensayo hasta
 
 El primer ensayo Blower Door, realizado una vez completada la envolvente estanca durante la fase de construcción, arrojó un resultado de n50 = 0,61 h⁻¹.
 
+![a hermeticidad del edificio mejoró un 4,9 % respecto a la medición inicial.](/images/blog/evolucion-hermeticidad.svg)
+
 Lejos de deteriorarse durante las sucesivas intervenciones de los diferentes gremios, la hermeticidad del edificio mejoró hasta alcanzar un valor final de 0,58 h⁻¹, lo que supone una reducción del 4,9 % respecto a la medición inicial.
 
-Esta evolución permitió situarse por debajo del límite de 0,64 h⁻¹ (0,6 porque se redondea a un decimal) exigido por el estándar Passivhaus.
-
-Desde nuestra experiencia profesional en n50, consideramos este resultado especialmente meritorio.
+Esta evolución permitió situarse cómodamente por debajo del límite estricto de **0,60 h⁻¹** exigido por el estándar Passivhaus. Desde nuestra experiencia profesional en n50, consideramos este resultado especialmente meritorio. 
 
 Mantener la hermeticidad durante todo el proceso constructivo ya supone un reto; mejorarla hasta la finalización de la obra evidencia un compromiso excepcional con la calidad de ejecución.
-
-Por ello, queremos trasladar nuestra más sincera enhorabuena a todo el equipo de ARSITEK por el rigor, la seriedad y el cuidado de los detalles constructivos demostrados durante todo el proceso.
 
 Es una circunstancia poco habitual en nuestra experiencia profesional y que merece un reconocimiento especial al equipo de construcción.
 
@@ -77,7 +80,7 @@ Fuente: informe de ensayo de hermeticidad de n50, proyecto 20250715.
 
 La medición se efectuó instalando el equipo Blower Door en la puerta principal de acceso a la vivienda, con la presencia de la propiedad, los responsables de la constructora y la dirección técnica.
 
-Durante el ensayo final también se aprovecharon las condiciones de presión para revisar y corregir algunas infiltraciones.
+Durante el ensayo final también se aprovecharon las condiciones de depresión a 50 Pa para revisar la envolvente mediante **termografía infrarroja y humo trazador**, localizando y sellando al instante pequeñas microinfiltraciones en encuentros de carpintería.
 
 ## ¿Qué representan realmente los 0,58 h⁻¹ obtenidos en Casa Mogona?
 
@@ -187,6 +190,10 @@ Sí. Una ejecución cuidadosa, la protección de la capa estanca y la correcció
 
 Pedro Arconada, de n50, realizó el ensayo final el 15 de julio de 2025 conforme a la norma ISO 9972, obteniendo un valor n50 de 0,58 h⁻¹.
 
+### ¿Qué diferencia hay entre el método 1 y el método 2 de la norma ISO 9972 en un ensayo Passivhaus?
+
+Para la certificación Passivhaus se aplica el Método 1 (edificio en uso), sellando únicamente los conductos de ventilación mecánica y aberturas intencionadas que permanecen cerradas en funcionamiento normal, garantizando que el resultado refleje el comportamiento real de la vivienda.
+
 ## n50: la calidad constructiva también se mide
 
 En n50 realizamos ensayos Blower Door y verificaciones de hermeticidad para arquitectos, constructoras, promotores y profesionales comprometidos con la calidad de la edificación.
@@ -196,11 +203,3 @@ Porque la eficiencia energética no debe ser únicamente una previsión de proye
 **¿Necesitas verificar la hermeticidad de tu próximo proyecto Passivhaus?**
 
 Contacta con nosotros en [n50.es](http://n50.es).
-
-### Documentación y referencias
-
-- Informe original del ensayo de hermeticidad de n50. Proyecto 20250715.
-- [Casa Mogona en la Plataforma de Edificación Passivhaus](https://plataforma-pep.org/ejemplos-ph/casa-mogona/).
-- [Proyectos Passivhaus de ARSITEK](https://arsitekstudio.com/arquitecto-passivhaus-madrid/proyectos/).
-- [Passive House Database — ID 8379](https://passivehouse-database.org/details/8379).
-- [Criterios de certificación del Passive House Institute](https://passivehouse.com/downloads/03_building_criteria_en.pdf).
