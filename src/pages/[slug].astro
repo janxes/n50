@@ -34,7 +34,9 @@ const jsonLdGraph: any[] = [
     "headline": cleanSeoTitle,
     "description": post.data.description,
     "articleSection": post.data.category || "Ensayos Blower Door",
-    "image": post.data.featuredImage.src ? `https://n50.es${post.data.featuredImage.src}` : 'https://n50.es',
+    "image": post.data.featuredImage.src
+      ? `https://n50.es${post.data.featuredImage.src}`
+      : 'https://n50.es',
     "datePublished": post.data.date.toISOString(),
     "dateModified": post.data.date.toISOString(),
     "mainEntityOfPage": {
