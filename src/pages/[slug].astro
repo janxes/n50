@@ -16,13 +16,14 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const sourcesUrls = parseSources(post.data.sources);
-const faqs = extractFaqs(post.body || '');
+const rawFaqs = extractFaqs(post.body || '');
+const faqs = rawFaqs.filter((faq) => faq.question.includes('?'));
 
-const canonicalUrl = `https://n50.es/${post.data.slug}/`;
+const canonicalUrl = `https://n50.es{post.data.slug}/`;
 const readingMinutes = Math.max(1, Math.round((post.body || '').split(/\s+/).length / 180));
 
 const cleanSeoTitle = (post.data.seoTitle || post.data.title)
-  .replace(/\s*\|\s*N50\.es.*$/i, '')
+  .replace(/\s*\|\s*n50(\.es)?.*$/i, '')
   .trim();
 
 // Schema JSON-LD Graph
@@ -33,7 +34,7 @@ const jsonLdGraph: any[] = [
     "headline": cleanSeoTitle,
     "description": post.data.description,
     "articleSection": post.data.category || "Ensayos Blower Door",
-    "image": post.data.featuredImage.src ? `https://n50.es${post.data.featuredImage.src}` : 'https://n50.es/images/blower_door_model3_web_optimizada.webp',
+    "image": post.data.featuredImage.src ? `https://n50.es${post.data.featuredImage.src}` : 'https://n50.es',
     "datePublished": post.data.date.toISOString(),
     "dateModified": post.data.date.toISOString(),
     "mainEntityOfPage": {
@@ -41,16 +42,16 @@ const jsonLdGraph: any[] = [
       "@id": canonicalUrl
     },
     "author": {
-      "@type": "Organization",
-      "name": "N50.es Blowerdoor Test",
-      "url": "https://n50.es/"
+      "@type": "Person",
+      "name": "Pedro Arconada",
+      "jobTitle": "Técnico especialista en ensayos Blower Door"
     },
     "publisher": {
       "@type": "Organization",
       "name": "N50.es Blowerdoor Test",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://n50.es/logo-n50.png"
+        "url": "https://n50.es"
       }
     }
   },
@@ -58,8 +59,8 @@ const jsonLdGraph: any[] = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://n50.es/" },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://n50.es/blog/" },
+      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://n50.es" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://n50.es" },
       { "@type": "ListItem", "position": 3, "name": post.data.title, "item": canonicalUrl }
     ]
   }
